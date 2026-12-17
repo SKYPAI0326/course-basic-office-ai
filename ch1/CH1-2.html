@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.2 打開網頁版 AI（以 Gemini 為例）：介面導覽與日常對話實戰｜AI 辦公基礎實戰</title>
+  <meta name="description" content="認熟網頁版 AI 的 4 個核心區域（以 Google Gemini 為例：輸入框、左側新對話與歷史、輸入框左側 + 號選單與複製按鈕），並在同串對話把口語筆記洗成給主管與給群組的兩個版本。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章一 · 1.2</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節一 · 認識網頁版 AI 與有效溝通</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 1.2</span>
+    </div>
+    <h1 class="lesson-title">打開網頁版 AI（以 Gemini 為例）：介面導覽與日常對話實戰</h1>
+    <p class="lesson-tagline">各大主流網頁版 AI（ChatGPT、Claude、Grok、Gemini）的介面邏輯幾乎相同；認熟這四個核心區域後，我們直接拿一段混亂口語筆記，體驗「整理 → 切換對象改寫」的高效節奏。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>認得電腦網頁版 Gemini 的 4 個核心區域（含輸入框左側 <code>+</code> 號傳檔與選用工具）</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>懂得「同串對話接續拆分不同受眾」與「換新工作就開新對話」的工作桌習慣</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>跑完三步辦公室筆記改寫實測，並獨立完成一題縮短後不漏關鍵資訊的練習</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">操作沒有門檻：<em>會傳 LINE 就能跟 Gemini 協作</em></h2>
+      <p class="body-text">不論你登入的是 Gemini、ChatGPT、Claude 還是 Grok，免費或付費版本的操作邏輯都一樣：在下方輸入框打字或貼上資料送出，幾秒後看見回覆；如果不滿意或想換給不同對象看，不必重頭再打前情，直接在同一串對話接著講需求就好。</p>
+      <p class="body-text">課堂為了不要求學員先花錢訂閱，選擇了免費額度最充裕、且能銜接 Gemini Notebook 的 Google Gemini 作為示範畫面；只要認熟這套位置與習慣，你下課換回自己慣用的任何網頁版 AI 都能立刻上手。</p>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">先認得畫面上最重要的 <em>4 個核心區域</em></h2>
+      <p class="body-text">開始實戰前，先對照下面兩張實機畫面認熟四個位置：<strong>① 最下方輸入框</strong>（打字或貼資料）、<strong>② 左側欄「發起新對話」與歷史紀錄</strong>（切換不同任務）、<strong>③ 輸入框左側 <code>+</code> 號選單</strong>（上傳 PDF、報表、LINE 截圖或展開工具），以及<strong>④ 每則回覆下方的複製按鈕</strong>（一鍵帶走成果）。</p>
+
+      <figure class="figure-shot">
+        <img src="../assets/screenshots/gemini-web.png" alt="電腦網頁版 Google Gemini 主畫面：左側為新對話與歷史紀錄，中央下方為輸入框與加號選單">
+        <figcaption>圖一：電腦網頁版 Google Gemini 主畫面。左側切換「發起新對話」與歷史紀錄，中央下方為輸入框。</figcaption>
+      </figure>
+
+      <figure class="figure-shot">
+        <img src="../assets/screenshots/gemini-plus-menu.png" alt="Google Gemini 輸入框左側加號展開選單：第一層包含上傳檔案、加入雲端硬碟檔案、更多上傳選項、搜尋 Google、建立圖像、建立影片與更多工具">
+        <figcaption>圖二：點開輸入框左側 <code>+</code> 號選單，第一層包含「上傳檔案、加入雲端硬碟檔案、更多上傳選項、搜尋 Google、建立圖像、建立影片、更多工具」，可直接傳檔看截圖，或依帳號工具整合進一步連結雲端／Notebook 等功能。</figcaption>
+      </figure>
+
+      <p class="body-text">認熟畫面後，順便建立一個好習慣：<strong>把每個對話視窗想成一張「短期工作桌」</strong>（上下文視窗）。處理同一批資料時，在同一張桌上連續追問非常省事；但若聊天串拉得太長，或者要從「整理採購進度」切換到完全不相干的「寫教育訓練公告」，夾在對話中段的規則容易被漏讀、舊話題也會混進新草稿。因此<strong>換新主題時，記得點左側「發起新對話」清出新桌面</strong>。</p>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">實戰破冰：<em>把一團混亂口語筆記，拆成給主管和群組的兩份訊息</em></h2>
+      <p class="body-text">現在開一個新對話，試試真實辦公室每天都在發生的事：剛講完電話或開完小會，手邊記了一串公私夾雜的混亂備忘。請先用步驟 ① 開新分頁實測，接著<strong>留在同一個 Gemini 分頁</strong>裡依序貼入步驟 ② 與 ③，體會「先洗結構 → 再分別交辦不同受眾」的流暢手感：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 同串對話三步拆出兩種版本</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">① 先把混亂筆記洗成清楚重點</div>
+          <div class="dialog-box" id="u12-d1">幫我把這段口頭交代整理成「時間／事項／待確認」三欄重點：剛供應商打來說下週四要送打樣過來，可是採購的報價單還沒回傳，然後三樓會議室也還沒借；對了明天順便問一下大家這週五中午聚餐要訂便當還是出去吃。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u12-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <div class="clean-table-wrap" style="margin:6px 0 4px;">
+                <table class="clean-table">
+                  <thead>
+                    <tr><th>時間</th><th>事項</th><th>待確認</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>明天／本週五中午</td><td>詢問大家中午聚餐方式</td><td>訂便當或外出用餐</td></tr>
+                    <tr><td>下週四</td><td>供應商送打樣過來</td><td>1. 採購報價單尚未回傳<br>2. 三樓會議室尚未借用</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="expected-note">原本公事與聚餐擠成一團的話，幾秒內就被整理成乾淨三欄表（實測時 AI 常會順手幫你換算成當週日曆日期）。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">② 不必重貼資料，在同一個對話追問「給主管看的進度回報」</div>
+          <div class="dialog-box" id="u12-d2">只針對「下週四供應商打樣」這件事，幫我寫一則 80 字內給主管的確認訊息，語氣正式簡潔，不要提聚餐的事。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u12-d2', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>主管您好，供應商預計於下週四前來送交打樣。目前尚有兩項事宜待確認：採購報價單尚未回傳，以及三樓會議室尚未完成借用。請問是否需協助追蹤或另行安排？謝謝。</p>
+            </div>
+            <div class="expected-note">不用重新交代任何背景，它精準抽離出公事、自動濾掉聚餐雜訊，並壓在 80 字左右。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">③ 再追問一句，同一批資料轉成「部門群組提醒」</div>
+          <div class="dialog-box" id="u12-d3">現在改成只針對「週五中午聚餐」，寫一則 50 字內貼到部門群組的親切提醒，請大家明天早上 10:00 前回覆要訂便當還是外出用餐，不要加開頭敬語。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u12-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">繼續留在同一串 Gemini 對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>這週五中午部門聚餐，想訂便當還是外出吃呢？請大家在明天早上 10:00 前回覆喔！謝謝！</p>
+            </div>
+            <div class="expected-note">同一份源頭筆記，兩次追問就生出兩份語氣完全不同的訊息；如果手邊原本是白板照片或對話截圖，點輸入框左側 <code>+</code> 上傳圖片也能照樣跑這套流程。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">剛上手最常卡住的 3 個狀況，以及<em>換題開新對話練習</em></h2>
+      <p class="body-text">實測時如果遇上這三種情況，先別懷疑是工具壞掉，照下方綠底的自救方式處理通常十秒解決：</p>
+      <div class="error-grid">
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">狀況 1</div><div class="error-text">突然夾雜簡體用語或大陸辦公詞彙</div></div>
+          <div class="error-good"><div class="error-tag tag-good">自救方式</div><div class="error-text">直接回覆一句：「請全部改用台灣常用的繁體中文與職場慣用詞彙。」</div></div>
+        </div>
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">狀況 2</div><div class="error-text">寫得還是太囉唆、像官方模板</div></div>
+          <div class="error-good"><div class="error-tag tag-good">自救方式</div><div class="error-text">直接限制字數與不要的東西（例如「60 字內、不要寒暄」）；1.4 節會把這招整理成完整的五控制桿。</div></div>
+        </div>
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">狀況 3</div><div class="error-text">同一串改太多輪後，前面舊話一直跑出來干擾</div></div>
+          <div class="error-good"><div class="error-tag tag-good">自救方式</div><div class="error-text">不要在髒掉的桌面上硬修，點左側「發起新對話」重開一張乾淨桌面最快。</div></div>
+        </div>
+      </div>
+
+      <p class="body-text">最後練一次「換主題開新對話」：請在 Gemini 點左側<strong>「發起新對話」</strong>，複製下方起手句送出，再自己追問一句<strong>「縮短到 60 字以內」</strong>。縮短完核對一次——「明天下午 3 點前」與「回報下月休假排班表」有沒有完整保留。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手小練習 · 開新對話＋縮短檢查</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u12-solo">請幫我寫一則部門行政通知：請各位同仁在明天下午 3 點前回報下個月的休假排班表到共用表單，方便月底前完成人力調度。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u12-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+          <div class="demo-takeaway">能自己開新對話、把雜亂資訊拆給不同對象，還能在縮短後檢查關鍵時間與動作沒遺失，你已經跨過所有網頁版 AI 的操作門檻了。下一節來看一般對話視窗和 Gemini Notebook（Google 在免費環境裡相當獨特的長文查證工具）該怎麼搭配。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節一 · 認識網頁版 AI 與有效溝通</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH1-1.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>1.1 AI 能幫我做什麼</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH1-3.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>1.3 一般對話 vs Gemini Notebook</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節一</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch1/CH1-2.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

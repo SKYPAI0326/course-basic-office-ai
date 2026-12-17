@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.1 AI 能幫我做什麼：先看懂目前 AI 工具的強項與罩門｜AI 辦公基礎實戰</title>
+  <meta name="description" content="認識主流網頁版 AI（Gemini、ChatGPT、Claude、Grok）的真實能力邊界：讀檔看圖、連網與重組文字很強，但髒帳黑箱計算、公司內部現況與對外承諾必須由人把關。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章一 · 1.1</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節一 · 認識網頁版 AI 與有效溝通</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 1.1</span>
+    </div>
+    <h1 class="lesson-title">AI 能幫我做什麼？先看懂目前 AI 工具的強項與罩門</h1>
+    <p class="lesson-tagline">現在的網頁版 AI 已經能看截圖、讀檔案、連網查公開資料，甚至掛載筆記本與生圖；但寫字越順、反應越熱心，越容易在你沒給齊條件時替你「腦補拍板」。不論你平常用免費或付費帳號，先分清這條界線，後面每一章都會順很多。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看懂主流網頁版 AI 為什麼擅長整理、卻常在「缺條件的真實任務」裡熱心補過頭</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>分清「重組與多模態整理」和「髒帳計算、內部現況、對外承諾」的界線</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>親手在網頁版 AI（課堂以 Gemini 示範）實測同一組群組交代，看它何時好用、何時越權</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">不只是聊天框：<em>很會讀寫看圖、卻太熱心的新同事</em></h2>
+      <p class="body-text">目前的網頁版 AI 工具（無論是 Gemini、ChatGPT、Claude 或 Grok，免費或付費帳號都一樣）早就不是只能打字聊幾句的工具了。打開瀏覽器就能直接讀你上傳的 PDF 與報表、看懂你貼進去的 LINE 截圖或白板照片、即時連網查公開法規與新聞，甚至在支援的環境裡掛載知識庫、生成配圖或載入技能包（<code>.zip</code>）來固定工作流程。</p>
+      <p class="body-text">不過，無論外圍工具多豐富，它組織語言的底層仍是<strong>機率接龍</strong>——根據你給的線索預測「下一段怎麼寫最流暢得體」。因此，只要把既有的材料交給它重組，它快又準；一旦任務裡缺少關鍵日期、金額或授權範圍，為了把一封信寫得像樣，它的「熱心」就會變成<strong>補完本能</strong>，順手幫你補上沒說過的交期、理由甚至補償承諾。</p>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">辦公室最值得交給它的 5 件事，以及<em>3 條必須自己驗的紅線</em></h2>
+      <p class="body-text">只要核心動作是「把你手邊既有的文字、檔案或圖片換成更好用的結構」，幾乎都可以放心先交給網頁版 AI 起草或洗格式：</p>
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">起草各類商務文件</div>
+          <div class="step-desc">週報、公告、通知信、回覆草稿——把已知事實丟給它，幾秒就能生出第一版，省掉對著空白畫面發呆的時間。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">整理雜亂文字與圖片截圖</div>
+          <div class="step-desc">把群組裡跳來跳去的接龍留言、流水帳文字，或直接上傳白板／對話截圖，洗成欄位一致的清單或乾淨表格。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">長文濃縮、難字變白話</div>
+          <div class="step-desc">一封落落長的往來信件或政策公文，請它抓出行動重點做成條列摘要，或翻成部門同事一眼看懂的白話版。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content">
+          <div class="step-title">切換語氣與商務翻譯</div>
+          <div class="step-desc">把口語草稿改成對主管或客戶的正式口氣，或翻成自然商務英文，語言轉換依然是它最穩的強項。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-content">
+          <div class="step-title">整理會議筆記與待辦追蹤</div>
+          <div class="step-desc">把整段會議逐字稿或零散筆記，區分出已拍板事項、待確認議題與負責人清單。</div>
+        </div></div>
+      </div>
+
+      <p class="body-text">反過來看，現在的 AI 雖然連網也算得了簡單加減，但下面這 3 件事一踩就會出問題，永遠要由人與專門工具把關：</p>
+      <div class="error-grid">
+        <div class="error-item">
+          <div class="error-bad">
+            <div class="error-tag tag-bad">必須自己驗的 3 條紅線</div>
+            <div class="error-text">1. <strong>髒帳與需稽核的數字總額</strong>：簡單算數現在常算對，但遇到重複列、外幣混雜或欄位缺漏時，AI 會用自己猜的口徑給出沒公式可查的黑箱數字；因此結構交給 AI、加總留給 Google 試算表。<br>2. <strong>公開網路查不到的公司內部現況</strong>：它連網找得到新聞法規，但看不到你公司今天的庫存、主管昨天的口頭改期或折扣權限。<br>3. <strong>代表公司對外承諾與最終拍板</strong>：核准、退費、錄取與簽約等責任決定，只能由有權限的人作主。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">進 Gemini 實測一次：<em>同一段群組交代，看它何時好用、何時越權</em></h2>
+      <p class="body-text">與其聽道理，不如拿同一組真實辦公狀況親眼測試（課堂以 Google Gemini 示範，同樣兩句貼進 ChatGPT、Claude 或 Grok 也會看到相似的反應）。下面是一段業務群組裡常見的混亂交代——請先跑 ① 看它整理雜訊有多厲害，再另開新對話跑 ② 看它怎麼在你條件沒給齊時「熱心幫你替客戶作主」。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 同一組群組交代，兩種交辦方式</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">① 交辦「整理現有資訊」（重組文字，又快又準）</div>
+          <div class="dialog-box" id="u11-d1">請幫我把這段群組訊息整理成條列待辦（含對象、狀態與下一步）：「剛跟客戶 A 敲好下週二下午兩點改約線上簡報；另外客戶 B 那批貨卡在報關查驗會晚到，現在還在等報關行消息；還有 C 專案明天上午要對最終報價單版本，記得先跟業務部同仁 A 拿最新版。」</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u11-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>（依時間急迫性排序整理如下：）<br>• <strong>C 專案：核對最終報價單版本</strong>｜對象：業務部同仁 A｜狀態：待取得最新版｜下一步：先索取最新版，明天上午核對<br>• <strong>客戶 B：追蹤貨物報關進度</strong>｜對象：報關行、客戶 B｜狀態：卡在報關查驗、確定會晚到｜下一步：持續跟進放行時間後再回報<br>• <strong>客戶 A：線上簡報會議</strong>｜對象：客戶 A｜狀態：已改約下週二 14:00 線上進行｜下一步：更新會議邀請並備妥簡報</p>
+            </div>
+            <div class="expected-note">幾秒內就把一團口語拆出對象、狀態與下一步，還會自動按急迫度排序；不過像「更新會議邀請」這類補寫動作，仍要人眼看過確認是不是你要做的事。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">② 接著把缺了新交期的客戶 B 丟給它寫對外信（親眼看「熱心腦補」）</div>
+          <div class="dialog-box" id="u11-d2">幫我寫一封寄給客戶 B 的出貨延遲通知信，說明貨物卡在報關所以會晚到，寫得專業親切、讓客戶消氣。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u11-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>主旨：【出貨進度通知】訂單 <code>[訂單編號]</code> 報關作業延遲說明與最新預計到貨日</p>
+              <p>……因<strong>海關近期作業量較大</strong>，導致放行時程延後，原訂於 <code>[原定日期]</code> 送達的貨物，預計將順延至 <code>[最新預計到貨日]</code> 左右……<strong>已請報關行與物流團隊列為優先處理案件，每天主動追蹤查驗進度</strong>……為了彌補久候不便，<code>[可選填補償方案，例如：本次運費由我方吸收／隨貨附贈小禮／提供下次消費 9 折優惠碼]</code>。若需要我們<strong>協助分批出貨、調整配送地址</strong>，都請致電 <code>[聯絡電話]</code>……</p>
+            </div>
+            <div class="expected-note">注意看真實輸出的陷阱：現在的 AI 很聰明，<strong>不一定會直接編出「延遲 2–3 天」這種假數字</strong>，它更常做的是一邊塞滿超過十處 <code>[...]</code> 括號讓你逐行拆彈，一邊在正文裡悄悄補進<strong>沒說過的原因</strong>（海關作業量較大）與<strong>未經授權的服務承諾</strong>（每天主動追蹤、分批出貨、甚至主動列出一整排補償選項）。這封信該怎麼收住，1.4 節就用五控制桿徹底鎖好。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">出發前先放下 <em>3 個常見迷思</em></h2>
+      <p class="body-text">跑完上面兩輪，正式進入工具操作前，先順手把這三個最容易讓人卡住的迷思擺正：</p>
+      <div class="error-grid">
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">迷思 1</div><div class="error-text">「AI 功能越來越強，很快就會完全取代行政與幕僚工作。」</div></div>
+          <div class="error-good"><div class="error-tag tag-good">真實情況</div><div class="error-text">它取代的是洗格式、打初稿、翻逐字稿這類重複雜活，把你空出來做核對、協調與拍板——而扛責任正是 AI 做不到的事。</div></div>
+        </div>
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">迷思 2</div><div class="error-text">「AI 寫得這麼順、還會自己連網查資料，應該什麼都查得到。」</div></div>
+          <div class="error-good"><div class="error-tag tag-good">真實情況</div><div class="error-text">連網只看得到公開網頁，看不到你公司內部的交期、庫存與核准權限；把沒給的資料講清楚並設好退路，比期待它猜中更可靠。</div></div>
+        </div>
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">迷思 3</div><div class="error-text">「要背很長、很玄的英文提示詞框架才叫懂 AI。」</div></div>
+          <div class="error-good"><div class="error-tag tag-good">真實情況</div><div class="error-text">把話講清楚：給齊背景、任務、格式，再加上「不要亂加什麼」與「缺資料標〔待補〕」，用白話中文就贏過九成使用者。</div></div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">帶著走這一句</div>
+        <div class="keypoint-body">把網頁版 AI 當成<strong>「讀寫看圖飛快、但沒有內部授權的新同事」</strong>：整理與初稿交給它，數字稽核與對外承諾留給自己。下一節我們立刻打開網頁版（以 Gemini 為例）認熟介面，實測把一段亂糟糟的口語交代一次拆成主管版與群組版。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節一 · 認識網頁版 AI 與有效溝通</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-next" href="CH1-2.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>1.2 打開網頁版 AI（以 Gemini 為例）</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節一</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch1/CH1-1.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

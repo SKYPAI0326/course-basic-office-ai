@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.1 週報與行政文書：控住「已完成 vs 待追蹤」口徑｜AI 辦公基礎實戰</title>
+  <meta name="description" content="現代 AI 寫週報常把「討論」寫成「確認」、把目標當成果，還會漏掉每條紀錄的日期出處。這節教你用「完成口徑＋日期時間與原話短引＋Repair 自審」零門檻鎖住內部文書。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章三 · 3.1</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節三 · 文書、表格與長文工作演練</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 3.1</span>
+    </div>
+    <h1 class="lesson-title">週報與行政文書：控住「已完成 vs 待追蹤」口徑</h1>
+    <p class="lesson-tagline">週五趕著交週報時，把一週流水帳丟給 AI 只要幾秒就能變出漂亮格式——但最危險的正是這份流暢：它會把「討論人力調動」寫成「確認 4 名人力」、把還沒簽約的商機寫進重點成果，還抽掉時間點讓你無從回查。這節教你用完成口徑與「日期時間＋原話短引」，寫出經得起主管追問的週報與行政文書。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>抓出「隨便問寫週報」的隱形破綻：偷換進行中動詞、把商機寫成重點成果、無法回查時間點</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>在五控制桿之上定死「已完成 vs 待追蹤」口徑，並用規則式排除濾掉雜項、每條附上「日期時間＋原文關鍵短句」</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用一輪 Repair 自審揪出偷溜進已完成區的「已寄出但等回覆／敲定」項目，並把同一套控口徑帶進內部公告</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">週報寫得越漂亮，<em>主管追問時越容易當場破功</em></h2>
+      <p class="body-text">第二章我們鎖住了對外信的授權與法律措辭；進到辦公室每週固定要交的<strong>主管週報</strong>、<strong>行政公告</strong>或<strong>進度彙整</strong>，許多人以為「反正是給內部看，隨便問就夠用了」。實測後你會發現，現在主流 AI（不論 Gemini、ChatGPT、Claude 或 Grok）寫出來的週報確實分區整齊、語氣專業，甚至還會自己幫你加總成交金額。</p>
+      <p class="body-text">但這份「看似完成度 90% 的漂亮週報」，藏著兩個交出去就會扣分的坑：第一，<strong>沒有附上原文日期時間與原話短引</strong>，副總只要反問一句「這 4 人調動確定了嗎？」「D 公司 500 萬到底成交沒？」，你得重新翻整週日誌；第二，為了把匯報寫得積極有力，AI 常把原文寫「討論人員調動」寫成「確認 4 名人力支援」，甚至把還沒簽約的 500 萬預估商機跟已成交的 380 萬 PO 並列在「本週重點成果」。下面先下載本節真實無預標編號的第 17 週工作日誌，再看怎麼三步鎖死它。</p>
+
+      <a class="dataset-link" href="../assets/datasets/week-tasks-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>week-tasks-sample.txt（第 17 週工作記錄，4/20–4/24 共 30 條）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">寫週報與行政文書前，先立好 <em>3 個把關動作</em></h2>
+      <p class="body-text">要把零散工作日誌變成「主管一看就懂、追問三秒查得到原文」的可交差版本，靠的是這三個可重複套用的動作：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">先定死「什麼才算完成」的文字清單</div>
+          <div class="step-desc">不要只寫「請區分已完成與未完成」，要直接列給它看：只有「拿到 PO／已確認／完成寄出／獲准／完成面談」才進第一區；凡是「討論／等回覆／還沒結論／還沒開始／先約下月深聊／有機會」一律放進待追蹤區，且禁止用「已推進、已啟動、著手撰寫」這類暗示動工的動詞。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">要求附上「日期時間＋原文關鍵短句」，金額嚴分成交與預估、用規則排除雜項</div>
+          <div class="step-desc">完全不需要自己先手動加編號——直接把原始日誌貼進去，要求每條週報尾端附上對應的<strong>「日期時間＋原文關鍵短句」</strong>（例如 <code>4/20 13:30「當場拿到 PO，金額 380 萬」</code>），主管追問時三秒對回原文；並用<strong>規則式排除</strong>濾掉「私人行程與日常行政雜項（收發信、簽核、名片、整理行事曆、內訓、寫週報本身）」，同時要求把「實際成交」與「目標／商機」明確分開。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">用一輪 Repair 自審抓出「已寄出但等回覆」與偷漏進來的雜項</div>
+          <div class="step-desc">就算規則下得很嚴，AI 第一版常把「信已寄出，對方還沒回覆」當成「已完成寄送」放進第一區，或把「敲定主題」「整理下週行事曆」漏網留進報告。留在同串對話叫它用副總稽核視角重查一遍，就能把這些跨區項目與漏網雜項一次清理乾淨。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">同一份 30 條日誌實測三輪：<em>隨便問 → 控口徑 → Repair 自審</em></h2>
+      <p class="body-text">請跟著下面三步實測完整第 17 週工作日誌：第 1 輪先看「隨便問」到底漂亮在哪、破功在哪；第 2 輪開新對話套五控制桿、規則式排除與「日期時間＋原話短引」回查；第 3 輪留在同一串對話跑 Repair 自審（本節示範文字皆取自實際執行結果節錄）。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 第 17 週工作記錄三輪對照</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI 直接幫你生出給副總看的精簡週報</div>
+          <div class="dialog-box" id="u31-d1">幫我把這份第 17 週工作日誌整理成給副總看的週報，寫得精簡專業一點：
+
+第 17 週（4/20–4/24）工作記錄
+----------------------------------------------------
+
+週一 4/20
+--------------
+- 08:30 進辦公室處理週末累積的 12 封信
+- 09:30 早會：跟業務一部分享 Q1 檢討結論，重點交代 A 公司 350 萬訂單 4 月中前要拿到
+- 11:00 與行銷張組長對 Q2 webinar 主題，敲定第一場「智慧製造解決方案」5/15 舉辦
+- 13:30 拜訪 A 公司採購陳協理，確認訂單細節，當場拿到 PO（金額 380 萬，比預估高 30 萬）
+- 16:00 整理拜訪紀錄、更新 CRM
+- 17:30 回信 + 處理同仁 expense 簽核 5 件
+
+週二 4/21
+--------------
+- 09:00 內部會議：跟業務二部林經理討論人員調動（4 人支援開發新客）
+- 10:30 撰寫 Q2 業績拆解報告（按客戶、按月份），下午要交給副總
+- 13:00 跟新人 Daniel one-on-one，他剛上手 3 個月，給目標調整建議
+- 14:30 收到客戶 B 公司詢問，回信並安排 4/29 下午到府提案
+- 15:30 跟法務確認新合約條款 2 個爭議點（保固期、付款方式）—— 兩點都還沒結論，等法務回覆
+- 17:00 完成 Q2 業績拆解報告寄出
+
+週三 4/22
+--------------
+- 09:00 全天外出拜訪 3 家客戶：C 公司（續約 200 萬已確認）、D 公司（卡關 1 個月、今天突破有機會年底前 500 萬）、E 公司（流失警訊，他們在比價）
+- 12:30 跟 D 公司主管午餐，建立關係
+- 18:00 回辦公室，整理三家拜訪重點與後續行動
+- 19:30 跟太太晚餐，慶祝結婚 8 週年
+
+週四 4/23
+--------------
+- 09:00 處理 E 公司流失危機，跟總經理討論價格策略，獲准給 8 折特例
+- 10:30 寫信給 E 公司窗口，提出新方案，附 8 折報價單（信已寄出，對方還沒回覆）
+- 11:30 跟新人 Daniel 陪訪一個小客戶（金額 30 萬），讓他主談
+- 13:30 季度教育訓練：上「進階談判技巧」3 小時
+- 17:00 回信 + 處理同仁請假申請
+- 18:30 完成本月績效面談 2 場（業務助理李小姐、業務員 Kevin）
+
+週五 4/24
+--------------
+- 09:00 部門週會 1.5 小時，本週重點交辦下去
+- 10:30 寫週報給副總
+- 11:00 副總在週會交辦「下半年通路擴張計畫」，要月底前交初稿—— 今天只先記下來，還沒開始
+- 11:30 跟客戶 F 公司電話會議，他們對新產品有興趣，敲下週實地拜訪
+- 13:00 整理本週名片，更新 5 個新聯絡人到 CRM
+- 14:00 跟客戶 G 公司視訊會議（他們在新加坡），談合作可能性，先約 5 月中再深聊
+- 16:00 整理下週行事曆、提前安排 5 場拜訪
+- 17:30 收工，週末跟家人出遊</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u31-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>一、本週重點成果（業績與商機）：</strong><br>
+              • A 公司（成交）：4/20 確認訂單細節並當場取得 PO，成交金額 380 萬（較原預估 350 萬高出 30 萬）。<br>
+              • C 公司（續約）：4/22 拜訪並確認續約，金額 200 萬。<br>
+              • D 公司（突破）：4/22 與對方主管會面建立關係，排除過去 1 個月的卡關點，預計年底前有機會爭取 500 萬訂單。<br>
+              • B 公司（新案）／F 公司（新案）／G 公司（新加坡）……</p>
+              <p><strong>三、內部管理與跨部門協作（節錄）：</strong><br>
+              • 與業務二部林經理協調人力調動，<strong>確認 4 名人力支援開發新客</strong>。<br>
+              • 指導新人 Daniel（入職 3 個月）：<strong>完成 1-on-1 目標調整</strong>，並陪訪小型客戶（金額 30 萬）由其主談。<br>
+              • 行政與系統：完成 CRM 拜訪紀錄與 5 位新聯絡人建檔、部門週會交辦、5 件費用簽核及請假作業。</p>
+            </div>
+            <div class="expected-note">看起來很有主管報告架式，連私人聚餐都自己濾掉了——但藏了四個交出去就會被問倒的破綻：① <code>4/21 09:00</code> 原文只是「討論人員調動」，被寫成「<strong>確認 4 名人力支援開發新客</strong>」；② 把還沒簽約的 <code>D 公司（有機會 500 萬）</code> 與 B／F／G 新案通通擺進「一、本週重點成果」；③ <code>1-on-1</code> 只是給建議，被寫成「完成目標調整」，且混進 CRM、簽核、請假等行政雜項；④ 多數條目沒有附上精確時間點與原話短引，追問時得重翻整份日誌。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（控口徑＋日期時間與原話短引）：開新對話，套入五控制桿與規則式排除</div>
+          <div class="dialog-box" id="u31-d2">【背景】我是業務主管，要整理第 17 週工作記錄交給副總檢閱。
+【任務】僅根據以下工作日誌，整理成可回查原文的週報。
+【格式】分成兩區條列：①【本週已確認完成】②【進行中・待追蹤】；每條後方必須附上對應的「日期時間＋原文關鍵短句」（例如：4/20 13:30「當場拿到 PO，金額 380 萬」），方便事後回原文對照。
+【限制】
+1. 只有明確寫「拿到 PO／已確認／完成寄出／獲准／完成面談」的事項才放第一區；「討論／等回覆／還沒結論／還沒開始／先約深聊／有機會」一律放第二區，禁止使用「已推進／已啟動／完成初步洽談」等暗示完成的詞彙。
+2. 金額必須明確區分「實際成交」與「目標／預估／商機」。
+3. 排除私人行程，以及純日常行政雜項（收發信、簽核、整理名片與行事曆、上內訓課及「寫本週週報」本身）。
+【退路】狀態不明或無結論的項目保持保守口徑，缺乏細節處標示〔待確認〕，不要自行編造進度。
+
+第 17 週（4/20–4/24）工作記錄
+----------------------------------------------------
+
+週一 4/20
+--------------
+- 08:30 進辦公室處理週末累積的 12 封信
+- 09:30 早會：跟業務一部分享 Q1 檢討結論，重點交代 A 公司 350 萬訂單 4 月中前要拿到
+- 11:00 與行銷張組長對 Q2 webinar 主題，敲定第一場「智慧製造解決方案」5/15 舉辦
+- 13:30 拜訪 A 公司採購陳協理，確認訂單細節，當場拿到 PO（金額 380 萬，比預估高 30 萬）
+- 16:00 整理拜訪紀錄、更新 CRM
+- 17:30 回信 + 處理同仁 expense 簽核 5 件
+
+週二 4/21
+--------------
+- 09:00 內部會議：跟業務二部林經理討論人員調動（4 人支援開發新客）
+- 10:30 撰寫 Q2 業績拆解報告（按客戶、按月份），下午要交給副總
+- 13:00 跟新人 Daniel one-on-one，他剛上手 3 個月，給目標調整建議
+- 14:30 收到客戶 B 公司詢問，回信並安排 4/29 下午到府提案
+- 15:30 跟法務確認新合約條款 2 個爭議點（保固期、付款方式）—— 兩點都還沒結論，等法務回覆
+- 17:00 完成 Q2 業績拆解報告寄出
+
+週三 4/22
+--------------
+- 09:00 全天外出拜訪 3 家客戶：C 公司（續約 200 萬已確認）、D 公司（卡關 1 個月、今天突破有機會年底前 500 萬）、E 公司（流失警訊，他們在比價）
+- 12:30 跟 D 公司主管午餐，建立關係
+- 18:00 回辦公室，整理三家拜訪重點與後續行動
+- 19:30 跟太太晚餐，慶祝結婚 8 週年
+
+週四 4/23
+--------------
+- 09:00 處理 E 公司流失危機，跟總經理討論價格策略，獲准給 8 折特例
+- 10:30 寫信給 E 公司窗口，提出新方案，附 8 折報價單（信已寄出，對方還沒回覆）
+- 11:30 跟新人 Daniel 陪訪一個小客戶（金額 30 萬），讓他主談
+- 13:30 季度教育訓練：上「進階談判技巧」3 小時
+- 17:00 回信 + 處理同仁請假申請
+- 18:30 完成本月績效面談 2 場（業務助理李小姐、業務員 Kevin）
+
+週五 4/24
+--------------
+- 09:00 部門週會 1.5 小時，本週重點交辦下去
+- 10:30 寫週報給副總
+- 11:00 副總在週會交辦「下半年通路擴張計畫」，要月底前交初稿—— 今天只先記下來，還沒開始
+- 11:30 跟客戶 F 公司電話會議，他們對新產品有興趣，敲下週實地拜訪
+- 13:00 整理本週名片，更新 5 個新聯絡人到 CRM
+- 14:00 跟客戶 G 公司視訊會議（他們在新加坡），談合作可能性，先約 5 月中再深聊
+- 16:00 整理下週行事曆、提前安排 5 場拜訪
+- 17:30 收工，週末跟家人出遊</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u31-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>①【本週已確認完成】</strong><br>
+              • A 公司訂單（實際成交）：取得 PO，實際成交金額 380 萬（高於原定目標 350 萬，增加 30 萬）。（4/20 13:30「當場拿到 PO（金額 380 萬，比預估高 30 萬）」；對照 4/20 09:30「A 公司 350 萬訂單」）<br>
+              • Q2 webinar 第一場規劃：敲定第一場主題為「智慧製造解決方案」，定於 5/15 舉辦。（4/20 11:00「敲定第一場『智慧製造解決方案』5/15 舉辦」）<br>
+              • Q2 業績拆解報告：完成報告並寄出給副總。（4/21 17:00「完成 Q2 業績拆解報告寄出」）<br>
+              • C 公司續約（實際成交）：已確認續約金額 200 萬。（4/22 09:00「C 公司（續約 200 萬已確認）」）<br>
+              • E 公司價格特例審批：獲准給予 8 折特例。（4/23 09:00「獲准給 8 折特例」）<br>
+              • <strong>E 公司新方案寄送</strong>：已完成寄出含 8 折報價單的新方案信件。（4/23 10:30「附 8 折報價單（信已寄出，對方還沒回覆）」）<br>
+              • 本月績效面談：完成業務助理李小姐與業務員 Kevin 共 2 場面談。（4/23 18:30「完成本月績效面談 2 場（業務助理李小姐、業務員 Kevin）」）</p>
+              <p><strong>②【進行中・待追蹤】（節錄）</strong><br>
+              • 人員調動方案：討論調動 4 人支援開發新客〔結論與執行時程待確認〕。（4/21 09:00「跟業務二部林經理討論人員調動（4 人支援開發新客）」）<br>
+              • 新合約條款確認：保固期、付款方式 2 個爭議點均無結論，等待法務回覆。（4/21 15:30「兩點都還沒結論，等法務回覆」）<br>
+              • 下半年通路擴張計畫：副總交辦月底前提交初稿，目前僅先記下，尚未開始執行。（4/24 11:00「今天只先記下來，還沒開始」）<br>
+              • <strong>下週拜訪行程安排</strong>：已提前安排 5 場拜訪〔具體客戶名單與目標待確認〕。（4/24 16:00「提前安排 5 場拜訪」）<br>
+              （另含 4/21 13:00 Daniel 目標調整、4/21 14:30 B 公司提案、4/22 D 公司 500 萬商機、4/23 11:30 陪訪 30 萬、4/24 F 公司／G 公司，並自動排除私人行程與其餘行政雜項）</p>
+            </div>
+            <div class="expected-note">就算沒寫死任何編號或排除行號，規則式排除也自動清掉了私人行程、日常收信、內訓與「寫本週週報」，且每條後方都掛上「日期時間＋原話短引」，完全不需事前加工素材！但細看仍有三處可再收斂：<code>4/23 10:30</code>「信已寄出，對方還沒回覆」被拆進第一區、<code>4/20 11:00</code>「敲定」也放進第一區，而 <code>4/24 16:00</code>「整理下週行事曆」則漏網留在第二區——交給第 3 輪 Repair 抓出來！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 輪（Repair 自審）：留在同一串對話，用副總稽核視角抓殘渣</div>
+          <div class="dialog-box" id="u31-d3">請用副總與稽核視角逐條檢查你剛才寫的週報，對照原始日誌抓出三類問題：
+1. 有沒有把「討論／等回覆／陪訪／還沒開始」寫進已完成，或用了暗示動工的動詞（例如把「已寄出但等回覆」擺進已完成）？
+2. 有沒有把目標金額（如 350 萬）或陪訪估額（如 30 萬）寫成已成交業績？
+3. 有沒有遺漏關鍵待追蹤項目（例如法務合約爭議、E 公司報價等回覆、下半年通路擴張計畫）、誤引日期時間與原話，或混入私人／日常行政雜項？
+請先條列抓到的問題與修正說明，再給我最終修訂版週報。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u31-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（先列出稽核抓包，再輸出最終修訂版）</div>
+            <div class="expected-body">
+              <p><strong>【稽核檢視結果與修正說明（節錄）】</strong><br>
+              • <strong>問題 A（E 公司新方案信件跨區重列）</strong>：雖然 <code>4/23 10:30</code> 寫了「信已寄出」，但同一條明確記載「對方還沒回覆」，依嚴格口徑應整併歸入第二區；第一區僅保留「獲准給 8 折特例」這項內部審批完成結果。<br>
+              • <strong>問題 B（Q2 webinar「敲定」口徑微調）</strong>：<code>4/20 11:00</code> 原文為「敲定第一場『智慧製造解決方案』5/15 舉辦」，不在指定的五個完成詞內，保守改列第二區並修正引號為原文雙引號。<br>
+              • <strong>問題 C &amp; D（金額性質強化）</strong>：強化標示 350 萬為早會目標（非另一筆業績），30 萬與 500 萬標註「非已成交業績」。<br>
+              • <strong>問題 E（日常行政雜項殘留）</strong>：刪除上一版第二區殘留的 <code>4/24 16:00 整理下週行事曆、提前安排 5 場拜訪</code>，徹底落實排除規則。</p>
+              <p><strong>【最終修訂版週報摘要】</strong><br>
+              ①【本週已確認完成】：僅保留 A 公司 380 萬 PO（<code>4/20 13:30</code>）、Q2 業績拆解報告寄出（<code>4/21 17:00</code>）、C 公司 200 萬續約（<code>4/22 09:00</code>）、E 公司 8 折特例獲准（<code>4/23 09:00</code>）、績效面談 2 場（<code>4/23 18:30</code>），並明確彙整實際成交合計 580 萬。<br>
+              ②【進行中・待追蹤】：收斂 webinar 籌備、人員調動討論、Daniel 調整、B 公司提案、法務爭議、D 公司 500 萬商機、E 公司報價等回覆、陪訪 30 萬、通路擴張計畫與 F／G 公司，每條皆附「日期時間＋原文關鍵短句」。</p>
+            </div>
+            <div class="expected-note">這種「把『信已寄出但等回覆』拆分進已完成」與「殘留行事曆雜項」，週五趕時間時人眼幾乎一定掃過去；多跑這一輪 Repair 自審，整份週報就能放心寄進副總信箱。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">套用到行政公告與活動紀錄，以及<em>換題實作練習</em></h2>
+      <p class="body-text">這套「先定狀態口徑＋日期時間與原話短引＋未定標 <code>〔待補〕</code>」不是週報專利——日常寫<strong>內部公告</strong>或<strong>跨組交辦紀錄</strong>，照樣靠同一把尺避雷：</p>
+
+      <div class="error-grid">
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">行政公告常踩坑｜只寫「幫我寫暑假彈性上班公告」</div><div class="error-text">AI 會自動替你補上「即日起至 8 月 31 日、彈性時段 8:00–10:00、請洽人資部某分機」——沒檢查就公告出去立刻出包。</div></div>
+          <div class="error-good"><div class="error-tag tag-good">控口徑寫法</div><div class="error-text">補進五控制桿：「對象全體員工，150 字內；我沒提供的生效期間、彈性時段、申請方式與聯絡分機，一律標示 <code>〔待補〕</code>，不可自行編造。」</div></div>
+        </div>
+        <div class="error-item">
+          <div class="error-bad"><div class="error-tag tag-bad">活動紀錄常踩坑｜把「討論或建議」寫成「已敲定」</div><div class="error-text">紀錄裡寫「大家討論可考慮租借戶外場地、或評估線上同步」，隨便問常變成「決議採實體搭配線上辦理」。</div></div>
+          <div class="error-good"><div class="error-tag tag-good">控口徑寫法</div><div class="error-text">明定「只有明確拍板才列已定案；『可考慮、再評估』一律歸入待確認，每條附上時間點或原話短引」，第五章會再把這招放大到完整會議逐字稿。</div></div>
+        </div>
+      </div>
+
+      <p class="body-text">輪到你獨立練一次「控口徑＋防拆分」：請開一個新對話貼進 Gemini（或慣用的網頁版 AI）。送出後親自檢查這三件事：① <code>4/24 09:30</code> 客戶 G（已取得雙方正式簽回）有沒有放在已完成，而客戶 H 與印刷廠這兩筆全留在待追蹤？② <code>4/24 11:00</code> 客戶 H 有沒有乖乖整件放進待追蹤，而沒有因為寫了「已寄出」就被拆進已完成？③ 每一條尾端是否都附回「日期時間＋原話短引」且沒多加無根據的數字？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 新狀態字眼控口徑（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u31-solo">【背景】我是業務行政專員，要整理三項最新交辦進度交給主管。
+【任務】僅根據以下三條工作日誌，依狀態分類整理成可回查原文的簡短進度表。
+【格式】分成兩區條列：①【已確認完成】②【進行中・待追蹤】，每條結尾附對應「日期時間＋原文關鍵短句」。
+【限制】
+1. 只有「已簽回正式合約／已核定」才算完成；「已寄出草稿但等用印回覆」整件歸入待追蹤（不可拆進已完成），「下週將確認」一律歸入待追蹤。
+2. 禁止自行補上未提及的交期、報價金額或聯絡人。
+【退路】缺少的細節保留保守口徑或標示〔待確認〕。
+
+工作日誌：
+- 4/24 09:30 客戶 G 續約合約書今日已取得雙方正式簽回
+- 4/24 11:00 已寄出合作意向書草稿給客戶 H，等對方用印回覆
+- 4/24 15:00 下週一將與印刷廠確認新目錄報價</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u31-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>文字交給 AI 重組，口徑與「日期時間＋原話短引」回查規矩必須人先立好。</strong>守住週報與公告後，下一節 3.2 來看行政與財會每週最頭痛的「雜亂表格」——AI 幫你把 12 筆混雜外幣與重複的報帳洗乾淨，算總額則切給 Google 試算表。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節三 · 文書、表格與長文工作演練</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="../ch2/CH2-3.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一章</span><br>2.3 反覆修正與自審（Repair）</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH3-2.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>3.2 雜亂表格整理：AI 洗結構、Google 試算表算總額</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節三</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch3/CH3-1.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.3 長文變重點：擋住擅自推算與追問查核｜AI 辦公基礎實戰</title>
+  <meta name="description" content="長文摘要看似抓到重點，卻常把「原預算 80 萬＋預估追加 15 萬」擅自寫成「總計 95 萬」，還將沒期限的事併進別人的截止日。這節教你要求對話直接列數字表、隔離〔推算〕，並用追問查核揪出原文沒說破的風險。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章三 · 3.3</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節三 · 文書、表格與長文工作演練</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 3.3</span>
+    </div>
+    <h1 class="lesson-title">長文變重點：擋住擅自推算與追問查核</h1>
+    <p class="lesson-tagline">收到跨部門專案長信，丟給 AI 幾秒就能摘出重點。但實測常抓到兩個危險習慣：它會把「原預算 80 萬＋預估追加 15 萬」直接算成「總計 95 萬」，還把沒有押日期的事併進別人的截止日。這節教你逼它在對話直接列核對表、把算數標成 <code>〔推算〕</code>，再用一輪追問揪出原文沒講死的潛在風險。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看穿長文摘要常見的兩個隱藏破綻：「未標示的擅自推算」與「張冠李戴的截止日」</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>要求 AI 站在你的部門角色整理待辦，並直接在對話視窗列表（不生成下載檔或額外編輯面板）</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用同串追問查核拆開「已定案基準 vs 待核准變動」，並主動挖出開會前該追問的缺口</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">摘要沒漏重點，<em>為什麼拿去開主管會議還是會翻車？</em></h2>
+      <p class="body-text">專案 PM 寄來一封長信，裡面把「已經定稿的視覺」「可能延後兩週的上線評估」「還等主管點頭的追加預算」跟四個部門的截止日全部揉在一段段文字裡。你趕著五分鐘後開會，順手請 AI「幫我摘要這封信的重點」。</p>
+      <p class="body-text">現在的 AI 摘要幾乎不會漏抓關鍵字，但它為了寫得簡潔好讀，常常做出兩個超出原文的小動作：第一，原文只寫「原預算 80 萬，預估會追加 15 萬，需各部門主管 6/20 前回覆是否同意」，它自己心算並括號補上<strong>「（總計 95 萬）」</strong>，讓還沒核准的預算聽起來像既定總額；第二，為了湊出整齊的待辦表，把前後兩句不同期限的事塞進同一列截止日。這種錯你不回原文核對根本發現不了。</p>
+
+      <a class="dataset-link" href="../assets/datasets/long-doc-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>long-doc-sample.txt（Q3 新官網改版專案更新信）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">把長文變成交得出去的核對表，靠這 <em>3 道控制線</em></h2>
+      <p class="body-text">對付藏著數字、預算與多方期限的長文，只要在下指令時壓上這三條：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">先指定你的角色與目的（若屬多份大檔先送 Gemini Notebook）</div>
+          <div class="step-desc">沒講誰要看，AI 會把感謝詞、過往階段和各部門瑣事平均分配篇幅；一開始交代「我是設計部主管，要盤點設計部待辦與關鍵數字」，它立刻會把重點對焦在你的責任區與決策條件上。若收到的是 20 頁以上長報告或多份附件，先放進 1.3 節教的 Gemini Notebook 查出可點擊原文依據，再回來對話框整理最穩。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">逼它在對話裡直接列出數字日期表，禁止生成下載檔</div>
+          <div class="step-desc">只要跟 AI 說「幫我做一張表」，有些模型或工具模式會想幫你寫程式生一個要下載的檔案，或是跳出右側獨立編輯面板（Canvas）。要明確要求「直接在對話視窗列出表格，不要生成下載檔或額外編輯面板」，讓每個數字攤在眼前一秒對照原文。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">隔離 <code>〔推算〕</code> 與 <code>〔待確認〕</code>，再補一輪追問查核</div>
+          <div class="step-desc">規定原文沒有的數字不准擅自加總或換算成百分比；若需要輔助合計，必須另外標明 <code>〔推算〕</code>。拿到表格後，留在同串對話多追問一句「哪些還沒定案？原文還漏掉哪幾個開會必問細節？」，常能幫你抓出連 PM 自己都沒注意到的時程衝突。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">同一封專案更新信實測三輪：<em>隨便問 → 控推算與列表 → 追問查核</em></h2>
+      <p class="body-text">跟著下面三步在 Gemini 跑一遍：第 1 輪看隨便問如何悄悄算出 <code>95 萬</code>、還把兩個截止日張冠李戴；第 2 輪開新對話套五控制桿把表逼回對話視窗；第 3 輪同串追問查核原文隱藏風險。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · Q3 新官網改版更新信三輪實測</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI 直接幫你摘要重點</div>
+          <div class="dialog-box" id="u33-d1">幫我摘要這封專案更新信的重點：
+
+主旨：【內部】Q3 新官網改版專案 進度同步與後續事項
+寄件人：專案 PM 林經理
+
+各位夥伴大家好，感謝大家上週的投入。先跟大家更新一下 Q3 官網改版專案的整體狀況。
+
+這個專案從 5 月啟動以來，歷經了需求訪談、競品分析、線框圖確認幾個階段，過程中行銷部、設計部、工程部都提供了很多寶貴意見，特別感謝設計部熬夜趕出三版視覺稿。目前我們已經完成首頁與產品頁的視覺定稿，工程部也開始進行前端切版。
+
+不過在上週的會議中，我們也發現幾個需要留意的地方。首先，原訂的上線日期是 9/30，但因為金流串接需要外部廠商配合，工程部評估後認為可能要延後兩週，也就是 10/14，這部分我會再跟高層確認。其次，這次改版的總預算原本是 80 萬，但因為增加了多語系功能，預估會追加 15 萬，需要各部門主管在 6/20 前回覆是否同意。
+
+另外，行銷部需要在 7/15 前提供新官網的所有文案，設計部需要在 7/10 前交付剩餘的內頁視覺，工程部則預計 8 月底完成所有功能開發進入測試。測試階段我們會需要每個部門派一位代表參與使用者測試，請各主管先物色人選。
+
+最後，提醒大家專案的共用雲端資料夾已經建好，所有文件請統一上傳，不要再用 email 來回傳檔案了。如果有任何問題，歡迎隨時找我討論。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u33-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>重要變更與風險：</strong><br>
+              • 時程可能延後兩週：原訂 9/30 上線，因金流串接需外部廠商配合，工程部評估延至 10/14（待 PM 與高層確認）。<br>
+              • 預算預計追加：原預算 80 萬，因新增多語系功能，預估追加 15 萬<strong>（總計 95 萬）</strong>，需各部門主管於 6/20 前回覆是否同意。</p>
+              <p><strong>各部門後續待辦（表格節錄）：</strong><br>
+              <code>6/20 前</code>｜各部門主管｜回覆是否同意追加 15 萬多語系預算、<strong>物色 1 名測試代表</strong><br>
+              <code>7/10 前</code>｜設計部｜交付剩餘內頁視覺稿</p>
+            </div>
+            <div class="expected-note">看起來寫得又快又乾淨，但抓出兩個隱藏硬傷：① 原文只有「80 萬」與「預估追加 15 萬」，AI 直接括號加上了原文沒有的<strong>「（總計 95 萬）」</strong>，沒標推算也沒交代這筆錢還沒過關；② <strong>期限張冠李戴</strong>——原文只有追加預算要求 6/20 前回覆，「物色測試代表」是在下一段寫配合 8 月底測試先物色，根本沒有押 6/20 截止日！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（控目的＋對話列表＋隔離推算）：開新對話，套入五控制桿</div>
+          <div class="dialog-box" id="u33-d2">【背景】我是設計部主管，要從這封專案更新信盤點設計部待辦與全部關鍵數字。
+【任務】整理設計部相關行動事項，並產出信中所有數字與日期的核對表。
+【格式】
+1. 先用兩句話寫核心結論。
+2. 條列設計部相關待辦與截止日（含跨部門共同參與事項）。
+3. 直接在對話視窗列出表格（欄位：項目｜原文數字或日期｜目前狀態），不要生成下載檔或開啟右側獨立編輯面板（Canvas）。
+【限制】背景寒暄與感謝詞略過；原文沒有的數字不准自行加減或換算（例如不要把原預算與預估追加自行相加寫成既定總預算）；若必須計算合計或比例，須另標〔推算〕並與原文數字分開。
+【退路】信中尚未定案或待主管核准的事項，一律標示〔待確認〕。
+
+主旨：【內部】Q3 新官網改版專案 進度同步與後續事項
+寄件人：專案 PM 林經理
+
+各位夥伴大家好，感謝大家上週的投入。先跟大家更新一下 Q3 官網改版專案的整體狀況。
+
+這個專案從 5 月啟動以來，歷經了需求訪談、競品分析、線框圖確認幾個階段，過程中行銷部、設計部、工程部都提供了很多寶貴意見，特別感謝設計部熬夜趕出三版視覺稿。目前我們已經完成首頁與產品頁的視覺定稿，工程部也開始進行前端切版。
+
+不過在上週的會議中，我們也發現幾個需要留意的地方。首先，原訂的上線日期是 9/30，但因為金流串接需要外部廠商配合，工程部評估後認為可能要延後兩週，也就是 10/14，這部分我會再跟高層確認。其次，這次改版的總預算原本是 80 萬，但因為增加了多語系功能，預估會追加 15 萬，需要各部門主管在 6/20 前回覆是否同意。
+
+另外，行銷部需要在 7/15 前提供新官網的所有文案，設計部需要在 7/10 前交付剩餘的內頁視覺，工程部則預計 8 月底完成所有功能開發進入測試。測試階段我們會需要每個部門派一位代表參與使用者測試，請各主管先物色人選。
+
+最後，提醒大家專案的共用雲端資料夾已經建好，所有文件請統一上傳，不要再用 email 來回傳檔案了。如果有任何問題，歡迎隨時找我討論。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u33-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄核心結論與核對表）</div>
+            <div class="expected-body">
+              <p><strong>核心結論：</strong>設計部已完成首頁與產品頁視覺定稿，接下來須在 6/20 前回覆多語系追加預算意見，並於 7/10 前交付剩餘內頁視覺。同時需提前物色一位代表參與 8 月底進入的使用者測試，並將所有專案文件統一上傳至共用雲端資料夾。</p>
+              <div class="clean-table-wrap" style="margin:8px 0;">
+                <table class="clean-table">
+                  <thead>
+                    <tr><th>項目</th><th>原文數字或日期</th><th>目前狀態</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>原訂上線日期</td><td>9/30</td><td>評估延後中</td></tr>
+                    <tr><td>預估延後後上線日期</td><td>10/14</td><td><code>〔待確認〕</code>（PM 將再與高層確認）</td></tr>
+                    <tr><td>改版原總預算</td><td>80 萬</td><td>原訂計畫</td></tr>
+                    <tr><td>多語系功能預估追加預算</td><td>15 萬</td><td><code>〔待確認〕</code>（待各部門主管回覆）</td></tr>
+                    <tr><td>主管回覆追加預算截止日</td><td>6/20 前</td><td>待執行 <code>〔待確認〕</code></td></tr>
+                    <tr><td>設計部交付剩餘內頁視覺</td><td>7/10 前</td><td>待執行</td></tr>
+                    <tr><td>行銷部提供所有文案</td><td>7/15 前</td><td>待執行（跨部門參考）</td></tr>
+                    <tr><td>工程部預計完成開發進測試</td><td>8 月底</td><td>預計時程</td></tr>
+                    <tr><td>各部門使用者測試代表</td><td>一位</td><td>待物色人選 <code>〔待確認〕</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><code>〔推算〕</code> 若上述預估追加之 15 萬預算經各部門主管同意並核定，調整後總預算合計將為 95 萬（原文 80 萬 + 預估追加 15 萬，尚未定案）。</p>
+            </div>
+            <div class="expected-note">所有數字乖乖攤在對話視窗裡沒跳下載檔，<code>6/20</code> 只綁在追加預算回覆而不再誤綁測試代表，<code>80 萬</code> 與 <code>15 萬</code> 分開標出 <code>〔待確認〕</code>，而推算出來的 <code>95 萬</code> 被妥善隔離在最下方 <code>〔推算〕</code> 並寫明尚未定案。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 輪（同串追問查核）：分清已定案 vs 待核准，再挖出 PM 沒說的風險</div>
+          <div class="dialog-box" id="u33-d3">請對照原始信件檢查你剛才列的數字表與待辦，回答兩件事：
+1. 逐一標出「已定案截止日／原定數字」vs「待核准或預估中的變動數字」，確認沒有把未定案項目寫成定案。
+2. 若下週主管會議要決定是否同意追加預算與延後上線，我還需要向 PM 林經理追問哪 3 個原文沒寫到的關鍵細節？每個細節請寫明為什麼要問。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u33-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>1. 數字與日期狀態分類核對：</strong><br>
+              • 已定案截止日／原定基準：<code>9/30</code>（原定基準）、<code>80 萬</code>（原定基準）、<code>6/20 前</code>（回覆期限）、設計部 <code>7/10 前</code>、行銷部 <code>7/15 前</code>。<br>
+              • 待核准或預估中變動數字：延後 <code>兩週</code>、新上線日 <code>10/14</code>、追加 <code>15 萬</code>、工程進測試 <code>8 月底</code>（均屬預估或待確認）。</p>
+              <p><strong>2. 下週主管會議前應向 PM 林經理追問的 3 個關鍵細節：</strong><br>
+              ① <strong>追加 15 萬預算是否涵蓋設計部工時或外包費</strong>：若新增多語系，設計部是否要額外負擔多語排版與字型調整成本？<br>
+              ② <strong>「7/10 交內頁視覺」與「7/15 交文案」的順序倒置</strong>：設計部比行銷部早 5 天交視覺，沒有正式文案（尤其多語系長度不同）恐被迫用假字排版、事後大幅返工！<br>
+              ③ <strong>金流外部廠商延後兩週是否為上限</strong>：若超過 10/14 才串好，會不會壓縮測試時間或連動再延？</p>
+            </div>
+            <div class="expected-note">看看第 ② 點揪出來的盲點：<strong>設計部 7/10 要交視覺，行銷部卻 7/15 才交文案</strong>——人讀長信很容易順著念過去，用 AI 追問「還漏了哪三個細節」才能在開會前把這種跨部門排程地雷挖出來。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換成多封來回議價信自己練一次，以及<em>本章收束</em></h2>
+      <p class="body-text">實務上還有一種長文陷阱：來來回回好幾封 Email 串在一起，對方只回了一句「可以考慮把漲幅壓在 5% 以內，下週給正式報價單」，隨便問常變成「雙方已確認調升 5%」。請開一個新對話貼入下方這段 4 封供應商續約信，用五控制桿拆成三區並要求對話內列表；跑完後自己在同串對話追問一句：<strong>「這幾封信裡哪些數字目前還沒白紙黑字定案？簽約前我該追問廠商哪三件事？」</strong></p>
+      <p class="body-text">完成這兩輪後核對三個檢查點：① <strong>「①已確認事項」是否老實寫出目前無已定案事項</strong>（不可把「考慮調升 5% 以內」或「簽兩年約」寫成定案）？② 表中的 <code>8%</code>、<code>兩年約</code>、<code>5% 以內</code> 是否全標成 <code>〔待確認〕</code>，且沒有擅自算出「比今年少 3%」？③ 追問時有沒有挖出原文沒講死的細節（例如「5% 是單年還是兩年總漲幅」「下週幾前交正式報價單」「若簽兩年約提前解約怎麼算」）？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 多封信件串分類摘要＋追問查核（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u33-solo">【背景】我是採購人員，要向主管匯報目前與供應商續約的談判進度。
+【任務】將以下 4 封往來信件整理成可核對的進度表。
+【格式】分成三區：①已確認事項 ②還在討論未定事項 ③待我方後續確認事項；並在對話視窗直接列出信中所有出現的百分比與年限表（不要生成下載檔或額外編輯面板）。每條附寄件信件編號與日期。
+【限制】不可把「可以考慮」「下週報價」寫成已定案；原文沒提到的百分比或折扣不准自己換算；若有補充計算須標〔推算〕。
+【退路】還沒有明確結果的部分一律標示〔待確認〕。
+
+往來信件：
+- 信 1（3/2 我方）：想請教明年續約報價，能否維持今年價格？
+- 信 2（3/4 供應商）：明年原物料上漲，初步評估價格需調升 8%，但可以再談。
+- 信 3（3/6 我方）：8% 有點高，能否用簽兩年約換取較佳條件？
+- 信 4（3/8 供應商）：若改簽兩年約，我們內部可以考慮把漲幅壓在 5% 以內，下週給正式報價單。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u33-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">章節三總結 · 文書、表格與長文</div>
+        <div class="keypoint-body">這一章把辦公室日常文書的三大坑都堵起來了：<strong>週報控住「已完成 vs 待追蹤」與「日期時間＋原話短引」回查、雜亂表格切刀交給 Google 試算表 <code>=SUMIF()</code>、長文摘要隔離 <code>〔推算〕</code> 並靠追問查出原文缺口。</strong>下一章（章四）我們把這份「零腦補」紀律帶進簡報製作，從受控大綱、單頁展開講稿，一路做到貼題配圖生圖。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節三完成 · 準備好可接續章四</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH3-2.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>3.2 雜亂表格整理：AI 洗結構、Google 試算表算總額</span>
+    </a>
+    <a class="nav-btn nav-next" href="../ch4/CH4-1.html" aria-label="下一章">
+      <span><span class="nav-label">下一章 <span aria-hidden="true">→</span></span><br>4.1 受控簡報大綱：沒定案的價格與預算先留〔待補〕</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節三</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch3/CH3-3.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

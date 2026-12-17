@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 辦公基礎實戰（6 小時網頁版實務）｜課程總覽</title>
+  <meta name="description" content="適用 ChatGPT、Claude、Grok 與 Gemini 等所有主流網頁版 AI（免費與付費帳號皆通用）。課堂以免費額度充裕且具備獨特 Gemini Notebook 的 Google Gemini 示範，從底層直覺與五控制桿練到辦公工作流與 4 支助教技能。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c-bg: #f7fafc;
+      --c-surface: #eef3f9;
+      --c-card: #fcfdfe;
+      --c-border: #dee7ef;
+      --c-border-soft: #e9eff4;
+      --c-heading: #234e64;
+      --c-text: #344552;
+      --c-muted: #5b7082;
+      --c-faint: #91a1af;
+      --c-a1: #3f6592;
+      --c-a2: #167d8d;
+      --c-a3: #4c7f82;
+      --c-a5: #2d7d74;
+      --c-main: #167d8d;
+      --c-main-dark: #116775;
+      --c-main-soft: #e7f5f4;
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: var(--c-bg);
+      color: var(--c-text);
+      min-height: 100vh;
+      line-height: 1.8;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 100;
+      background: var(--c-heading); color: var(--c-card);
+      padding: 10px 16px; border-radius: 0 0 6px 0; font-size: .85rem; text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; height: 64px;
+      background: rgba(247, 250, 252, .96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--c-border);
+      display: flex; align-items: center; padding: 0 48px; gap: 16px;
+    }
+    .logo {
+      font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 1.05rem;
+      color: var(--c-heading); letter-spacing: .05em; text-decoration: none;
+    }
+    .topbar-divider { width: 1px; height: 18px; background: var(--c-border); }
+    .topbar-sub { font-size: .8rem; color: var(--c-muted); }
+    .spacer { flex: 1; }
+    .topbar-tag {
+      font-size: .75rem; color: var(--c-main-dark);
+      border: 1px solid rgba(22, 125, 141, .28);
+      background: var(--c-main-soft); padding: 4px 12px; border-radius: 99px; font-weight: 500;
+    }
+
+    .hero {
+      padding: 72px 48px 52px; max-width: 1120px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hero-eyebrow {
+      font-size: .75rem; color: var(--c-main-dark);
+      letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    }
+    .hero-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(2.1rem, 4.1vw, 3.1rem);
+      font-weight: 700; line-height: 1.25; color: var(--c-heading);
+      letter-spacing: -.02em; max-width: 18em;
+    }
+    .hero-desc { font-size: 1rem; color: var(--c-muted); line-height: 1.9; max-width: 52em; }
+    .hero-divider { width: 56px; height: 2px; background: var(--c-main); margin-top: 4px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, minmax(92px, 1fr));
+      max-width: 640px; margin-top: 10px;
+      border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border);
+    }
+    .stat { display: flex; flex-direction: column; gap: 3px; padding: 16px 24px 16px 0; }
+    .stat + .stat { border-left: 1px solid var(--c-border); padding-left: 24px; }
+    .stat-num { font-family: 'Shippori Mincho', serif; font-size: 1.55rem; font-weight: 700; color: var(--c-heading); }
+    .stat-lbl { font-size: .74rem; color: var(--c-muted); }
+
+    .open-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 44px; }
+    .open-card {
+      background: var(--c-card); border: 1px solid var(--c-border);
+      border-radius: var(--radius); padding: 30px 34px;
+    }
+    .open-heading {
+      font-family: 'Shippori Mincho', serif; font-size: 1.28rem; font-weight: 700;
+      color: var(--c-heading); margin-bottom: 16px;
+    }
+    .open-subheading {
+      font-size: 1rem; font-weight: 700; color: var(--c-heading); margin: 22px 0 12px;
+    }
+    .challenge-box {
+      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .25);
+      border-radius: var(--radius); padding: 18px 22px; max-width: 78ch;
+    }
+    .challenge-label {
+      font-size: .72rem; font-weight: 700; color: var(--c-main-dark);
+      letter-spacing: 1px; margin-bottom: 6px;
+    }
+    .challenge-text { font-size: .92rem; color: var(--c-text); line-height: 1.9; max-width: 78ch; }
+    .commitment-list {
+      display: flex; flex-direction: column; gap: 10px; margin: 18px 0 22px; max-width: 78ch;
+    }
+    .commitment-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: .9rem; color: var(--c-text); line-height: 1.75;
+    }
+    .commitment-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .25);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; font-weight: 700; color: var(--c-main-dark); margin-top: 3px;
+    }
+
+    .tools-banner { max-width: 1120px; margin: 0 auto; padding: 0 48px 32px; }
+    .tools-row {
+      background: var(--c-surface); border: 1px solid var(--c-border);
+      border-radius: var(--radius); padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .tools-label { font-size: .76rem; font-weight: 700; color: var(--c-heading); }
+    .tools-divider { width: 1px; height: 16px; background: var(--c-border); }
+    .tool-chip {
+      font-size: .78rem; color: var(--c-text); background: var(--c-card);
+      border: 1px solid var(--c-border); padding: 4px 12px; border-radius: 99px;
+    }
+    .tools-note { font-size: .76rem; color: var(--c-muted); margin-left: auto; }
+
+    .section { max-width: 1120px; margin: 0 auto; padding: 0 48px 64px; }
+    .progress-bar-wrap {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 30px;
+      background: var(--c-card); border: 1px solid var(--c-border);
+      border-radius: var(--radius); padding: 14px 20px;
+    }
+    .prog-label { font-size: .78rem; font-weight: 700; color: var(--c-heading); white-space: nowrap; }
+    .prog-track { flex: 1; height: 8px; background: var(--c-surface); border-radius: 99px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: var(--c-main); border-radius: 99px; transition: width .3s ease; }
+    .prog-pct { font-size: .78rem; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .part-head { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; }
+    .part-label {
+      font-size: .72rem; font-weight: 700; color: var(--c-main-dark);
+      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .24);
+      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
+    }
+    .part-title {
+      font-family: 'Shippori Mincho', serif; font-size: 1.15rem; font-weight: 700; color: var(--c-heading);
+    }
+    .part-line { flex: 1; height: 1px; background: var(--c-border); }
+    .part-count { font-size: .75rem; color: var(--c-muted); white-space: nowrap; }
+
+    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
+    .lesson-card {
+      background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius);
+      display: flex; align-items: center; text-decoration: none; color: inherit;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease; overflow: hidden;
+    }
+    a.lesson-card:hover { transform: translateX(3px); border-color: rgba(22, 125, 141, .55); background: #f9fcfd; }
+    .lesson-card.is-upcoming { background: #fbfcfd; opacity: .82; }
+    .lesson-band { width: 4px; align-self: stretch; flex-shrink: 0; }
+    .band-1 { background: var(--c-a2); }
+    .band-2 { background: var(--c-a1); }
+    .band-3 { background: var(--c-a3); }
+    .band-4 { background: var(--c-a2); opacity: .8; }
+    .band-5 { background: var(--c-a5); }
+    .band-6 { background: var(--c-main); opacity: .65; }
+    .lesson-body { padding: 15px 20px; flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; }
+    .lesson-num { font-size: .75rem; color: var(--c-muted); white-space: nowrap; min-width: 34px; font-variant-numeric: tabular-nums; }
+    .lesson-title { font-size: .94rem; font-weight: 500; flex: 1; min-width: 0; line-height: 1.5; color: var(--c-heading); }
+    .lesson-status { font-size: .72rem; padding: 3px 10px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
+    .status-available { background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .24); color: var(--c-main-dark); }
+    .status-done { background: #e8f5ee; border: 1px solid rgba(45, 125, 116, .28); color: #246859; }
+    .status-upcoming { background: var(--c-surface); border: 1px solid var(--c-border); color: var(--c-muted); }
+    .lesson-arrow { font-size: .85rem; color: var(--c-main); padding: 0 18px; opacity: .7; }
+    a.lesson-card:hover .lesson-arrow { opacity: 1; }
+
+    .output-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 72px; }
+    .output-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .output-card {
+      background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius);
+      padding: 20px 22px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .output-card.featured { background: var(--c-main-soft); border-color: rgba(22, 125, 141, .36); }
+    .output-num { font-size: .72rem; color: var(--c-main-dark); font-weight: 700; letter-spacing: .5px; }
+    .output-title { font-family: 'Shippori Mincho', serif; font-size: .98rem; font-weight: 700; line-height: 1.45; color: var(--c-heading); }
+    .output-desc { font-size: .82rem; color: var(--c-muted); line-height: 1.75; }
+    .output-card a.output-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px;
+      font-size: .8rem; color: var(--c-main-dark); text-decoration: none; font-weight: 700;
+    }
+    .output-card a.output-link:hover { text-decoration: underline; }
+
+    .footer {
+      border-top: 1px solid var(--c-border); background: var(--c-surface);
+      padding: 28px 48px; display: flex; align-items: center; gap: 16px;
+    }
+    .footer-logo { font-family: 'Shippori Mincho', serif; font-size: .9rem; font-weight: 700; color: var(--c-muted); }
+    .footer-note { font-size: .76rem; color: var(--c-muted); }
+
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--c-main); outline-offset: 3px; border-radius: var(--radius-sm); }
+
+    @media (max-width: 1024px) {
+      .topbar { padding: 0 32px; }
+      .hero { padding: 56px 32px 42px; }
+      .open-section, .tools-banner, .section, .output-section { padding-left: 32px; padding-right: 32px; }
+      .output-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .topbar { height: 58px; padding: 0 18px; gap: 8px; }
+      .topbar-sub, .topbar-divider { display: none; }
+      .hero { padding: 42px 20px 34px; }
+      .open-section, .tools-banner, .section, .output-section { padding-left: 20px; padding-right: 20px; }
+      .open-card { padding: 22px 20px; }
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
+      .stat { padding: 14px 16px 14px 0; }
+      .stat + .stat { padding-left: 16px; }
+      .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--c-border); }
+      .stat:nth-child(4) { border-top: 1px solid var(--c-border); }
+      .tools-note { width: 100%; margin-left: 0; }
+      .lesson-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; padding: 14px 16px; }
+      .lesson-status { grid-column: 2; justify-self: start; }
+      .output-grid { grid-template-columns: 1fr; }
+      .footer { padding: 22px 20px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰（6 小時網頁版實務）</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">跨平台通用方法</span>
+  </header>
+
+  <section class="hero" id="main">
+    <div class="hero-eyebrow">Course · AI 辦公基礎實戰（6h）</div>
+    <h1 class="hero-title">AI 辦公基礎實戰<br>從底層直覺到帶走即戰工作流</h1>
+    <p class="hero-desc">這門課教的是適用於 <strong>ChatGPT、Claude、Grok、Gemini</strong> 等所有主流網頁版 AI（無論免費或付費帳號）的通用工作方法。課堂上為了不讓大家先花錢訂閱，我們以免費額度最高、且擁有免費環境中獨一無二查證工具 <strong>Gemini Notebook</strong> 的 Google Gemini 作為共同示範，帶你從底層直覺與五控制桿，一路練到日常辦公工作流與 4 支助教技能。</p>
+    <div class="hero-divider"></div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-lbl">學習章節</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">19</div>
+        <div class="stat-lbl">實作單元</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6h</div>
+        <div class="stat-lbl">課程時數</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-lbl">即戰技能包</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="open-section">
+    <div class="open-card">
+      <div class="open-heading">開場先想一件事：把自己當成 AI 的 PM</div>
+      <div class="challenge-box">
+        <div class="challenge-label">為什麼現在還要學怎麼問 AI</div>
+        <div class="challenge-text">現在的 AI 隨便問一句就能寫出一段看起來很順的文字，但也正因為它太順了，人的工作不該只停在「叫它生出來」，而是像 PM 一樣給事實、劃邊界、看結果驗收，並對最後寄出去的內容負責。</div>
+      </div>
+
+      <div class="open-subheading">真實職場縮影：雅雯回覆客戶詢價信，差點替公司越權承諾</div>
+      <p class="challenge-text">雅雯是公司的業務專員。某天下午她收到客戶來信，對方問公司能不能下週一開始供貨、有沒有九折，以及五天內能不能交貨。這些問題需要查最新庫存、折扣政策與主管核准，但她手邊暫時沒有完整答案。雅雯先把來信丟給 AI，只補了一句「幫我寫得專業又親切」。結果 AI 為了把信寫得像樣，順手補出了「下週一開始供貨、提供九折優惠、五天內交貨」的漂亮回覆。雅雯差點直接複製寄出，直到逐句重看才嚇一跳——AI 已經替公司做了承諾。</p>
+
+      <div class="commitment-list">
+        <div class="commitment-item"><div class="commitment-dot">1</div><span><strong>事實缺口：</strong>沒給日期、折扣與交期，AI 為了接順句子自己補上。</span></div>
+        <div class="commitment-item"><div class="commitment-dot">2</div><span><strong>權限缺口：</strong>AI 不知道你有沒有權限代表公司點頭答應。</span></div>
+        <div class="commitment-item"><div class="commitment-dot">3</div><span><strong>時間缺口：</strong>價格、庫存與規定隨時在變，AI 沒辦法自己查你的最新現況。</span></div>
+        <div class="commitment-item"><div class="commitment-dot">4</div><span><strong>責任缺口：</strong>出了客訴或賠償，扛責任的是人，不是 AI。</span></div>
+        <div class="commitment-item"><div class="commitment-dot">5</div><span><strong>檢查缺口：</strong>文字越流暢，人越容易鬆懈、跳過逐句核對。</span></div>
+      </div>
+
+      <div class="challenge-box">
+        <div class="challenge-label">這 6 小時你要練的實戰節奏</div>
+        <div class="challenge-text">先把「已知事實」「未定事項」「不能踩的紅線」分開交辦；沒資料時要求它標示 <code>〔待補〕</code>；拿到草稿後自己核對數字、來源與權限再送出。從第一章 1.1 開始，每個單元都會直接帶你打開網頁版 AI（課堂以 Gemini 示範）親手實測。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tools-banner">
+    <div class="tools-row">
+      <div class="tools-label">課程示範與通用工具</div>
+      <div class="tools-divider"></div>
+      <div class="tool-chip">主流網頁版 AI（Gemini / ChatGPT / Claude / Grok）</div>
+      <div class="tool-chip">Gemini Notebook（原 NotebookLM）</div>
+      <div class="tool-chip">Gemini Skills（.zip 技能包）</div>
+      <div class="tool-chip">Google 文件</div>
+      <div class="tool-chip">Google 試算表</div>
+      <span class="tools-note">課堂不需付費訂閱，以 Google Gemini 示範（Notebook 免費帳號每本上限 50 筆來源）</span>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="progress-bar-wrap">
+      <div class="prog-label">學習進度</div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <div class="prog-pct" id="prog-pct">已瀏覽 0 / 19 單元</div>
+    </div>
+
+    <!-- 章一 -->
+    <div class="part-head">
+      <div class="part-label">章一</div>
+      <div class="part-title">認識網頁版 AI 與有效溝通</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch1-count">0 / 4</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch1/CH1-1.html" data-unit="ch1/CH1-1.html">
+        <div class="lesson-band band-1"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">1.1</div>
+          <div class="lesson-title">AI 能幫我做什麼：先看懂目前 AI 工具的強項與罩門</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch1/CH1-2.html" data-unit="ch1/CH1-2.html">
+        <div class="lesson-band band-1"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">1.2</div>
+          <div class="lesson-title">打開網頁版 AI（以 Gemini 為例）：介面導覽與日常對話實戰</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch1/CH1-3.html" data-unit="ch1/CH1-3.html">
+        <div class="lesson-band band-1"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">1.3</div>
+          <div class="lesson-title">一般對話 vs Gemini Notebook：短期工作桌與長期查證庫</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch1/CH1-4.html" data-unit="ch1/CH1-4.html">
+        <div class="lesson-band band-1"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">1.4</div>
+          <div class="lesson-title">有效溝通第一步：用「五控制桿」控住口徑與防腦補</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+
+    <!-- 章二 -->
+    <div class="part-head">
+      <div class="part-label">章二</div>
+      <div class="part-title">提示詞控制與多輪救稿</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch2-count">0 / 3</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch2/CH2-1.html" data-unit="ch2/CH2-1.html">
+        <div class="lesson-band band-2"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">2.1</div>
+          <div class="lesson-title">進階指令技巧：在五控制桿之上疊加「角色」與「範例」</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch2/CH2-2.html" data-unit="ch2/CH2-2.html">
+        <div class="lesson-band band-2"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">2.2</div>
+          <div class="lesson-title">調整風格與語氣：具體描述與「降火氣」改寫</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch2/CH2-3.html" data-unit="ch2/CH2-3.html">
+        <div class="lesson-band band-2"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">2.3</div>
+          <div class="lesson-title">反覆修正與自審（Repair）：去識別化客訴救稿實戰</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+
+    <!-- 章三 -->
+    <div class="part-head">
+      <div class="part-label">章三</div>
+      <div class="part-title">文書、表格與長文工作演練</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch3-count">0 / 3</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch3/CH3-1.html" data-unit="ch3/CH3-1.html">
+        <div class="lesson-band band-3"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">3.1</div>
+          <div class="lesson-title">週報與行政文書：控住「已完成 vs 待追蹤」口徑</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch3/CH3-2.html" data-unit="ch3/CH3-2.html">
+        <div class="lesson-band band-3"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">3.2</div>
+          <div class="lesson-title">雜亂表格整理：AI 洗結構、Google 試算表算總額</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch3/CH3-3.html" data-unit="ch3/CH3-3.html">
+        <div class="lesson-band band-3"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">3.3</div>
+          <div class="lesson-title">長文變重點：擋住擅自推算與追問查核</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+
+    <!-- 章四 -->
+    <div class="part-head">
+      <div class="part-label">章四</div>
+      <div class="part-title">簡報零加料產線</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch4-count">0 / 3</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch4/CH4-1.html" data-unit="ch4/CH4-1.html">
+        <div class="lesson-band band-4"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">4.1</div>
+          <div class="lesson-title">受控簡報大綱：沒定案的價格與預算先留〔待補〕</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch4/CH4-2.html" data-unit="ch4/CH4-2.html">
+        <div class="lesson-band band-4"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">4.2</div>
+          <div class="lesson-title">單頁展開不加料：投影片文案與上台講稿</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch4/CH4-3.html" data-unit="ch4/CH4-3.html">
+        <div class="lesson-band band-4"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">4.3</div>
+          <div class="lesson-title">貼題配圖：避開罐頭圖，用 Gemini「+ → 建立圖像」生圖</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+
+    <!-- 章五 -->
+    <div class="part-head">
+      <div class="part-label">章五</div>
+      <div class="part-title">會議全流程自動化</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch5-count">0 / 3</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch5/CH5-1.html" data-unit="ch5/CH5-1.html">
+        <div class="lesson-band band-5"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">5.1</div>
+          <div class="lesson-title">會議轉文字實務：Google 文件語音輸入與前置整理</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch5/CH5-2.html" data-unit="ch5/CH5-2.html">
+        <div class="lesson-band band-5"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">5.2</div>
+          <div class="lesson-title">三區分離會議紀錄：把「原則同意」和「已拍板」切開</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch5/CH5-3.html" data-unit="ch5/CH5-3.html">
+        <div class="lesson-band band-5"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">5.3</div>
+          <div class="lesson-title">行政收尾優化：開會通知防編時間與截止日</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+
+    <!-- 章六 -->
+    <div class="part-head">
+      <div class="part-label">章六</div>
+      <div class="part-title">Agent 安全護欄與 4 支核心技能</div>
+      <div class="part-line"></div>
+      <div class="part-count" id="ch6-count">0 / 3</div>
+    </div>
+    <div class="lesson-list">
+      <a class="lesson-card" href="ch6/CH6-1.html" data-unit="ch6/CH6-1.html">
+        <div class="lesson-band band-6"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">6.1</div>
+          <div class="lesson-title">安裝與呼叫 ta-core ＋ ta-work：建立辦公行政幕僚</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch6/CH6-2.html" data-unit="ch6/CH6-2.html">
+        <div class="lesson-band band-6"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">6.2</div>
+          <div class="lesson-title">安全護欄與 AI Agent：去識別化、防指令注入與 Deep Research 定位</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+      <a class="lesson-card" href="ch6/CH6-3.html" data-unit="ch6/CH6-3.html">
+        <div class="lesson-band band-6"></div>
+        <div class="lesson-body">
+          <div class="lesson-num">6.3</div>
+          <div class="lesson-title">課後助教與顧問：ta-learning（6 段解說／/quiz）＋ ta-work-skillarchitect</div>
+          <div class="lesson-status status-available">可學習</div>
+        </div>
+        <div class="lesson-arrow" aria-hidden="true">→</div>
+      </a>
+    </div>
+  </main>
+
+  <section class="output-section">
+    <div class="part-head" style="margin-top:0;">
+      <div class="part-label">素材庫</div>
+      <div class="part-title">課堂實作檔案與 4 支核心技能包（.zip 直接安裝）</div>
+      <div class="part-line"></div>
+    </div>
+    <div class="output-grid">
+      <div class="output-card featured">
+        <div class="output-num">手冊 · Notebook 核心來源</div>
+        <div class="output-title">課後核心速查指南</div>
+        <div class="output-desc">匯入 Gemini Notebook，搭配 ta-core 與 ta-learning 使用，涵蓋五控制桿、防雷口訣與安全護欄。</div>
+        <a class="output-link" href="assets/datasets/after-class-guide.md" download>下載速查指南 (.md) →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">技能 01 · 來源與寫入治理</div>
+        <div class="output-title">ta-core.zip</div>
+        <div class="output-desc">管來源優先序、誠實宣告無資料，以及寫入筆記前先預覽確認。</div>
+        <a class="output-link" href="assets/skills/ta-core.zip" download>下載 ta-core.zip →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">技能 02 · 辦公行政幕僚</div>
+        <div class="output-title">ta-work.zip</div>
+        <div class="output-desc">搭配工作筆記本處理週報、會議決議、SOP 查核與未決風險標示。</div>
+        <a class="output-link" href="assets/skills/ta-work.zip" download>下載 ta-work.zip →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">技能 03 · 課後數位小老師</div>
+        <div class="output-title">ta-learning.zip</div>
+        <div class="output-desc">預設 6 段式講義解說；輸入 /quiz 啟動單題隨堂診斷測驗。</div>
+        <a class="output-link" href="assets/skills/ta-learning.zip" download>下載 ta-learning.zip →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">技能 04 · 重複任務顧問</div>
+        <div class="output-title">ta-work-skillarchitect.zip</div>
+        <div class="output-desc">協助評估每週重複工作是否值得做成固定工作流（初階班僅呼叫評估）。</div>
+        <a class="output-link" href="assets/skills/ta-work-skillarchitect.zip" download>下載 ta-work-skillarchitect.zip →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">模板包 · 12 條短指令</div>
+        <div class="output-title">prompts-12-pack.txt</div>
+        <div class="output-desc">收錄全課 12 條高頻短模板（含跨平台交接包與五控制桿），方便課後複製取用。</div>
+        <a class="output-link" href="assets/datasets/prompts-12-pack.txt" download>下載 12 條模板 (.txt) →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">練習素材 · 1.3 / 5.2 / 5.3</div>
+        <div class="output-title">Q2 業績檢討逐字稿</div>
+        <div class="output-desc">90 分鐘會議純錄音逐字稿（僅含音檔時間碼、不預標發言人），第一章用來實測 Gemini Notebook 查證，第五章練三區會議紀錄與防猜負責人。</div>
+        <a class="output-link" href="assets/datasets/meeting-transcript-sample.txt" download>下載逐字稿 (.txt) →</a>
+      </div>
+      <div class="output-card">
+        <div class="output-num">練習素材 · 2.3 / 3.1 / 3.2</div>
+        <div class="output-title">客訴、週報與髒表格素材</div>
+        <div class="output-desc">含去識別化客訴信、第 17 週工作日誌與 12 列含重複／外幣的報帳明細。</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+          <a class="output-link" style="margin-top:0;padding-top:0;" href="assets/datasets/complaint-sample.txt" download>客訴信</a>
+          <a class="output-link" style="margin-top:0;padding-top:0;" href="assets/datasets/week-tasks-sample.txt" download>工作日誌</a>
+          <a class="output-link" style="margin-top:0;padding-top:0;" href="assets/datasets/messy-table-sample.txt" download>髒表格</a>
+        </div>
+      </div>
+      <div class="output-card">
+        <div class="output-num">練習素材 · 3.3 / 4.1–4.3</div>
+        <div class="output-title">專案更新信與簡報素材</div>
+        <div class="output-desc">長文摘要查核練習信件，以及「智慧保溫瓶 X1」留白簡報產品素材。</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+          <a class="output-link" style="margin-top:0;padding-top:0;" href="assets/datasets/long-doc-sample.txt" download>長文信件</a>
+          <a class="output-link" style="margin-top:0;padding-top:0;" href="assets/datasets/slides-source-sample.txt" download>簡報素材</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 以原版 Office AI v5 為底稿演進</span>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var visited = JSON.parse(localStorage.getItem('office-ai-v6-visited') || '[]');
+        var ch1Keys = ['ch1/CH1-1.html', 'ch1/CH1-2.html', 'ch1/CH1-3.html', 'ch1/CH1-4.html'];
+        var ch2Keys = ['ch2/CH2-1.html', 'ch2/CH2-2.html', 'ch2/CH2-3.html'];
+        var ch3Keys = ['ch3/CH3-1.html', 'ch3/CH3-2.html', 'ch3/CH3-3.html'];
+        var ch4Keys = ['ch4/CH4-1.html', 'ch4/CH4-2.html', 'ch4/CH4-3.html'];
+        var ch5Keys = ['ch5/CH5-1.html', 'ch5/CH5-2.html', 'ch5/CH5-3.html'];
+        var ch6Keys = ['ch6/CH6-1.html', 'ch6/CH6-2.html', 'ch6/CH6-3.html'];
+        var ch1Done = 0;
+        var ch2Done = 0;
+        var ch3Done = 0;
+        var ch4Done = 0;
+        var ch5Done = 0;
+        var ch6Done = 0;
+        document.querySelectorAll('a.lesson-card[data-unit]').forEach(function (card) {
+          var key = card.getAttribute('data-unit');
+          if (visited.indexOf(key) >= 0) {
+            var badge = card.querySelector('.lesson-status');
+            if (badge) {
+              badge.textContent = '已瀏覽';
+              badge.className = 'lesson-status status-done';
+            }
+          }
+        });
+        ch1Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch1Done += 1; });
+        ch2Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch2Done += 1; });
+        ch3Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch3Done += 1; });
+        ch4Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch4Done += 1; });
+        ch5Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch5Done += 1; });
+        ch6Keys.forEach(function (k) { if (visited.indexOf(k) >= 0) ch6Done += 1; });
+        var ch1El = document.getElementById('ch1-count');
+        var ch2El = document.getElementById('ch2-count');
+        var ch3El = document.getElementById('ch3-count');
+        var ch4El = document.getElementById('ch4-count');
+        var ch5El = document.getElementById('ch5-count');
+        var ch6El = document.getElementById('ch6-count');
+        if (ch1El) ch1El.textContent = ch1Done + ' / 4';
+        if (ch2El) ch2El.textContent = ch2Done + ' / 3';
+        if (ch3El) ch3El.textContent = ch3Done + ' / 3';
+        if (ch4El) ch4El.textContent = ch4Done + ' / 3';
+        if (ch5El) ch5El.textContent = ch5Done + ' / 3';
+        if (ch6El) ch6El.textContent = ch6Done + ' / 3';
+        var allKeys = ch1Keys.concat(ch2Keys, ch3Keys, ch4Keys, ch5Keys, ch6Keys);
+        var totalDone = 0;
+        allKeys.forEach(function (k) { if (visited.indexOf(k) >= 0) totalDone += 1; });
+        var pctEl = document.getElementById('prog-pct');
+        var fillEl = document.getElementById('prog-fill');
+        if (pctEl) pctEl.textContent = '已瀏覽 ' + totalDone + ' / 19 單元';
+        if (fillEl) fillEl.style.width = Math.min(100, Math.round((totalDone / 19) * 100)) + '%';
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

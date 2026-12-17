@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.3 一般對話 vs Gemini Notebook：短期工作桌與長期查證庫｜AI 辦公基礎實戰</title>
+  <meta name="description" content="分清楚一般網頁版對話與 Gemini Notebook 的真實分工：Notebook 是免費環境中少見的專職查證庫但生成彈性較有限；留在 Gemini 寫稿可直接掛載 Notebook，跨平台（ChatGPT／Claude／Grok）才需萃取背景摘要。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章一 · 1.3</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節一 · 認識網頁版 AI 與有效溝通</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 1.3</span>
+    </div>
+    <h1 class="lesson-title">一般對話 vs Gemini Notebook：短期工作桌與長期查證庫</h1>
+    <p class="lesson-tagline">寫邀請信或改語氣，開一般 AI 對話視窗最快；但要翻 90 分鐘逐字稿或數十份公司規定、而且每句都得回頭核對原文，就需要 Google 生態中相當獨特的查證工具——Gemini Notebook。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>分清「一般對話寫稿」與「Gemini Notebook 查證」兩者何時該選誰</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用同一份會議逐字稿實測「點引用直接跳回原文」的查證手感</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>懂得依免費帳號每本 50 筆來源為基準，規劃自己的長期筆記本</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">為什麼有了一般 AI 對話，還需要 <em>Gemini Notebook</em>？</h2>
+      <p class="body-text">如果今天只是要起草一封部門公告，打開 Gemini、ChatGPT、Claude 或 Grok 的一般對話框貼上重點最快。但換個真實一點的狀況：主管交給你一份 90 分鐘的《Q2 業績檢討逐字稿》，或是十幾份客戶合約與公司報帳辦法，要你確認「某條產品線到底預計幾月拿到法規證照」，而且回報時得經得起追問「這句話在檔案哪裡講的」。</p>
+      <p class="body-text">這時候如果只用一般對話框，會馬上遇到兩個麻煩：第一，對話裡的回答很少附上可點擊的原文段落位置，資料一長你自己翻半天；第二，上一節提過一般對話只是「短期工作桌」，換開一個新對話，昨天貼進去的會議紀錄就沒了，得一次次重新上傳。</p>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">實務分工：<em>查證歸 Notebook，寫稿回 Gemini</em></h2>
+      <p class="body-text"><strong>Gemini Notebook（原 NotebookLM）</strong> 是 Google 在免費環境中相當獨一無二的查證庫（免費帳號每本筆記本最多可放入 50 筆來源）。你先把逐字稿、SOP 或講義加進來，之後提問時它會嚴格鎖定這些資料回答，並在句子旁邊掛上可點擊的數字標記，點一下就能回到原文段落核對。</p>
+      <p class="body-text">不過實務上要看清一個重要限制：<strong>Gemini Notebook 的底層模型與生成彈性不如一般網頁版對話（無論是 Gemini、ChatGPT、Claude 或 Grok），並不適合直接拿來靈活寫長稿、調複雜版型或做大量多輪改寫</strong>。它最適合的工作是「把多份資料整理乾淨、抓出可信依據」；真正要把查出來的材料寫成對外信、簡報或表格，留在 Google Gemini 時直接用輸入框左側 <code>+</code> 號（點「<code>+ → 更多上傳選項 → 筆記本</code>」或輸入 <code>@Gemini Notebook</code>）掛載你的 Notebook 即可，唯有跨去 ChatGPT、Claude 或 Grok 寫稿時，才先在 Notebook 萃取出一段附出處的背景摘要複製過去。</p>
+
+      <div class="clean-table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>工具角色</th>
+              <th>核心強項</th>
+              <th>日常接力做法</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Gemini Notebook</strong><br>（長期查證庫）</td>
+              <td>多文件比對、講義解惑、每段結論附可點擊的數字引用回原文</td>
+              <td>專心做整理與查證；若平常習慣在 ChatGPT、Claude 或 Grok 寫稿，才先在這裡萃取出附出處的「背景摘要」帶走。</td>
+            </tr>
+            <tr>
+              <td><strong>一般網頁版對話</strong><br>（短期工作桌）</td>
+              <td>模型生成彈性完整，適合起草、改寫語氣、表格清洗與執行工作流</td>
+              <td>各家平台皆適用；若留在 Google Gemini 寫稿最省事，開新對話點 <code>+ → 更多上傳選項 → 筆記本</code>（或輸入 <code>@Gemini Notebook</code>）直接掛載筆記本，同時保有依據與寫稿彈性。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">同一份逐字稿實測：<em>親眼看「有引用回原文」的差別</em></h2>
+      <p class="body-text">現在我們拿同一份 90 分鐘的會議逐字稿，在兩個工具問完全一樣的問題。請先點擊下方下載測試素材（純屬教學虛構資料），再依序做示範 A 與示範 B 的對照。</p>
+
+      <a class="dataset-link" href="../assets/datasets/meeting-transcript-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>meeting-transcript-sample.txt（Q2 業績檢討會議逐字稿）</span>
+      </a>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 同一份逐字稿，問同一句話</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">示範 A：上傳逐字稿進一般 Gemini 網頁版問</div>
+          <p class="body-text" style="margin-bottom:8px;">在 Gemini 網頁版點輸入框左側 <code>+ → 上傳檔案</code> 加入剛才下載的 <code>meeting-transcript-sample.txt</code>，再複製以下問題一併送出：</p>
+          <div class="dialog-box" id="u13-q">這份會議逐字稿裡，業務二部醫療器材線的問題預計什麼時候解決？</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u13-q', this)">複製問題</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>根據逐字稿，業務二部醫療器材線因 TFDA 補件通知（需補齊三項試驗報告）導致法規認證卡關，研發部門目前正在處理中，預計取得認證（解決問題）的時間為：<br>
+              • 最樂觀：5 月中<code>（）</code>；最保守：6 月底<code>（）</code>。<br>
+              • 此外，產品上市延後至 5 月<code>（）</code>，預期可能要到 5 月底才會有業績<code>（）</code>，因此<strong>會中決議</strong>將該線原訂 Q2 預估的 300 萬業績延後至 Q3，並將業務二部 Q2 目標下修為 2,200 萬<code>（、）</code>。</p>
+            </div>
+            <div class="expected-note">丟進一般對話框雖然答得出 5 月中／6 月底，卻同時冒出兩個破綻：第一，不但沒有可點擊跳回原文的位置（連原本的方括號時間碼都常被畫面吃成空括號 <code>（）</code>）；第二，它順口把還沒報給總經理核准的目標調整寫成「<strong>會中決議</strong>」。文件一多，回頭核對就會變慢。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">示範 B：把逐字稿加進 Gemini Notebook 再問同一題</div>
+          <p class="body-text" style="margin-bottom:8px;">打開 Gemini Notebook 建立一本新筆記本，把剛才下載的逐字稿上傳成來源，再複製下面同一個問題送出：</p>
+          <div class="dialog-box" id="u13-nb">這份會議逐字稿裡，業務二部醫療器材線的問題預計什麼時候解決？</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u13-nb', this)">複製問題</button>
+            <a class="btn-drill-gemini" href="https://notebooklm.google.com" target="_blank" rel="noopener">開啟 Gemini Notebook 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回</div>
+            <div class="expected-body">
+              <p>業務二部醫療器材線的問題主要是法規認證卡關（上週收到 TFDA 補件通知，需補三項試驗報告），研發團隊目前已在處理中，會議中提到的預計解決與影響時程如下：<br>
+              • 取得認證時間：最樂觀為 5 月中拿到認證，最保守則要到 6 月底。<br>
+              • 產品上市時間：原定時程已延後至 5 月。<br>
+              • 業績產生與目標調整：會議中評估醫療線可能要到 5 月底才會開始有業績；為反映此延遲，<strong>會中建議</strong>將醫療線預估的 300 萬業績延後至 Q3，並將業務二部 Q2 業績目標由 2,500 萬下修至 2,200 萬。</p>
+            </div>
+            <div class="expected-note">對照一般對話框，Gemini Notebook 沒有替純錄音逐字稿擅自補上不存在的發言人姓名，也精準守住「<strong>會中建議</strong>」而非寫成「決議」；實務上以<strong>上傳檔案</strong>方式匯入來源時，回答旁還會附上可點擊的數字引用，點一下就能直接跳回左側原文 <code>[04:30]</code>／<code>[06:25]</code> 段落一秒核對（提醒：改用「複製的文字」貼入時，新版介面會視為唯讀記事，可能不顯示數字引用標記）。</div>
+          </div>
+
+          <figure class="figure-shot" style="margin-top:16px;margin-bottom:4px;">
+            <img src="../assets/screenshots/gemini-notebook.png" alt="Gemini Notebook 畫面：左側顯示已匯入的來源檔案，中間回答段落附有數字引用標記可點回原文">
+            <figcaption>圖三：Gemini Notebook 介面。左側勾選要查詢的來源，回答裡的數字標記可直接跳回原文發言處。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">每本 <em>50 筆來源怎麼留空間</em>，以及第六章的升級方向</h2>
+      <p class="body-text">免費帳號的 Gemini Notebook 每本上限是 <strong>50 筆來源</strong>（付費方案上限更高，但依 50 筆規劃最能跨帳號通用），不要第一天就把零碎草稿塞滿。實務上建議把核心定案文件（制度、SOP、正式講義）控制在 35 筆以內、輔助參考資料 10 筆以內，至少預留 5 筆空位給後續更新；如果是同一主題的零碎勘誤或補充筆記，優先合併進同一份文字筆記就好。</p>
+      <p class="body-text">到了第六章，我們還會把這套知識庫再往上升一階：把現成的助教技能包（<code>.zip</code>）裝進 Gemini，讓 Notebook 專心管「可靠依據」、技能負責管「做事與查核規矩」、Gemini 網頁版負責寫出好成品。</p>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>查依據用 Notebook，寫成品回 Gemini（用 <code>+</code> 掛載 Notebook 最順手）。</strong>工具分工清楚了，最後一節 1.4 我們就來學怎麼用「五控制桿」把話講死，鎖住 1.1 那封差點越權的客戶通知信。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節一 · 認識網頁版 AI 與有效溝通</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH1-2.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>1.2 打開網頁版 AI（以 Gemini 為例）</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH1-4.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>1.4 用「五控制桿」控住口徑與防腦補</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節一</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch1/CH1-3.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.3 貼題配圖：避開罐頭圖，用 Gemini「+ → 建立圖像」生圖｜AI 辦公基礎實戰</title>
+  <meta name="description" content="在一般對話問配圖，AI 給的是描述與常夾帶握手、齒輪等罐頭元素；學會寫出「主體＋場景＋光線＋留白區＋禁字」具體規格，並搭配圖庫關鍵字與 Gemini「+ → 建立圖像」切換 16:9 橫式生圖、調整圖層貼進 Google 簡報或 Gamma。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章四 · 4.3</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節四 · 簡報零加料產線</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 4.3</span>
+    </div>
+    <h1 class="lesson-title">貼題配圖：避開罐頭圖，用 Gemini「+ → 建立圖像」生圖</h1>
+    <p class="lesson-tagline">做簡報最後一關最容易顯得廉價的，就是滿頁「上升箭頭、溫度計徽章、甜甜圈預算圖」或找不到的抽象意境照。這節教你先用五控制桿拿到具體到可拍可搜的視覺規格（還附留白區與圖庫關鍵字），再點進 Gemini 輸入框左側「<code>+ → 建立圖像</code>」切換 16:9 生成乾淨留白橫圖，避開貼進簡報時的圖層遮擋與尺寸陷阱。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>分清楚「配圖文字規格」與「生圖工具指令」的差別，避開罐頭圖與偷藏假預算佔比的圖表建議</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>寫出含「實體材質＋場景＋光線＋16:9 單側留白＋禁字聲明」的規格，並取得跨平台都能用的圖庫中英文搜尋詞</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>實操 Gemini「<code>+ → 建立圖像</code>」手動選「顯示比例 → 16:9」生出橫圖，再依 Google 簡報或 Gamma 的正確方式貼入與排底層</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">為什麼隨便問配圖，<em>不只罐頭味重，還會偷帶假資料？</em></h2>
+      <p class="body-text">簡報文字與講稿都控乾淨後，許多人最後會順手問 AI「幫這幾頁建議配圖」。在一般文字對話裡，AI 給的本來是文字建議而不是圖片；更重要的是，實測隨便問時它除了推薦「上升折線圖、儀表板圖示、溫度計與 12H 向量徽章」這類放哪都行的罐頭元素外，講到行銷頁還會推薦你畫一張「甜甜圈預算佔比圖（例如廣告投放、KOL 合作、平台活動費）」——<strong>連配圖建議都在偷偷補寫你沒決定過的預算拆分！</strong></p>
+      <p class="body-text">另一個更常見的實務踩雷是：學員把「雙拼情境照＋手機 App 進度條＋12H 徽章」整串複雜建議直接拿去 AI 生圖，結果生出來的圖上擠滿亂碼中文字與扭曲介面，連擺標題的空白處都沒有。</p>
+
+      <figure class="figure-shot">
+        <img src="../assets/screenshots/gemini-plus-menu.png" alt="Google Gemini 輸入框左側加號展開選單：包含上傳檔案、加入雲端硬碟檔案、更多上傳選項、搜尋 Google、建立圖像、建立影片與更多工具">
+        <figcaption>實機位置：點開 Gemini 輸入框左側 <code>+</code> 號選單就能看見「建立圖像」（選單內含上傳檔案、加入雲端硬碟檔案、搜尋 Google、建立圖像、建立影片與更多工具等選項），不需跳去陌生網站即可生成簡報配圖。</figcaption>
+      </figure>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">寫好貼題配圖的 4 個零件，以及<em>跨平台找圖與貼進簡報的關鍵細節</em></h2>
+      <p class="body-text">要把抽象簡報主題變成真正能貼進投影片的乾淨圖片，下指令與選工具時只要記住這四件事：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">用「實體材質與動作」取代抽象詞，也別寫會引出螢幕數字的字眼</div>
+          <div class="step-desc">別寫「展現效率與健康」，要具體描述「一個霧面深藍色的極簡不鏽鋼保溫瓶放在筆電旁邊，旁邊有一隻手正拿起杯蓋」。特別注意：若不希望 AI 在瓶蓋或手機畫出模糊亂碼數字，提示詞應直接描述「霧面不鏽鋼材質／關閉或無字樣桌面」，避開「智慧螢幕／數位顯示」等字眼。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">保留單側文字留白區，並在送出前手動將顯示比例改選 <code>16:9</code></div>
+          <div class="step-desc">要求「主體集中畫面左側，右側半邊保持乾淨淺色桌面或失焦白牆留白，且畫面嚴禁出現文字或模擬浮水印」。實際在 Gemini 點 <code>+ → 建立圖像</code> 並輸入文字後，輸入框下方會浮現<strong>「顯示比例」</strong>選單——預設通常為 <code>1:1</code> 正方形，記得手動點開改選 <strong><code>16:9</code></strong>，才不會生出正方圖放進橫式簡報兩側留黑邊。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">依平台額度與需求分流：圖庫找實拍 vs AI 生提案示意圖</div>
+          <div class="step-desc">免費版 Gemini 生圖每日有張數上限；若你平常使用的是純文字環境（如 Claude）或當日額度用完，直接拿第 2 輪 AI 產出的中英文搜尋詞去 <strong>Unsplash／Pexels</strong> 免費圖庫找真實照片即可（圖庫照片須留意人物肖像權與第三方商標）。無論從圖庫找或 Gemini／ChatGPT 生圖，只要畫面出現的是自有品牌產品，在未定案前都只屬於<strong>〔示意造型，待補實拍〕</strong>，正式對外報告前務必換回實品照並遵守公司圖像授權規範。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content">
+          <div class="step-title">進 Google 簡報記得「移到最底層」，進 Gamma／Canva 改用「下載匯入」</div>
+          <div class="step-desc">把圖帶進簡報時有兩個新手一定會卡的坑：① 在 Google 簡報直接按右鍵／<code>... → 複製</code> 貼上圖片，整張橫圖會蓋在<strong>最上層遮住標題文字</strong>，必須立即對圖片按右鍵選「<strong>排序 → 移到最底層</strong>」（或設為投影片背景），並確保留白區底色與標題字有足夠對比、且頁尾避開圖片極右下角可能帶有的平台角標或浮水印；② 若使用 Gamma 或 Canva，直接剪貼簿貼上經常失敗或跑版，請改點圖片右上角 <code>... → 下載</code> 存成圖檔再匯入版面。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">實測演練：<em>從配圖文字規格，到 Gemini「+ → 建立圖像」實機生圖</em></h2>
+      <p class="body-text">先對比「隨便問配圖」與「五控制桿配圖規格」的差距，接著在第 3 步實機點進 Gemini 輸入框左側 <code>+ → 建立圖像</code>，把比例調成 <code>16:9</code> 生出乾淨留白橫圖：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 從罐頭建議升級為 16:9 留白生圖實作</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI 幫三頁簡報建議配圖</div>
+          <div class="dialog-box" id="u43-d1">幫這份「智慧保溫瓶 X1 上市提案」的這三頁簡報建議配圖：
+1. 專案總覽與上市目標（7 月上市、首月 2,000 個）
+2. 目標客群與核心賣點（25–40 歲上班族、保溫 12 小時、App 記錄喝水量）
+3. 行銷預算與通路規劃（總預算 30 萬、官網＋兩家電商平台）</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u43-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>1. 專案總覽：</strong>……在「2,000 個」的數字旁搭配簡單的<strong>上升折線圖或目標達成儀表板圖示</strong>。<br>
+              <strong>2. 目標客群與賣點：</strong>……放置一支手機畫面截圖（Mockup），並使用<strong>溫度計、時鐘或 12H 徽章</strong>疊加在角落。<br>
+              <strong>3. 行銷預算與通路：</strong>使用<strong>甜甜圈圖呈現 30 萬的預算佔比（例如：廣告投放、KOL 合作、平台活動費等）</strong>，並以<strong>箭頭標示各通路的流量來源</strong>。</p>
+            </div>
+            <div class="expected-note">抓到了兩個通病：① 上升折線、儀表板、溫度計徽章、銷售漏斗箭頭全是放哪一頁都能用的罐頭裝飾，丟去生圖只會產出一堆亂碼；② 第 3 頁配圖建議居然又偷偷補出「廣告投放、KOL 合作、平台活動費」的假預算分類！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿寫視覺規格）：開新對話取得留白描述、圖庫詞與生圖指令</div>
+          <div class="dialog-box" id="u43-d2">【背景】我是產品行銷企劃，要為《智慧保溫瓶 X1》上市簡報準備可以直接進免費圖庫找圖、或丟給 AI 生圖的配圖規格。
+【任務】為下面這三頁簡報各寫一份貼題配圖規格（不要只寫抽象概念）。
+【格式】每頁包含：1. 視覺描述（主體＋場景＋光線＋留白位置）2. 免費圖庫中英文搜尋詞（Unsplash / Pexels 用）3. 挑選第 2 頁「目標客群與核心賣點」寫出一句可直接貼進 Gemini「建立圖像」的橫式生圖指令（要求右側留白放文字、畫面不要出現任何文字或模擬浮水印）。
+【限制】嚴禁出現握手、齒輪、上升箭頭、燈泡、團隊擊掌或空泛「意境照／趨勢圖」等罐頭描述。
+【退路】產品實際外觀細節若未提供，以「霧面深藍色簡約保溫瓶」作為示意描述並註記〔示意造型，待補實拍〕。
+
+三頁簡報主題：
+1. 專案總覽與上市目標（7 月上市、首月 2,000 個）
+2. 目標客群與核心賣點（25–40 歲上班族、保溫 12 小時、App 記錄喝水量）
+3. 行銷預算與通路規劃（總預算 30 萬、官網＋兩家電商平台）</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u43-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄第 2、3 頁與生圖指令）</div>
+            <div class="expected-body">
+              <p><strong>第 2 頁視覺描述：</strong>霧面深藍色簡約保溫瓶<code>〔示意造型，待補實拍〕</code>，旁置顯示純藍圓環進度介面（無文字）之手機；採光充足現代辦公室木質長桌；主體集中左側，右側 50% 以上維持大面積淺色失焦留白。<br>
+              <strong>免費圖庫搜尋詞：</strong><code>上班族 辦公桌 保溫瓶 手機</code> ／ <code>modern workspace thermos bottle laptop copy space right</code><br>
+              <strong>Gemini「建立圖像」橫式生圖指令（節錄）：</strong>商業攝影風格，16:9 橫式構圖。畫面左側三分之一處的淺色橡木辦公桌上，放置一個霧面深藍色簡約圓柱形不鏽鋼保溫瓶<code>〔示意造型，待補實拍〕</code>，旁置手機與筆電邊緣……右側 55% 保持大面積乾淨淺灰白色失焦背景留白……嚴禁出現任何文字、數字、標誌或模擬浮水印。<br>
+              <strong>第 3 頁視覺描述：</strong>俯拍銀灰筆電、平板與保溫瓶<code>〔示意造型，待補實拍〕</code>並列，以實體多螢幕裝置具體呼應「官網＋兩家電商」三通路，不再畫假甜甜圈佔比圖。</p>
+            </div>
+            <div class="expected-note">每一頁都具體到「主體材質＋光線場景＋單側留白超過 50%」，不僅直接給出 <code>copy space right</code> 英文搜圖詞讓純文字平台學員也能去 Unsplash／Pexels 找圖，也給出直接能進下一步生圖的完整提示詞。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 步（實機生圖）：開「新對話」點輸入框左側「<code>+ → 建立圖像</code>」，切 <code>16:9</code> 後送出</div>
+          <p class="body-text" style="margin-bottom:8px;">在 Gemini 左側點擊「<strong>新對話</strong>」，點輸入框左側 <code>+</code> 號選「<strong>建立圖像</strong>」（輸入框會出現 <code>圖片</code> 標籤）。把下方拿掉「智慧／螢幕」字眼的純材質生圖指令貼進輸入框後，點開下方浮現的「<strong>顯示比例</strong>」選單（選項有 <code>1:1</code>、<code>9:16</code>、<code>3:4</code>、<code>4:3</code>、<code>16:9</code>），<strong>從預設 <code>1:1</code> 改選為 <code>16:9</code></strong> 再送出：</p>
+          <div class="dialog-box" id="u43-d3">請生成一張 16:9 橫式寫實照片風格圖片：早晨辦公室靠窗木質桌面，一個霧面深藍色的極簡不鏽鋼保溫瓶放在筆電旁邊，旁邊有一隻手正拿起杯蓋，自然晨光，畫面右側半邊保持乾淨木質桌面與柔和晨光留白方便放置簡報文字，畫面嚴禁出現任何文字、數字、螢幕顯示、假圖庫標誌或模擬浮水印。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u43-d3', this)">複製生圖指令</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話點「+ → 建立圖像」實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">實機生圖觀察（依實際執行畫面說明）</div>
+            <div class="expected-body">
+              <p><strong>畫面結果：</strong>拿掉「智慧／螢幕」改寫實體不鏽鋼材質並將顯示比例切換為 <code>16:9</code> 後，Gemini 產出一張寬螢幕橫式辦公室寫實照——手部、筆電與霧面深藍色保溫瓶集中於左半側，<strong>瓶身與杯蓋表面完全乾淨、沒有任何模糊數字或亂碼</strong>，右側半邊保留大片乾淨木質桌面與柔光留白。<br>
+              <strong>帶進簡報與除錯：</strong>把滑鼠移到圖片右上角點 <code>...</code>（更多選項），可見「<strong>下載</strong>」「<strong>複製</strong>」「<strong>共用</strong>」「<strong>動畫</strong>」四個按鈕。貼進 Google 簡報後記得<strong>對圖片按右鍵 → 排序 → 移到最底層</strong>（若用 Gamma／Canva 則先「下載」圖檔再匯入），並在壓字時留出右下角邊緣空間。若極少數情況碰上生圖首次誤判停住，只要確認文字不含特定品牌或人臉，點回覆下方的「重做」通常即可正常出圖。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換成「左側留白會議室圖」自己生一張，以及<em>章四總結</em></h2>
+      <p class="body-text">現在換你自己換邊構圖試一張：點左側「<strong>新對話</strong>」並點輸入框左側 <code>+ → 建立圖像</code>，貼入下方「<strong>左側留白、右側擺主體</strong>」的指令，<strong>記得把下方「顯示比例」從預設 <code>1:1</code> 改選 <code>16:9</code> 再送出</strong>。生圖完成後檢查三個實戰基準：① 主體有沒有乖乖靠右、左側留白夠不夠放標題與副標？② 瓶身、筆電與光影有沒有變形或亂碼字？③ 貼進 Google 簡報並「移到最底層」（或下載匯入簡報）後，文字與背景對比是否清楚好讀？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 點「+ → 建立圖像」並選 16:9 生成左側留白圖</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u43-solo">請生成一張 16:9 橫式寫實照片風格圖片：現代簡約會議室淺灰色長桌，畫面右側三分之一處直立擺放一個霧面深藍色極簡不鏽鋼保溫瓶，旁邊放著一台闔上螢幕的銀色筆電，自然柔和側面日光，畫面左側三分之二保持大面積乾淨淺灰失焦背景留白方便放置簡報標題，嚴禁在畫面或瓶身上出現任何文字、數字、商標或模擬浮水印。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u43-solo', this)">複製生圖指令</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 生圖練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">章節四總結 · 簡報零加料產線</div>
+        <div class="keypoint-body">這一章打通了簡報不翻車的三段流程：<strong>4.1 受控大綱把未定案項目留成 <code>〔待補〕</code> 並彙整拍板清單（進 Gamma 記得選保留確切文字）、4.2 單頁展開拆出 30 字內投影片短列與口說講稿（講稿與 Q&amp;A 放進演講者備忘稿）、4.3 用實體材質＋16:9 單側留白規格搭配圖庫或「<code>+ → 建立圖像</code>」生出貼題配圖並排好底層順序。</strong>下一章（章五）進入每天最花時間整理的「會議全流程」——從開會當下語音轉文字、把「原則同意」與「已拍板」徹底切開的三區會議紀錄，到不亂編開會時間與地點的行政通知。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節四完成 · 下一章進入會議全流程自動化</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH4-2.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>4.2 單頁展開不加料：投影片文案與上台講稿</span>
+    </a>
+    <a class="nav-btn nav-next" href="../ch5/CH5-1.html" aria-label="下一章">
+      <span><span class="nav-label">下一章 <span aria-hidden="true">→</span></span><br>5.1 會議轉文字實務：Google 文件語音輸入與前置整理</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節四</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch4/CH4-3.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

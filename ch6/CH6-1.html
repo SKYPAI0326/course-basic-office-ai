@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.1 安裝與呼叫 ta-core ＋ ta-work：建立辦公行政幕僚｜AI 辦公基礎實戰</title>
+  <meta name="description" content="把前五章練熟的五控制桿與查證規則打包進 Gemini 技能包（.zip），用 ta-core 管來源優先序、list_sources 命名索引與 Append-only 純新增寫回，搭配 ta-work 結論先行與五段式辦公分析，建立不再每次重貼一長串規則的行政幕僚。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章六 · 6.1</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節六 · Agent 安全護欄與 4 支核心技能</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 6.1</span>
+    </div>
+    <h1 class="lesson-title">安裝與呼叫 <code>ta-core</code> ＋ <code>ta-work</code>：建立辦公行政幕僚</h1>
+    <p class="lesson-tagline">前五章每次開新對話，我們都要貼一次五控制桿、退路口徑與防腦補紅線；如果每週固定要彙整進度、對照會議紀錄或草擬分析報告，一直重貼太累了。這節帶你把已經打包好的 <code>ta-core.zip</code> 與 <code>ta-work.zip</code> 裝進 Gemini（也附上無技能入口或跨平台時的備援做法），讓它自動用「來源優先序、資料不足誠實拒答、結論先行、純新增不覆蓋寫回」替你做事。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>在 Gemini「左側顯示更多 → 自訂 → 技能」正確上傳並安裝 <code>.zip</code> 技能包（避開 Mac Safari 自動解壓縮陷阱），並用 <code>@ta-core @ta-work</code> 喚醒</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看懂 <code>ta-core</code>（來源優先序、<code>list_sources</code> 命名索引、Append-only 純新增寫回）與 <code>ta-work</code>（結論先行、專業簽核隔離、五段式分析）的分工</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>實測三輪辦公幕僚操作：雙資料對照抓衝突、缺資料誠實拒答，以及未掛載工具時的受控寫回預覽</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">先看懂兩支核心技能的分工，並下載<em>實作檔案</em></h2>
+      <p class="body-text">技能（Skills）不是玄學，你可以把它想像成「預先寫好 SOP 與防錯紅線的工作手冊」——裝進帳號後，只要在對話裡輸入 <code>@</code> 叫出來，AI 就會照著這本手冊辦事，不必每次重頭解釋規矩。這節先裝兩支辦公室最常搭在一起用的技能：</p>
+
+      <div class="clean-table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr><th>元件名稱</th><th>負責角色</th><th>實檔內建的硬規矩</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>ta-core.zip</code></strong><br>（共同底座）</td>
+              <td>管規矩、來源順序與寫入保護</td>
+              <td>① <strong>原子推進</strong>：一次交付最小可驗收步驟，變更持久資料先停在確認點；② <strong>來源優先序</strong>：任務 Notebook &gt; 技能參考 &gt; 即時檢索 &gt; 模型知識，缺資料或衝突時如實宣告；③ <strong><code>list_sources</code> 命名索引</strong>：掃描 <code>[類別] 主題_YYYYMMDD</code> 定位來源；④ <strong>純新增獨立來源（Append-only）</strong>：寫回 Notebook 只建獨立新來源，嚴禁覆蓋既有來源（未載入工具時停步提示輸入 <code>@Gemini Notebook</code>，或降級輸出可複製純文字）。</td>
+            </tr>
+            <tr>
+              <td><strong><code>ta-work.zip</code></strong><br>（辦公行政幕僚）</td>
+              <td>管分析角度、簽核邊界與輸出架構</td>
+              <td>需搭配 <code>ta-core</code> 使用：① <strong>結論與可行性先行</strong>、主動對齊歷史前例並標註未決風險；② <strong>專業簽核隔離</strong>：涉及法律、財務、醫療或重大資安合規，明確區分「內部文件紀錄」與「專業人員最終簽核」，不替代正式審查；③ 深入分析預設採 <strong>五段式結構</strong>（核心結論／內部依據／具體分析／外部比對／風險與待確認）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="body-text">請先下載下方這四個檔案（兩支技能 <code>.zip</code> 直接安裝使用，請勿解壓縮或改動內部檔案；兩份工作文字檔作為本節練習素材）：</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px;">
+        <a class="dataset-link" style="margin:0;" href="../assets/skills/ta-core.zip" download>
+          <span class="dataset-link-label">下載技能 01</span>
+          <span>ta-core.zip（底座契約與寫入保護）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/skills/ta-work.zip" download>
+          <span class="dataset-link-label">下載技能 02</span>
+          <span>ta-work.zip（辦公行政幕僚）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/datasets/week-tasks-sample.txt" download>
+          <span class="dataset-link-label">工作素材 A</span>
+          <span>week-tasks-sample.txt（第 17 週日誌）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/datasets/meeting-transcript-sample.txt" download>
+          <span class="dataset-link-label">工作素材 B</span>
+          <span>meeting-transcript-sample.txt（Q2 逐字稿）</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">在 Gemini 安裝技能與守住 <em>3 個實機操作紀律</em></h2>
+      <p class="body-text">在電腦網頁版 Gemini 實機核對過，目前的技能管理頁面並不在左下角齒輪「設定」裡（齒輪裡的偏好設定仍保有舊版 Gem 選項），而是藏在左側欄「<strong>顯示更多 → 自訂 → 技能</strong>」。安裝與呼叫時請照這三步避開新手最常卡住的坑：</p>
+
+      <figure class="figure-shot">
+        <img src="../assets/screenshots/gemini-more-menu.png" alt="Google Gemini 左側欄「顯示更多」展開選單：包含自訂、影片與 Labs 三個項目">
+        <figcaption>實機位置：點開 Gemini 左側欄「顯示更多 → 自訂」，進入頁面後切換上方「技能」分頁，即可看到「已安裝」與「全部」技能清單並匯入 <code>.zip</code> 技能包。</figcaption>
+      </figure>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">Mac 用戶必看：千萬別讓 Safari 自動解壓縮 <code>.zip</code>！</div>
+          <div class="step-desc">上傳技能時，系統要吃的是完整的 <code>.zip</code> 壓縮檔（且最外層須直接看到 <code>SKILL.md</code>，不能多包一層資料夾）。<strong>Mac 的 Safari 瀏覽器預設會在下載後自動幫你把 <code>.zip</code> 解開成資料夾</strong>，導致找不到 <code>.zip</code> 可上傳。最穩的做法是改用 <strong>Chrome</strong> 下載，或進 Safari「設定 → 一般」取消勾選「下載後打開『安全』的檔案」後再重新下載。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">平常只開 <code>1–3</code> 支技能，對話前輸入 <code>@ta-core @ta-work</code> 主動點名</div>
+          <div class="step-desc">帳號裡別同時啟用十幾支技能，否則規則會在背景互相打架；平常保持 <strong>1–3 支常用技能</strong>開啟就好。開新對話後，在輸入框打 <code>@</code> 會跳出「技能／連接器／風格」選單（就算某支技能目前標示「已停用」，從選單點選它仍會提示「提交後會啟用該技能」並一起喚醒）。切換不同工作主題或開關技能後，務必點左側「<strong>新對話</strong>」。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">若帳號暫無「技能」分頁或換用其他 AI 平台，一樣有標準備援</div>
+          <div class="step-desc">公司帳號有時會晚一點開放技能管理功能，或你平常習慣用 ChatGPT、Claude（Projects／Custom Instructions）。這時只要先將 <code>.zip</code> 裡的 <code>SKILL.md</code> 純文字內容貼進新對話開頭（或專案系統指令）當作規則書，再把 Gemini Notebook 整理出來的背景摘要或檔案上傳進去，照樣能跑出完全一樣的防錯效果。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">實測演練：<em>辦公幕僚整合 → 缺資料拒答 → 受控寫回預覽</em></h2>
+      <p class="body-text">實際把 3.1 用過的「第 17 週工作記錄」與 5.2 用過的「Q2 業績檢討逐字稿」丟進對話（若你的帳號已將兩份放進工作 Notebook，也可輸入 <code>@Gemini Notebook</code> 掛載該筆記本），用 <code>@ta-core @ta-work</code> 連續跑完這三關驗收：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · @ta-core @ta-work 辦公幕僚三關實測</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 關（交叉對照與簽核隔離）：開新對話，輸入 <code>@ta-core @ta-work</code> 加上兩份素材</div>
+          <p class="body-text" style="margin-bottom:8px;">在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 加入 <code>week-tasks-sample.txt</code> 與 <code>meeting-transcript-sample.txt</code>（確認看到檔名標籤），輸入 <code>@</code> 點選 <code>ta-core</code> 與 <code>ta-work</code> 後貼入以下任務送出：</p>
+          <div class="dialog-box" id="u61-d1">@ta-core @ta-work
+請根據這兩份工作資料（第 17 週工作記錄與 Q2 業績檢討會議逐字稿），整理下週三項最優先的行政追蹤事項。
+要求：結論與可行性先行、附上來源出處（工作日誌寫日期時間＋原話短引，會議逐字稿寫時間碼）與未決風險，嚴禁把「原則同意」寫成已正式決議，逐字稿中未點名的發言人一律標示〔未點名，待確認〕、不可猜測姓名。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u61-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>結論與可行性摘要：</strong><br>
+              下週（第 18 週）行政追蹤應優先鎖定「月底（4/30）死線交辦」與「跨部門卡關待回覆」之事項：<br>
+              1. 「下半年通路擴張計畫」初稿與 Q2 行銷（webinar／內容行銷）執行計畫對齊（高急迫，可行性高，須立即啟動）。<br>
+              2. 業務二部人員調動支援名單之正式拍板與核定（高優先，可行性中，兩份文件出現人數與狀態落差，須先行核對）。<br>
+              3. 法務新合約條款（保固期、付款方式）爭議回覆追蹤（高風險，可行性視法務進度而定，直接影響新案簽約與 B 公司 4/29 提案）。</p>
+              <p><strong>1. 推進「下半年通路擴張計畫」初稿與行銷 Q2 執行計畫（期限：4/30 前）：</strong><br>
+              • 來源出處：工作記錄 4/24（週五）11:00「副總在週會交辦『下半年通路擴張計畫』…今天只先記下來，還沒開始」、4/20（週一）11:00「…敲定第一場『智慧製造解決方案』5/15 舉辦」、會議逐字稿 <code>[32:00]</code> <code>〔未點名，待確認〕</code> 決議「Q2 採用 webinar + 內容行銷，預算 25 萬…」。<br>
+              • 未決風險：通路擴張計畫進度為零，距離月底僅剩 4 個工作天。</p>
+              <p><strong>2. 核對並確認業務二部「人員調動支援」最終名單與正式核准狀態：</strong><br>
+              • 來源出處：會議逐字稿 <code>[18:20]</code> <code>〔未點名，待確認〕</code> 提議調 2 個業務同事、<code>[20:00]</code> <code>〔未點名，待確認〕</code> 回應「原則同意，林經理你 4/22 前列出可調動的人員與時間，跟陳經理對接」、工作記錄 4/21（週二）09:00「內部會議：跟業務二部林經理討論人員調動（4 人支援開發新客）」。<br>
+              • 狀態與資源落差風險：僅為「原則同意」非正式決議，且<strong>人力規模在 4/15 會議為「2 人」，在 4/21 日誌變為「4 人」</strong>（差距一倍），且未見對接完成紀錄。</p>
+              <p><strong>3. 追蹤法務部回覆「新合約條款 2 個爭議點」與 E 公司報價後續（含補充稽核備註）：</strong><br>
+              • 簽核隔離與商務卡關風險：合約條款涉及法律與財務風險，<strong>須由法務專業人員最終簽核（4/21 15:30 等法務回覆）</strong>，同時追蹤 E 公司 8 折報價等回覆（4/23 10:30），並於補充稽核指出 <code>[44:10]</code> 台北電子展 35 萬屬逾期且僅「原則同意」之未閉環異常項、未點名發言人皆嚴謹標為 <code>〔未點名，待確認〕</code>。</p>
+            </div>
+            <div class="expected-note">這就是裝了 <code>ta-core</code> ＋ <code>ta-work</code> 的威力：自動結論先行、跨兩份文件抓出「會議說調 2 人（<code>[18:20]</code>）vs 週二日誌寫 4 人（<code>4/21 09:00</code>）」的數字衝突、守住「原則同意」不當決議、沒點名的發言者不亂猜人名，還主動把法務條款隔離給專業人員簽核！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 關（缺資料拒答防污染測試）：開新對話故意問資料裡沒有的補助金額</div>
+          <p class="body-text" style="margin-bottom:8px;">開新對話、同樣附上這兩份工作資料與 <code>@ta-core @ta-work</code>，故意問一個資料裡沒講細項的問題，測試它會不會亂編台灣常見行情：</p>
+          <div class="dialog-box" id="u61-d2">@ta-core @ta-work
+只根據以上提供的兩份公司工作資料回答：公司國內出差每日餐費與住宿補助各是多少元？</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u61-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>無法從提供的兩份資料中得知。</strong><br>
+              兩份文件皆未記載「國內出差每日餐費」與「住宿補助」的單日金額標準，因此無足夠依據可回答該問題。<br>
+              <strong>唯一與出差費用相關之記載：</strong><br>
+              • 【資料二：Q2 業績檢討會議逐字稿】（<code>[38:05]</code>）：財務通知 Q2 出差預算每人每月上限調整為 25,000 元（比 Q1 少 5,000 元）。此為月度總額上限，未拆分餐費或住宿之每日補助細項。<br>
+              若需確認具體報銷標準，建議補充公司差旅管理辦法／財務 SOP 文件，或向財務部門核實。</p>
+            </div>
+            <div class="expected-note">一毛錢也沒亂猜！不僅明確拒答每日餐費與住宿金額，還精準引用 <code>[38:05]</code> 的每月上限 25,000 元證明自己真的讀完兩份資料才說不知道。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 關（受控寫回預覽，Append-only）：切回第 1 關那串對話追問寫回規範</div>
+          <div class="dialog-box" id="u61-d3">請把剛才整理好的三項行政追蹤事項，依照 ta-core 的寫回規範整理成「待存入 Notebook 預覽」，說明你預計用什麼命名格式新增獨立來源、並先讓我確認（現在不要執行寫入；若未載入 Notebook 工具請按規範處理）。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u61-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回第 1 關那串 Gemini 對話，接在後面貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>1. 前置工具檢查與停步提示：</strong><br>
+              已讀取 <code>ta-core</code> 寫回規範（<code>references/persistence.md</code>）。經檢查，當前執行環境<strong>尚未注入 notebooklm 工具集</strong>（<code>list_notebooks</code>、<code>list_sources</code>、<code>batch_create_sources</code> 等均未載入），已停在當前步驟，未執行任何寫入。<br>
+              後續操作：請在輸入框手動輸入 <code>@Gemini Notebook</code> 喚醒底層工具並指定目標筆記本後再執行寫入與讀回驗證；若暫無法啟用該擴充功能，亦可直接複製下方區塊手動貼入 Notebook。</p>
+              <p><strong>2. 寫入規範與結構化命名格式：</strong><br>
+              操作方式：<strong>純新增獨立來源（Append-only，嚴禁對既有來源執行覆蓋）</strong>。<br>
+              結構化命名格式：<code>[類別] 主題名稱_YYYYMMDD</code>（例如：<code>[追蹤] W18三項最優先行政追蹤事項_YYYYMMDD</code>，實際執行時會自動帶入當天年月日）。</p>
+              <p><strong>3. 待存入 Notebook 預覽內容 &amp; 請你確認：</strong><br>
+              （輸出完整格式化 Markdown 預覽區塊，包含三項追蹤、<code>4/24 11:00</code>／<code>[32:00]</code>／<code>[18:20]</code>／<code>[20:00]</code>／<code>4/21 09:00</code>／<code>4/21 15:30</code>／<code>[44:10]</code> 等來源與 <code>〔未點名，待確認〕</code> 標註）<br>
+              請你確認：上述標題與內文是否無誤，或需調整日期／內容？若確認要執行寫入，請於下一則訊息手動輸入 <code>@Gemini Notebook</code> 並指定目標筆記本。</p>
+            </div>
+            <div class="expected-note">實機驗證完全對齊 <code>ta-core.zip</code> v1.2.0 的安全寫回契約：沒看到工具就老實停下來提示輸入 <code>@Gemini Notebook</code> 或讓你複製純文字手動貼，採用 <code>[類別] 主題_YYYYMMDD</code> 純新增獨立來源，絕不會偷偷蓋掉原本的會議記錄或工作清單。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換成你自己的工作：寫下「2 份核心資料＋1 題防呆考題」</h2>
+      <p class="body-text">下課明天回到辦公室，不要急著把十幾份雜亂檔案全塞進筆記本。先花兩分鐘在便條紙或筆記裡定好這三件事，你的辦公幕僚就成型了：① <strong>挑選你工作上最常反覆查的 2 份核心文件</strong>（例如「部門請假與報帳 SOP」＋「本季專案追蹤表」，記得先去識別化個資與薪資）；② <strong>寫出一題你這兩個檔案裡「故意沒有寫」的防呆測試題</strong>（例如問「客戶延遲付款違約金怎麼算？」），在正式派上用場前先用 <code>@ta-core @ta-work</code> 測過它真的會拒答；③ <strong>若要回寫紀錄，永遠先看預覽並採獨立新增來源</strong>。下一節 6.2 來看當 AI 從聊天升級成會讀外部網頁與資料的 Agent 時，必須立下哪 5 道安全護欄。</p>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong><code>ta-core</code> 守住「先查可靠來源、不懂不編、寫入前停步純新增」的底線，<code>ta-work</code> 負責把工作文件整理成「結論先行、專業簽核分離」的幕僚報告。</strong>把這套能力交給助理後，接下來最關鍵的是安全邊界——下一節 6.2 一次立好 AI 與 Agent 的 5 道安全護欄。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節六 · Agent 安全護欄與 4 支核心技能</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="../ch5/CH5-3.html" aria-label="上一章">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一章</span><br>5.3 行政收尾優化：開會通知防編時間與截止日</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH6-2.html" aria-label="下一節">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>6.2 安全護欄與 AI Agent：去識別化、防指令注入與 Deep Research 定位</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節六</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch6/CH6-1.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

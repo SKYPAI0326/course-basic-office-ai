@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6.3 課後助教與顧問：ta-learning（6 段解說／/quiz）＋ ta-work-skillarchitect｜AI 辦公基礎實戰</title>
+  <meta name="description" content="下課後遇到實務卡關怎麼辦？這節教你把課後速查指南匯入《AI 基礎班課後助教》Notebook，用 @ta-core @ta-learning 取得標準 6 段式講義解說（含 [助教補充] 標記）與 /quiz 單題隨堂測驗；並用 @ta-core @ta-work-skillarchitect 評估每週重複任務，初階班只教安裝呼叫評估，不教手寫規格檔。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章六 · 6.3</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節六 · Agent 安全護欄與 4 支核心技能</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 6.3</span>
+    </div>
+    <h1 class="lesson-title">課後助教與顧問：<code>ta-learning</code>（6 段解說／<code>/quiz</code>）＋ <code>ta-work-skillarchitect</code></h1>
+    <p class="lesson-tagline">課堂結束後真正的考驗才開始：兩週後要整理報帳表卻忘了 <code>=SUMIF()</code> 為什麼算錯，或突然發現每週五都在重複同一件瑣事想自動化。與其到處問網路模型、聽它亂猜課堂沒教的偏方，不如帶走另外兩支核心技能：把課程手冊裝進《AI 基礎班課後助教》Notebook 配上 <strong><code>ta-learning</code></strong>（隨時問觀念、做單題隨堂測驗），再用 <strong><code>ta-work-skillarchitect</code></strong> 當顧問幫你評估哪件每週重複工作值得升級成固定流程。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>建立乾淨的《AI 基礎班課後助教》Notebook（守住免費每本 50 筆上限），安裝並喚醒 <code>ta-learning.zip</code> 與 <code>ta-work-skillarchitect.zip</code></span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用 <code>@ta-core @ta-learning</code> 取得「結論 → 講義依據 → 詳細解釋 → 常見誤解 → 補充 → 缺口」標準 6 段式解說（標明 <code>[助教補充]</code>），並用 <code>/quiz</code> 做一次 1 題的隨堂診斷</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用 <code>@ta-core @ta-work-skillarchitect</code> 評估每週重複任務該放哪些資料與防錯紅線（初階班只教安裝呼叫評估，不教手寫技能規格檔）</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">先建立《AI 基礎班課後助教》Notebook，再認識剩下 <em>2 支核心技能</em></h2>
+      <p class="body-text">先下載本節要帶走的兩支技能包與兩份核心課程文件（記得沿用 6.1 的提醒：Mac 請用 Chrome 下載或關閉 Safari 自動解壓縮，保持 <code>.zip</code> 完整安裝）：</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px;">
+        <a class="dataset-link" style="margin:0;" href="../assets/skills/ta-learning.zip" download>
+          <span class="dataset-link-label">下載技能 03</span>
+          <span>ta-learning.zip（課後數位小老師）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/skills/ta-work-skillarchitect.zip" download>
+          <span class="dataset-link-label">下載技能 04</span>
+          <span>ta-work-skillarchitect.zip（重複任務顧問）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/datasets/after-class-guide.md" download>
+          <span class="dataset-link-label">核心講義</span>
+          <span>after-class-guide.md（課後核心速查指南）</span>
+        </a>
+        <a class="dataset-link" style="margin:0;" href="../assets/datasets/prompts-12-pack.txt" download>
+          <span class="dataset-link-label">模板精選</span>
+          <span>prompts-12-pack.txt（全課 12 條模板包）</span>
+        </a>
+      </div>
+
+      <p class="body-text">打開 <strong>Gemini Notebook</strong>（<code>notebooklm.google.com</code>）新建一本名為《<strong>AI 基礎班課後助教</strong>》的筆記本，只匯入這兩份核心課程檔（<code>after-class-guide.md</code> 與 <code>prompts-12-pack.txt</code>）加上你自己去識別化後的課堂筆記——<strong>不要把隨便搜來的網路文章或部落格塞進去</strong>，以免費帳號每本 <strong>50 筆來源</strong>為上限基準，保留充足空間給課後補充紀錄。這兩支技能的實檔定位如下：</p>
+
+      <div class="clean-table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr><th>技能名稱</th><th>課堂與課後定位</th><th>實檔內建規則（需搭配 <code>ta-core</code>）</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><code>ta-learning.zip</code></strong><br>（課後數位小老師）</td>
+              <td>問觀念解惑、<br>單題隨堂測驗（<code>/quiz</code>）</td>
+              <td>① <strong>講義邊界隔離</strong>：嚴格對齊講義內容，講義沒寫的延伸實務一律標註 <code>[助教補充]</code>，不虛構講師經歷；② <strong>預設 6 段式解說</strong>：結論 → 課程講義／Notebook 依據 → 詳細解釋與例子 → 常見誤解與邊界條件 → 最新網路與現況補充 → 不確定或缺資料處；③ <strong><code>/quiz</code> 原子化出題</strong>：每次只出 <strong>1 題</strong>並停下來等你作答，回答後再判定對錯、點出盲點並附上講義依據座標。</td>
+            </tr>
+            <tr>
+              <td><strong><code>ta-work-skillarchitect.zip</code></strong><br>（重複任務顧問）</td>
+              <td>評估每週重複工作是否適合做技能與防錯線</td>
+              <td>初階班<strong>只教你安裝並呼叫它當顧問評估每週重複任務</strong>，幫你診斷哪件事適合標準化、該放哪些基準資料進 Notebook、該守哪三條防錯紅線（下指令時明確註記「暫時不用輸出檔案」，不要求初階班自己手寫 <code>SKILL.md</code> 規格檔）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">實測演練：<em>6 段式講義解說 → <code>/quiz</code> 單題診斷 → 重複任務顧問評估</em></h2>
+      <p class="body-text">實際在 Gemini「左側顯示更多 → 自訂 → 技能」裝好 <code>ta-learning</code> 與 <code>ta-work-skillarchitect</code> 後，記得<strong>先把 6.1 練習用的 <code>ta-work</code> 暫時切換停用，只保持開啟 <code>ta-core</code>、<code>ta-learning</code>、<code>ta-work-skillarchitect</code></strong>（守住同時只開 1–3 支技能的上限，避免 <code>ta-work</code> 在背景搶答或混入五段式格式），並點左側「<strong>新對話</strong>」附上或掛載剛才下載的 <code>after-class-guide.md</code>，跟著實機跑過這三組最常用的課後場景：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · ta-learning 與 ta-work-skillarchitect 實機驗證</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">場景 1（<code>ta-learning</code> 預設 6 段式解說）：問一個 3.2 試算表實作疑問</div>
+          <p class="body-text" style="margin-bottom:8px;">開新對話，輸入 <code>@ta-core @ta-learning</code> 並附上《課後核心速查指南》（或以 <code>+ → 更多上傳選項 → 筆記本</code> 掛載你的課後助教 Notebook）後提問：</p>
+          <div class="dialog-box" id="u63-d1">@ta-core @ta-learning
+為什麼 3.2 節要叫 AI 寫 =20*45 而不讓它直接幫我算報帳總額？講義沒寫到的試算表操作小細節請標 [助教補充]。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u63-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄標準 6 段式結構）</div>
+            <div class="expected-body">
+              <p><strong>1. 結論：</strong>核心原則是「結構交給 AI，數學交給試算表」……<br>
+              <strong>2. 課程講義／Notebook 依據：</strong><code>來源依據: 【課程核心速查指南】3.2 雜亂表格整理</code>（拆開不同幣別 TWD／USD、純公式 <code>=20*45</code> 不加引號或反引號、用 <code>=SUMIF()</code> 加總）。<br>
+              <strong>3. 詳細解釋與例子：</strong>說明 LLM 機率本質與保留公式之稽核軌跡（點儲存格即見 <code>=20*45</code> 計算過程）。<br>
+              <strong>4. 常見誤解與邊界條件：</strong><code>[助教補充]</code> 提醒貼進試算表須確認儲存格開頭沒多出單引號、靠左對齊代表被當成文字，以及先人工檢查 <code>疑似重複</code> 再移重複列。<br>
+              <strong>5. <code>[助教補充]</code> 試算表操作小細節（講義未詳述）：</strong>補充「格式 → 數字 → 數字」檢查對齊、<code>=SUMIF(C:C, "TWD", D:D)</code> 語法對照，以及 <code>〔待補〕</code> 文字儲存格不會讓 SUMIF 報錯但報帳前須篩選清零。<br>
+              <strong>6. 不確定或缺資料處：</strong>誠實宣告講義未載明實際表格欄號，上述 C:C 與 D:D 僅為示意欄位。</p>
+            </div>
+            <div class="expected-note">完整呈現標準 6 段結構，講義原意與 <code>[助教補充]</code> 切得一清二楚，還主動在最後一段坦承欄位號僅為示意，不把補充實操說成講義原文。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">場景 2A（<code>/quiz</code> 單題隨堂測驗）：開新對話重新掛載講義，叫小老師只出 1 題並停等作答</div>
+          <p class="body-text" style="margin-bottom:8px;">開新對話後，先記得用 <code>+ → 更多上傳選項 → 筆記本</code> 重新掛載你的《AI 基礎班課後助教》Notebook（或重新附上 <code>after-class-guide.md</code>），再送出以下指令——空白新對話如果沒掛上任何來源，<code>ta-core</code> 會直接宣告找不到講義依據而拒答：</p>
+          <div class="dialog-box" id="u63-d2a">@ta-core @ta-learning
+/quiz 請依《AI 基礎班課後助教》講義，針對「5.2 三區分離會議紀錄」出 1 題情境判斷題測試我。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u63-d2a', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機出題，嚴格停等作答）</div>
+            <div class="expected-body">
+              <p><strong>來源依據：</strong>課程講義「5.2 三區分離會議紀錄」<br>
+              <strong>隨堂測驗（第 1 題／情境判斷題）</strong><br>
+              行銷總監：「新版官網的 A/B 測試方案，我原則同意先導入，但預算上限要等財務長看過損益評估表才算數。」<br>
+              技術主管：「沒問題，那『評估伺服器的備援方案』這件事我派人去做，下週三前交出報告。」<br>
+              副總經理：「好，今天的第三季發布時程就照原訂 10 月 15 日不變，大家都確認了，就這樣定案。」<br>
+              <strong>題目：</strong>請問「對話 1（行銷總監的發言）」應歸入哪一區並補上什麼資訊？（提供 A / B / C / D 四選一）<br>
+              <strong>請回覆你的選項（A / B / C / D），我收到後再為你解析。</strong></p>
+            </div>
+            <div class="expected-note">不會一次倒出十題考卷也不會直接破梗給解答，真的乖乖只出 1 題停下來等你回覆！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">場景 2B（同串回覆測驗作答）：故意選錯一個選項，看助教如何抓盲點與附座標</div>
+          <div class="dialog-box" id="u63-d2b">我選 (A)。我覺得因為主管已經點頭「原則同意」了，所以可以放進【已拍板決議】，只要備註待確認就好。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u63-d2b', this)">複製這句</button>
+            <span class="drill-follow-hint">請留在剛才 <code>/quiz</code> 的 Gemini 分頁，接在題目下方回覆送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機批改節錄）</div>
+            <div class="expected-body">
+              <p><strong>結論：答錯了，正確答案是 (B)。</strong><br>
+              <strong>來源依據：</strong>課程講義「5.2 三區分離會議紀錄」<br>
+              <strong>錯因分析：</strong>你的判斷盲點在於把「口頭表態支持（原則同意）」誤認為「具備執行條件的定案（已拍板決議）」……就算在備註欄寫待配合執行，放錯區塊依然會讓看紀錄的人誤以為可以直接動工或花錢。<br>
+              （接著附上三段對話完整歸類對照表，最後詢問「要不要再出一題進階陷阱題？」）</p>
+            </div>
+            <div class="expected-note">批改直接點出你的思考盲點並附回課程講義座標，最適合剛上完課或教新同事時拿來自主測驗。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">場景 3（<code>ta-work-skillarchitect</code> 重複任務顧問）：開新對話評估每週重複工作</div>
+          <p class="body-text" style="margin-bottom:8px;">這輪<strong>不需連結課程筆記本</strong>，開一個新對話，輸入 <code>@ta-core @ta-work-skillarchitect</code> 把自己每週最常做的瑣事丟給顧問評估（記得保留「暫時不用輸出檔案」）：</p>
+          <div class="dialog-box" id="u63-d3">@ta-core @ta-work-skillarchitect
+我想請你幫我評估這項日常工作：
+我每週五都會做一次「彙整各門市活動成效與待補件」，最常出錯的地方是「數字算錯或沒標出缺資料」。
+請用白話評估這件事適不適合做成固定技能、該搭哪些資料放進 Gemini Notebook，以及必須守住哪三條防錯紅線（暫時不用輸出檔案）。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u63-d3', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>結論：非常適合做成固定技能（Skill）。</strong>（週期固定、規則穩定、痛點明確）。</p>
+              <p><strong>一、Gemini Notebook 建議放進哪些資料？（依 <code>ta-core</code> 命名慣例）：</strong><br>
+              • <code>[基準] 門市應交清單</code>（沒母清單就無法抓少交哪幾家）<br>
+              • <code>[規範] 指標計算口徑與 SOP</code>（白話寫死轉換率分母與含稅／未稅）<br>
+              • <code>[範本] 標準彙整輸出格式</code>（過去主管滿意的週報樣板）<br>
+              • <code>[紀錄] 前期歷史快照（可選）</code>（輔助抓多打一個 0 的異常暴增暴跌）</p>
+              <p><strong>二、必須守住的三條防錯紅線：</strong><br>
+              1. <strong>缺件顯性化，嚴禁腦補或當作 0</strong>（強制標 <code>[缺資料／待補件]</code>，避免拉低均值）。<br>
+              2. <strong>拒絕純文字心算</strong>（保留原始明細並交由程式／試算表驗算，不直接跳結果）。<br>
+              3. <strong>未通過「母清單核對」不得結案</strong>（應交家數 ≠ 已交＋標註缺件家數時強制停步提示）。</p>
+            </div>
+            <div class="expected-note">就算初階班不學手寫 <code>SKILL.md</code>，光請 <code>ta-work-skillarchitect</code> 幫你盤點「Notebook 要放哪幾份基準檔」＋「三條防錯紅線」，就已經能把每週五的工作流整理得滴水不漏——而且它遵守不擅自輸出檔案的邊界，只等你確認才進入下一步！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">下課後怎麼真的用起來？帶走這套 <em>4 週落地節奏</em>與 12 條模板</h2>
+      <p class="body-text">上完 6 小時課程，最怕隔天一忙又打回原形只打一句許願文。給自己四週、每週只要花十分鐘練一個小動作，這套工作流就會變成你的日常習慣：</p>
+
+      <div class="clean-table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr><th>週次</th><th>只要做這一件事</th><th>檢驗標準</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>第 1 週</strong></td><td>挑本課最有感的 1 條模板（從 <code>prompts-12-pack.txt</code> 拿）套進真實工作</td><td>至少出現一次「未給資料先留 <code>〔待補〕</code>」，寄出前自己補值歸零。</td></tr>
+            <tr><td><strong>第 2 週</strong></td><td>遇到表格或長文，嚴格執行「結構交 AI、算數交 Google 試算表 <code>=SUMIF()</code>」</td><td>金額欄只留純數字或純公式，不直接抄 AI 心算總額。</td></tr>
+            <tr><td><strong>第 3 週</strong></td><td>開一個工作 Notebook（放 2 份去識別化核心文件）搭配 <code>@ta-core @ta-work</code></td><td>測一題檔案沒寫的問題，確認它真的會回答資料不足。</td></tr>
+            <tr><td><strong>第 4 週</strong></td><td>呼叫 <code>@ta-core @ta-work-skillarchitect</code> 盤點你最煩的一件每週重複工作</td><td>列出要補進 Notebook 的基準文件與 3 條防錯紅線。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">全課總結 · 把自己當成 AI 的 PM</div>
+        <div class="keypoint-body">從第一章雅雯差點替公司越權點頭的詢價信出發，這六章我們只反覆練好同一件事：<strong>AI 負責快速把句子接順、把結構排好；人負責給事實、設退路（<code>〔待補〕</code>）、切開「原則同意」與「已拍板」、留住「最小權限＋人工確認點」，並為最後送出的每一份文件簽核負責。</strong><br>課後有任何忘記的操作細節，隨時打開你的《AI 基礎班課後助教》Notebook 呼叫 <code>@ta-core @ta-learning</code> 問一題或用 <code>/quiz</code> 測一題。恭喜你完成全部 19 個單元！</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 完課！回課程總覽</a>
+    <span class="nav-return-note">全課 19 單元完成 · 記得下載素材庫與 4 支技能包帶走使用</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH6-2.html" aria-label="上一節">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>6.2 安全護欄與 AI Agent：去識別化、防指令注入與 Deep Research 定位</span>
+    </a>
+    <a class="nav-btn nav-next" href="../index.html" aria-label="回到課程總覽">
+      <span><span class="nav-label">完課結業 <span aria-hidden="true">→</span></span><br>回到課程總覽與素材庫</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節六</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch6/CH6-3.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

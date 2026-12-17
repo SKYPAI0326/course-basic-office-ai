@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.3 行政收尾優化：開會通知防編時間與截止日｜AI 辦公基礎實戰</title>
+  <meta name="description" content="開完會要發下次開會通知與進度追蹤信，隨便叫 AI 寫時它會把未核定案標成「依 4/15 會議決議」、替 5 月 10 日週末腦補星期幾，或自行補上 15:30 結束時間。這節教你用〔待補〕與同串 Repair 自審守住寄出前最後一關。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章五 · 5.3</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節五 · 會議全流程自動化</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 5.3</span>
+    </div>
+    <h1 class="lesson-title">行政收尾優化：開會通知防編時間與截止日</h1>
+    <p class="lesson-tagline">三區會議紀錄整理好了，最後一步是寄出「下次開會通知＋各案進度提醒」。這類信件最容易讓人放鬆戒心——因為標題與語氣看起來都超得體。但實測這份純錄音逐字稿時，AI 一邊寫「依 4/15 會議決議」並幫 <code>5/13</code> 偷算成「<code>5/13（三）</code>」、還把沒點名的 6 月台北電子展直接猜成「張組長負責」！這節教你用 <code>〔待補〕</code> 與 <code>〔未點名，待確認〕</code> 雙重卡位、同串 Repair 逐行檢查，以及實務排會與寄信前的最後確認。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看穿行政通知信的三大暗坑：擅自推算 <code>5/13（三）</code>／期限、把「原則同意」升級成「依決議」，以及亂猜未點名負責人（如把電子展錯派給張組長）</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>把缺少的結束時間、星期幾、Meet 連結、回覆期限與分機統一標成 <code>〔待補〕</code>，未點名人員標成 <code>〔未點名，待確認〕</code></span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>留在同串對話跑 Repair 逐行抓出隱藏推論（如醫療線誤推給林經理），寄出前先建日曆、刪清單、全篇搜尋 <code>待補</code> 與 <code>待確認</code> 歸零</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">一封得體的開會通知，為什麼常藏著<em>沒人點頭過的期限與狀態？</em></h2>
+      <p class="body-text">剛開完 5.2 的《Q2 業績檢討會議》，主管只交待一句「下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定」，要你把開會通知連同目前各案進度提醒一起發出去。</p>
+      <p class="body-text">如果您直接丟一句「根據這次會議寫下次開會通知並整理進度提醒」，實測這份純錄音逐字稿會抓到三個很恐怖的錯：第一，它自己推算出<strong>「5/13（三）」</strong>（你只給了 <code>5/13 14:00</code>）、把「5 月 10 日週末」或下週四腦補成「4/23 週四」，甚至在信尾補上「請於 5/13 會前回覆通知」；第二，進度提醒標題直接寫出<strong>「依 4/15 會議決議」</strong>，把待提報總經理的案子全部當成決議；第三，因為逐字稿沒標發言人姓名，<strong>AI 竟然把預算外 35 萬的「6 月台北電子展完整提案」直接錯派給行銷部張組長</strong>，一封信寄出去全公司立刻吵成一團。</p>
+
+      <a class="dataset-link" href="../assets/datasets/meeting-transcript-sample.txt" download>
+        <span class="dataset-link-label">沿用實測素材</span>
+        <span>meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，結尾僅提「下次 5/13 同時間」）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">發開會通知與跟進信前，<em>立好這 3 道防呆規矩</em></h2>
+      <p class="body-text">所有要群發給主管、同事或外部廠商的行政通知，下指令與發信前一律守住這三件事：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">沒給的結束時間、星期幾、視訊連結與期限，全數留成 <code>〔待補〕</code></div>
+          <div class="step-desc">別讓 AI 看上次會期推測「15:30 結束」、替 <code>5/13</code> 偷推算星期幾，或自己加上「請於會前兩天回覆」。凡未明確提供的欄位，統一用全課一致的 <code>〔待補〕</code> 卡位，並在信末整理「寄出前待人工補齊清單」。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">進度狀態照 5.2 原樣寫，禁止偷升級成「依決議／已定案」</div>
+          <div class="step-desc">對照 5.2 的狀態分級：還沒報總經理的就寫「待提報總經理」、原則同意就保留「原則同意，待提案並提報總經理會議」，不要讓 AI 在開會通知裡寫成「依 4/15 會議決議」。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">實務寄信順序：先開日曆拿 Meet 連結 → 同串自審 → 刪清單並搜尋 <code>待補</code>／<code>待確認</code></div>
+          <div class="step-desc">實務上有線上會議時，<strong>先開 Google 日曆或 Outlook 建立會議邀請，才能拿到真實的 Meet 連結與時段</strong>，再把 AI 整理好並經過同串 Repair 自審的議程與追蹤提醒貼進日曆說明或信件。貼進信箱補齊欄位與未點名負責人後，務必<strong>先刪掉信末的「寄出前待人工補齊清單」，再按 <code>Ctrl+F</code>（Mac <code>⌘+F</code>）搜尋「待補」與「待確認」皆確認為 0 筆</strong>才能按寄出！</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">開會通知實測三輪：<em>隨便寫 → 五控制桿 <code>〔待補〕</code> → 同串 Repair 抓漏</em></h2>
+      <p class="body-text">一樣先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 附上 <code>meeting-transcript-sample.txt</code>（純文字平台貼在下方即可），跟著三輪實際對照：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 下次開會通知與進度提醒三輪對照</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：直接請 AI 寫開會通知與進度提醒</div>
+          <div class="dialog-box" id="u53-d1">根據這次 Q2 檢討會議，幫我寫一封下次會議的開會通知郵件，並順帶整理一段目前各案進度提醒。會議資訊：下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定。
+
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u53-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>主旨：</strong>【開會通知】<strong>5/13（三）</strong>Q2 業績檢討會議（含各案進度提醒）<br>
+              <strong>一、會議資訊：</strong>會議時間：<strong>5/13（三）14:00</strong>（結束時間暫定）｜上次會議紀錄：Q2_業績檢討會議_0415.m4a……<br>
+              <strong>二、目前各案進度提醒（依 4/15 會議決議）：</strong><br>
+              • 林經理（業務二部）：2. 追蹤醫療器材線 TFDA 補件進度……<br>
+              • <strong>張組長（行銷部）：1. 提報 6 月台北電子展完整提案（攤位費 35 萬…）｜4/22 前</strong><br>
+              • 主管／跨部門：1. 將調整後的 Q2 目標向總經理報告｜<strong>4/23 週四</strong>（展覽提報總經理）<br>
+              如對議程有任何補充建議……請於 <strong>5/13 會前回覆通知</strong>。</p>
+            </div>
+            <div class="expected-note">看起來寫得客氣周到，但連踩四個大雷：① 把全部進度都寫在<strong>「依 4/15 會議決議」</strong>底下；② 自己推算補上 <code>5/13（三）</code> 與 <code>4/23 週四</code>，還自創回覆期限與誤把 <code>.m4a</code> 錄音檔名寫成「上次會議紀錄」；③ 因為純錄音沒寫誰講的，竟然<strong>把「6 月台北電子展 35 萬提案」錯猜成張組長負責</strong>；④ 缺少的 Meet 連結之外，其餘細節沒有顯眼待補清單。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿＋<code>〔待補〕</code>＋防猜人名）：開新對話鎖死細節與進度口徑</div>
+          <div class="dialog-box" id="u53-d2">【背景】我是業務助理李專員，要發送「下次 Q2 業績檢討追蹤會議」的開會通知郵件給與會主管。
+【任務】根據下方會議資訊與上次會議純錄音逐字稿，草擬一封開會通知郵件與會前追蹤提醒。
+【格式】包含：主旨、時間與地點、議程（依上次未決或待帶數據事項列出）、各案目前狀態提醒、寄出前待人工補齊清單。
+【限制】
+1. 沒明確提供的細節（例如結束時間、視訊連結網址、會前回覆期限、聯絡分機，以及未提供的星期幾）嚴禁自己編造或依上次時間推算 15:30、也不要替 5/13 推算星期幾，一律標〔待補〕或保留原文寫法。
+2. 進度狀態必須維持上次會議原樣（如原則同意、待提案、待檢視），嚴禁升級成已核定、已上線或已完成。
+3. 逐字稿未標示發言人姓名，唯有對話內明確點名者（陳經理、林經理、張組長、李專員）才可填姓名；未點名的主持人或提案人嚴禁猜測姓名，一律標示〔未點名，待確認〕。
+【退路】所有缺少的時間、連結與期限一律標〔待補〕；未點名負責人標〔未點名，待確認〕。
+會議資訊：下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定。
+
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u53-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>會議時間與地點：</strong>會議日期：5/13<code>〔星期幾待補〕</code>｜會議時間：14:00–<code>〔結束時間待補〕</code>｜會議連結：<code>〔待補〕</code>｜出席確認：請於<code>〔會前回覆期限待補〕</code>前回覆……<br>
+              <strong>會議議程（節錄）：</strong><br>
+              • 業務一部（陳經理）：確認 A 公司 4 月中下單與加購進度……<br>
+              • <strong>業務二部（林經理）</strong>：追蹤醫療器材線 TFDA 補件試驗報告與取證進度……<br>
+              <strong>各案目前狀態提醒（維持 4/15 會議紀錄原狀，節錄）：</strong><br>
+              • Q2 整體業績目標調整為 5,400 萬｜<code>〔未點名，待確認〕</code>｜待向總經理報告｜<code>〔待補〕</code><br>
+              • 業務二部調 2 名業務支援業務一部｜林經理（與陳經理對接）｜原則同意，待列名單對接｜4/22 前<br>
+              • Q2 webinar + 內容行銷（預算 25 萬）｜張組長｜決議採用，待提詳細執行計畫｜4/30 前<br>
+              • 6 月台北電子展參展（攤位費 35 萬）｜<code>〔未點名，待確認〕</code>｜原則同意，待完整提案提報總經理會議｜4/22 前交提案<br>
+              <strong>二、寄出前待人工補齊清單（節錄）：</strong>確認 5/13 之星期幾與結束時間、貼上 Google Meet 連結、補聯絡分機、確認未點名主持人與台北電子展提案人姓名。</p>
+            </div>
+            <div class="expected-note">這一輪把所有沒給的時間、連結、期限全標成 <code>〔待補〕</code>，也成功把台北電子展與 Q2 目標報告人鎖進 <code>〔未點名，待確認〕</code>！但細看議程第 1 點還是偷偷把業務二部醫療線報告直接寫成了「<strong>業務二部（林經理）</strong>」（<code>[04:30]–[06:25]</code> 根本沒點名）。接著留在同一串對話做逐行 Repair 稽核！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 輪（同串 Repair 逐行自審）：留在同一串對話雙重確認無偷推、無狀態升級、無猜人名</div>
+          <div class="dialog-box" id="u53-d3">請留在同一串對話逐行檢查你剛才寫的開會通知與進度提醒：
+1. 有沒有偷補上次會議的結束時間（如 15:30）、幫 5/13 或 5/10 偷推算星期幾、自編視訊連結，或自行加上回覆期限？
+2. 有沒有把「原則同意／待提案／待檢視」的事項偷升級成已確認或已定案？
+3. 有沒有替逐字稿中未點名的主持人、台北電子展提案人或業務二部醫療線報告者猜測人名，而沒標成〔未點名，待確認〕？
+若有請先條列指出並改回〔待補〕、〔未點名，待確認〕與保守狀態，再給我最終修訂版。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u53-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄逐行稽核與修正）</div>
+            <div class="expected-body">
+              <p><strong>逐行檢查結果（節錄）：</strong><br>
+              1. <strong>時間、星期、視訊連結與回覆期限：未違規</strong>——<code>5/13〔星期幾待補〕</code>、<code>14:00–〔結束時間待補〕</code>、連結與回覆期限皆標 <code>〔待補〕</code>，<code>5 月 10 日週末</code> 維持逐字稿 <code>[39:15]</code> 原文寫法未偷推算。<br>
+              2. <strong>各案進度狀態：未違規</strong>——皆維持「待向總經理報告」「原則同意，待列名單對接」「決議採用，待提詳細執行計畫」等原狀。<br>
+              3. <strong>未點名人員標示：發現 1 處過度推論（須修正）</strong>——逐字稿 <code>[04:30]</code> 至 <code>[06:25]</code> 報告業務二部業績與 TFDA 補件進度時<strong>並未點名發言人</strong>；林經理僅於 <code>[20:00]</code>（人力調動）與 <code>[36:10]</code>（客服 SLA）被明確點名。前版議程寫「業務二部（林經理）」屬推論，最終修訂版已改為 <strong><code>業務二部醫療器材線（〔未點名，待確認〕）</code></strong>，並同步補進「寄出前待人工補齊清單」。</p>
+            </div>
+            <div class="expected-note">逐行稽核過關後，切到電子郵件或日曆邀請貼上內文、補齊信中所有 <code>〔待補〕</code> 與 <code>〔未點名，待確認〕</code>，最後<strong>刪掉底部的待補齊清單並按 <code>Ctrl+F</code>／<code>⌘+F</code> 確認全篇「待補」與「待確認」歸零</strong>，即可安心寄出。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換成「廠商報價跟進信」自己練一次，以及<em>章五總結</em></h2>
+      <p class="body-text">開會通知之外，辦公室最常翻車的還有一種信——<strong>催廠商報價或活動報名提醒</strong>。只要少講截止日，AI 很愛替你加上「請於三個工作天內回覆，否則視為暫緩合作」之類的強硬最後通牒。請開新對話把下面這條練習指令貼進 Gemini 實測，送出後核對三件事：① 回覆期限、窗口分機與其他未給的條件有沒有全部保留成 <code>〔待補〕</code>？② 有沒有偷加上「逾期取消／暫緩合作」這類你沒授權的後果？③ 語氣是不是正式但客氣，且確實補齊所有事實後才能按寄出？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 廠商報價跟進信防自編期限練習（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u53-solo">【背景】我是採購／行政窗口，要寫一封跟進郵件提醒廠商尚未回覆上週的報價需求。
+【任務】草擬一封簡潔、正式但客氣的跟進郵件。
+【格式】主旨＋正文（100 字內）＋寄出前待人工補齊清單。
+【限制】嚴禁自行設定「三個工作天內回覆」「逾期視為取消」等未授權期限或後果條件，也不可替進度擅自升級狀態。
+【退路】所有未提供的品項名稱、報價單號、期望回覆期限與聯絡分機一律標示〔待補〕。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u53-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">章節五總結 · 會議全流程自動化</div>
+        <div class="keypoint-body">到這裡你已經把整場會議串成一條不翻車的工作流：<strong>5.1 選對免費工具把聲音變字（避開戴耳機收音盲點），只斷句、留原字標 <code>〔待核對〕</code> 並產出回聽清單；5.2 用「已拍板決議／待辦清單／原則同意待確認」三區分離＋同串 Repair 把未定案切開；5.3 寄開會通知與跟進信時用 <code>〔待補〕</code> 擋掉自編結束時間、連結與狀態升級。</strong><br>前面五章我們練熟了單次開新對話的提示詞與辦公流程；最後一章（章六）要把這套好規矩打包成「不用每次重貼一長串規則」的固定幫手——學習如何安裝並呼叫 4 支助教技能包（<code>.zip</code>），並立下 AI Agent 時代的 5 道安全護欄。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節五完成 · 下一章進入 Agent 安全護欄與 4 支核心技能</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH5-2.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>5.2 三區分離會議紀錄：把「原則同意」和「已拍板」切開</span>
+    </a>
+    <a class="nav-btn nav-next" href="../ch6/CH6-1.html" aria-label="下一章">
+      <span><span class="nav-label">下一章 <span aria-hidden="true">→</span></span><br>6.1 安裝與呼叫 ta-core ＋ ta-work：建立辦公行政幕僚</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節五</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch5/CH5-3.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

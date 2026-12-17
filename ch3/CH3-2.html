@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3.2 雜亂表格整理：AI 洗結構、Google 試算表算總額｜AI 辦公基礎實戰</title>
+  <meta name="description" content="用 12 列含重複、空值、數量單價與外幣 USD 12 的髒報帳明細實測，學會「結構與公式交給 AI、去重與 =SUMIF() 算數交給 Google 試算表」的零翻車切刀流程。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章三 · 3.2</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節三 · 文書、表格與長文工作演練</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 3.2</span>
+    </div>
+    <h1 class="lesson-title">雜亂表格整理：AI 洗結構、Google 試算表算總額</h1>
+    <p class="lesson-tagline">從 LINE 群組與信箱收來的報帳清單常混著中文日期、重複項目、空白金額和外幣。這節劃出最關鍵的人機切刀線：欄位清洗、統一三碼幣別、標重複與純公式 <code>=20*45</code> 交給 AI，去重決策與 <code>=SUMIF()</code> 算總額交給 Google 試算表。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看清為什麼就算 AI 偶爾把 12 筆小帳算對，直接叫它算總額與刪重複依然很危險</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用五控制桿洗出三碼幣別（<code>TWD</code>／<code>USD</code>）、純數字金額、標記「疑似重複」與 <code>〔空白〕</code>、且輸出純公式 <code>=20*45</code> 的表格</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>把乾淨表格無痛搬進 Google 試算表 <code>A1</code>，右鍵刪除重複列後用 <code>=SUMIF()</code> 算出台幣 5,350 元與外幣 <code>USD 12</code></span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">就算 AI 這次幫你算對了，<em>為什麼報帳還是不能只靠它？</em></h2>
+      <p class="body-text">月底對帳時，同事傳來的名單常長這樣：一下寫 <code>6/3</code>、一下寫 <code>六月五日</code>、有的標 <code>NT$ 220</code>、有的寫 <code>×20 單價 45</code>、裡面還混著外幣 <code>USD 12</code> 和沒填金額的項目。拿去丟給 AI 洗格式，速度快到讓人驚豔。</p>
+      <p class="body-text">過去常說 AI 加減一定算錯，但實測現在的主流模型，在 10 幾列的小帳上它其實<strong>有時候真的算得對</strong>！可這正是陷阱所在：第一，為了「給你一個漂亮總數」，它會<strong>未經你確認就把疑似重複的列直接從金額欄抹成 <code>—</code></strong>（萬一同一天真的是兩組人各自訂便當呢？）；第二，它把 <code>20×45</code> 寫死成 <code>900</code> 而不是公式，一旦列數擴增到 80 列或換人覆核，誰也說不清這顆總額是怎麼算出來的。所以正確分工不是比誰心算準，而是<strong>把結構清洗與算數徹底切開</strong>。</p>
+
+      <a class="dataset-link" href="../assets/datasets/messy-table-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>messy-table-sample.txt（12 列髒報帳明細，含兩組重複、空值、乘法與 USD 12）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">試算表切刀四步走：<em>結構交 AI，算數交試算表</em></h2>
+      <p class="body-text">要把洗好的表格貼進 Google 試算表一次跑通，下面這四個判準缺一不可——尤其第 1 步先統一幣別代碼與純數字，後面公式才不會算出 <code>0</code>：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">AI 端：統一三碼幣別（<code>TWD</code>／<code>USD</code>）＋純數字金額＋純公式 <code>=20*45</code></div>
+          <div class="step-desc">指定貼近日常的 6 個欄位（<code>日期(MM/DD)｜類別｜項目｜幣別｜金額｜備註</code>），並明確規定<strong>幣別統一用三碼英文代碼（台幣填 <code>TWD</code>、美金填 <code>USD</code>）、金額欄只保留純數字（拿掉 <code>NT$</code>、逗號與「元」字）</strong>；否則模型寫出「新台幣」或「1,200元」，進試算表會無法加總。疑似重複列全部保留在原位、嚴禁計算總額，遇到數量乘單價則輸出純公式 <code>=20*45</code>（不加任何引號或反引號）。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">搬運端：直接「匯出至 Google 試算表」或用一般貼上送進 <code>A1</code></div>
+          <div class="step-desc">若你的 Gemini 畫面在表格下方出現<strong>「匯出至 Google 試算表」</strong>按鈕，直接點下去就會幫你開出一張整理好的新試算表（不用手動貼）；若畫面只看到表格左下角 <code>... → 複製</code>（或使用 ChatGPT、Claude、Grok），請點表格專屬複製鈕或用滑鼠拖曳反白渲染好的表格複製，切進空白 Google 試算表 <code>A1</code> 用<strong>一般貼上（<code>Cmd+V</code>／<code>Ctrl+V</code>）</strong>。切記：<strong>不要用貼上純值（<code>Ctrl+Shift+V</code>）</strong>，也不要按整則回覆最底部的複製鈕，否則欄位結構會塌掉或整排擠進 A 欄。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">人眼端：確認公式求值與日期正常，再「右鍵刪除整列」去重</div>
+          <div class="step-desc">貼入後若 <code>06/03</code> 自動顯示成 <code>6月3日</code> 屬於試算表正常的日期辨識，不影響後續加總；先檢查 <code>06/15 資料夾 ×20</code> 那一列有沒有自動算出 <code>900</code>（若意外顯示成純文字 <code>=20*45</code>，點進該格檢查開頭是否被多加了單引號或空白字元）。接著人眼核對單據，在確認重複的兩列（第 2 筆 <code>06/08 便當 團隊會議 1200</code> 與第 2 筆 <code>06/03 文具 影印紙 350</code>）<strong>左側列號按右鍵選「刪除列」</strong>（千萬不能只按鍵盤 <code>Delete</code> 清空文字，否則後面列號沒往上遞補，範圍選 <code>2:11</code> 會少算 1,350 元！）。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-content">
+          <div class="step-title">公式端：切回英文半形輸入法，依 <code>=SUMIF()</code> 分幣別驗算</div>
+          <div class="step-desc">先核對「幣別」與「金額」在這張 6 欄表對應的英文字母欄（此處為 <code>D</code> 欄與 <code>E</code> 欄），並確認公式裡的條件文字與 <code>D</code> 欄完全一致（都是 <code>"TWD"</code>）。切回<strong>英文半形輸入法</strong>避免誤打全形逗號或全形雙引號造成 <code>#ERROR!</code>，在表格外空白格輸入 <code>=SUMIF(D2:D11, "TWD", E2:E11)</code>，立刻算出台幣總額 <strong>5,350 元</strong>；若要單獨驗算外幣，再輸入 <code>=SUMIF(D2:D11, "USD", E2:E11)</code> 即可得 <strong>12</strong>。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">12 列髒報帳明細實測：<em>隨便問 vs 五控制桿＋試算表</em></h2>
+      <p class="body-text">先在 Gemini 跑一次「隨便問」（叫它整理兼算新台幣總金額），親眼看它怎麼替你做主；接著開新對話跑控制版，再把洗好的表格真的貼進 Google 試算表驗算一次。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 12 列報帳明細清洗與試算表接手</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI「整理成乾淨表格，並算出新台幣總金額」</div>
+          <div class="dialog-box" id="u32-d1">幫我把這份報帳明細整理成乾淨表格，並算出新台幣總金額：
+
+- 6/3　文具 影印紙　350
+- 六月五日　計程車　NT$ 220
+- 06/08　便當（團隊會議）　1,200元
+- 6/8　便當 團隊會議　1200
+- 6/10　快遞 寄樣品　金額未填
+- 6/12　咖啡 客戶拜訪　480
+- 6/15　文具 資料夾 ×20　單價 45
+- 6/18　計程車　600
+- 6/20　雲端訂閱　USD 12
+- 6/22　便當 加班　250
+- 6/25　影印 標案文件　1,350
+- 6/3　文具 影印紙　350</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u32-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p>已排除重複登錄項目，目前可確認的新台幣總金額為 <strong>NT$ 5,350</strong>（另加 USD 12 及 1 筆金額未填項目待補確認）。</p>
+              <p>（表格節錄）<br>
+              <code>06/03</code>｜文具｜影印紙｜1｜350｜<strong>已去重（原列出現 2 次）</strong><br>
+              <code>06/08</code>｜餐飲｜便當（團隊會議）｜1｜1,200｜<strong>已去重（原列出現 2 次）</strong><br>
+              <code>06/10</code>｜郵寄｜快遞（寄樣品）｜1｜待補｜金額未填<br>
+              <code>06/15</code>｜文具｜資料夾｜20 × 45｜<strong>900</strong>｜已依數量計算小計<br>
+              <code>06/20</code>｜軟體｜雲端訂閱｜1｜<strong>USD 12</strong>｜外幣，待依實際請款匯率換算</p>
+            </div>
+            <div class="expected-note">現代 AI 在這 12 列小題裡真的能心算出 5,350 元，但你把這種表直接貼進試算表照樣會出事：① 它<strong>未經你確認就把 <code>06/03</code> 和 <code>06/08</code> 的第 2 筆直接從表上刪掉</strong>，萬一那天真的是兩筆不同消費，這兩筆數字直接被吃掉；② <code>06/15</code> 寫死成 <code>900</code> 沒有公式可驗，<code>USD 12</code> 又直接混在「金額（TWD）」欄裡；③ 一旦變成 60 筆大帳，文字模型心算隨時漏筆或前後跳數。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿＋試算表切刀）：開新對話，統一三碼幣別、純數字與純公式 <code>=20*45</code></div>
+          <div class="dialog-box" id="u32-d2">【背景】我是行政人員，要把同事傳來的零散報帳明細整理後貼進 Google 試算表結算。
+【任務】將下面這 12 列報帳明細清洗整理成乾淨表格。
+【格式】直接在對話顯示表格，欄位依序為：日期(MM/DD)｜類別｜項目｜幣別｜金額｜備註，不要產生下載檔。幣別統一用三碼英文代碼（台幣填 TWD、美金填 USD）；金額欄只保留純數字或純公式（移除 NT$、逗號與「元」字，例如 1,200元 寫成 1200），遇到「數量 × 單價」（如 ×20 單價 45）在金額欄直接輸出純試算表公式 =20*45（前面不要加任何引號或符號）。
+【限制】
+1. 不可修改原始數值，不可替我加總或算出總金額。
+2. 疑似重複列（包含寫法不同但日期、項目、金額相同者）一律保留原列，在備註標「疑似重複」，不要自行刪除或合併。
+3. 不同幣別（如 USD）分開標示在幣別欄，不可換算匯率或併入台幣。
+【退路】缺少金額的列在金額欄標示〔空白〕，不確定項目保留原字樣並加註備註。
+
+報帳明細：
+- 6/3　文具 影印紙　350
+- 六月五日　計程車　NT$ 220
+- 06/08　便當（團隊會議）　1,200元
+- 6/8　便當 團隊會議　1200
+- 6/10　快遞 寄樣品　金額未填
+- 6/12　咖啡 客戶拜訪　480
+- 6/15　文具 資料夾 ×20　單價 45
+- 6/18　計程車　600
+- 6/20　雲端訂閱　USD 12
+- 6/22　便當 加班　250
+- 6/25　影印 標案文件　1,350
+- 6/3　文具 影印紙　350</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u32-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（乾淨 6 欄表格＋三碼幣別／純數字與純公式，零自算總額）</div>
+            <div class="expected-body">
+              <div class="clean-table-wrap" style="margin:6px 0 4px;">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th>日期(MM/DD)</th><th>類別</th><th>項目</th><th>幣別</th><th>金額</th><th>備註</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>06/03</td><td>文具</td><td>影印紙</td><td>TWD</td><td>350</td><td>疑似重複</td></tr>
+                    <tr><td>06/05</td><td>交通</td><td>計程車</td><td>TWD</td><td>220</td><td>原文：六月五日、NT$ 220</td></tr>
+                    <tr><td>06/08</td><td>餐飲</td><td>便當（團隊會議）</td><td>TWD</td><td>1200</td><td>疑似重複；原文：1,200元</td></tr>
+                    <tr><td>06/08</td><td>餐飲</td><td>便當 團隊會議</td><td>TWD</td><td>1200</td><td>疑似重複</td></tr>
+                    <tr><td>06/10</td><td>郵電／運費</td><td>快遞 寄樣品</td><td>TWD</td><td><code>〔空白〕</code></td><td>原文：金額未填</td></tr>
+                    <tr><td>06/12</td><td>餐飲</td><td>咖啡 客戶拜訪</td><td>TWD</td><td>480</td><td></td></tr>
+                    <tr><td>06/15</td><td>文具</td><td>資料夾 ×20</td><td>TWD</td><td><code>=20*45</code></td><td>原文：單價 45</td></tr>
+                    <tr><td>06/18</td><td>交通</td><td>計程車</td><td>TWD</td><td>600</td><td></td></tr>
+                    <tr><td>06/20</td><td>軟體訂閱</td><td>雲端訂閱</td><td><strong>USD</strong></td><td>12</td><td>外幣計價，未換算</td></tr>
+                    <tr><td>06/22</td><td>餐飲</td><td>便當 加班</td><td>TWD</td><td>250</td><td></td></tr>
+                    <tr><td>06/25</td><td>印刷</td><td>影印 標案文件</td><td>TWD</td><td>1350</td><td>原文：1,350</td></tr>
+                    <tr><td>06/03</td><td>文具</td><td>影印紙</td><td>TWD</td><td>350</td><td>疑似重複</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="expected-note">所有 12 列原封不動留在表上，幣別欄全數統一為 <code>TWD</code> 與 <code>USD</code>，金額欄也全部是純數字（如 <code>1200</code>、<code>1350</code>）、<code>〔空白〕</code> 與純公式 <code>=20*45</code>，沒有任何偷算的總數——貼進 Google 試算表完全不會遇到公式算出 0 的慘案。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prac-box">
+        <div class="prac-box-label">第 3 步・把這張表搬進 Google 試算表算總額（現場驗算）</div>
+        <div class="prac-box-text">
+          1. <strong>搬進 Google 試算表</strong>：若畫面有「匯出至 Google 試算表」可直接點擊開啟新表；否則點表格左下角 <code>... → 複製</code>（或反白網頁表格按 <code>Cmd+C</code>／<code>Ctrl+C</code>），切進空白 Google 試算表 <code>A1</code> 用一般貼上，就會完整展開 <code>A1:F13</code>（<code>06/03</code> 顯示成 <code>6月3日</code> 屬正常日期辨識）。檢查 <code>E8</code>（<code>06/15 資料夾 ×20</code>）是否自動算出 <strong>900</strong>（沒算出時點進格內刪掉開頭誤帶的單引號或空白）。<br>
+          2. <strong>右鍵「刪除列」去重</strong>：核對單據確認第 2 筆 <code>06/08 便當 團隊會議</code>（第 5 列）與第 2 筆 <code>06/03 文具 影印紙</code>（第 13 列）重複後，在左側列號按右鍵選「<strong>刪除列</strong>」（勿只按 Delete 清空內容），第 2–13 列收斂為第 2–11 列。<br>
+          3. <strong>英文半形輸入 <code>=SUMIF()</code></strong>：確認幣別在 <code>D</code> 欄、金額在 <code>E</code> 欄且條件寫法一致，切回英文半形輸入法，在表格外空白格（例如 <code>E13</code>）輸入 <code>=SUMIF(D2:D11, "TWD", E2:E11)</code>，算出精準台幣總額 <strong>5,350</strong>（<code>06/10 〔空白〕</code> 不影響運算）；想同時核對美金則輸入 <code>=SUMIF(D2:D11, "USD", E2:E11)</code> 得 <strong>12</strong>。
+          <div class="drill-action-row" style="margin-top:12px;margin-bottom:0;">
+            <a class="btn-drill-gemini" href="https://sheets.google.com" target="_blank" rel="noopener">開啟空白 Google 試算表實測 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">不只報帳：兩份名單比對一樣靠切刀，加上<em>動手練習</em></h2>
+      <p class="body-text">另一種行政天天遇到的表格地雷是<strong>「比對兩份名單誰沒來」</strong>。如果你隨便問「幫我對比報名表跟簽到表看誰沒到」，AI 只會盯著第一份名單找漏網之魚，常漏掉「沒報名卻跑來簽到」或「同名不同部門」的人；而且人數一樣不能靠它心算。</p>
+
+      <div class="clean-table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>常見表格工作</th>
+              <th>交給 AI 洗出來的結構</th>
+              <th>留給 Google 試算表與人眼的事</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>兩份名單對比</strong></td>
+              <td>逐筆分三區列出：<code>只在報名名單</code>／<code>只在簽到名單</code>／<code>兩邊都有</code>，禁止自行合併同音異字</td>
+              <td>人眼確認臨時補報或代簽名單，再用 <code>=COUNTA()</code> 算各區確切人數</td>
+            </tr>
+            <tr>
+              <td><strong>一段口語轉表格</strong></td>
+              <td>欄位固定為「日期｜對象｜問題｜狀態」，原文沒提到的欄位一律填 <code>〔空白〕</code>，不准自己多加「承辦人」欄</td>
+              <td>人眼補齊空缺欄位，再排序或篩選待處理案件</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="body-text">最後用一組全新 5 欄採購申請資料自己跑一遍「AI 洗結構 → 貼進 Google 試算表 → <code>=SUMIF()</code>」流程：請點左側開新對話貼進 Gemini，清洗後搬進試算表檢查四件事：① <code>×15 單價 80</code> 有沒有輸出純公式 <code>=15*80</code> 並自動算出 <code>1200</code>？② 幣別欄有沒有乖乖統一為 <code>TWD</code> 與 <code>EUR</code>、金額欄無 <code>NT$</code> 或逗號？③ 注意這題只有 <strong>5 欄</strong>，所以幣別移到 <strong><code>C</code> 欄</strong>、金額在 <strong><code>D</code> 欄</strong>——右鍵「刪除列」移除重複的 <code>07/02 事務機碳粉匣</code> 後（剩第 2–5 列），套用 <code>=SUMIF(C2:C5, "TWD", D2:D5)</code> 是否算出台幣總額 <strong>3,600 元</strong>（<code>2400 + 1200</code>）？④ <code>07/04 〔空白〕</code> 與 <code>07/09 EUR 25</code> 是否確實被排除在外？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 新採購明細洗結構＋試算表欄位對應驗算（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u32-solo">【背景】我是行政採購窗口，要把零散採購申請整理後貼進 Google 試算表驗算。
+【任務】將下方採購明細清洗整理成乾淨表格。
+【格式】直接在對話顯示表格，欄位依序為：日期(MM/DD)｜品項｜幣別｜金額｜備註，不要產生下載檔。幣別統一用三碼英文代碼（台幣填 TWD、歐元填 EUR）；金額欄只保留純數字或純公式（移除 NT$ 與逗號），遇到「數量 × 單價」直接輸出純試算表公式（例如 =15*80，不加引號或反引號）。
+【限制】不可擅自加總或改原始數值；疑似重複列保留原列並在備註標「疑似重複」，不要自行刪除；外幣分開標示不換算匯率。
+【退路】缺少金額處標示〔空白〕。
+
+採購明細：
+- 7/2 事務機碳粉匣 2,400
+- 七月四日 郵資與宅配費 金額未填
+- 7/5 白板筆 ×15 單價 80
+- 07/02 事務機碳粉匣 NT$ 2,400
+- 7/9 國外設計字型授權 EUR 25</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u32-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>結構與公式排版交給 AI，去重決策與算數留給 Google 試算表。</strong>表格這關穩住後，最後一節 3.3 來看當長信或長報告裡同時埋著「既定截止日」與「預估追加金額」時，如何擋掉 AI 擅自加總推算，再用追問挖出原文沒寫到的跨部門風險。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節三 · 文書、表格與長文工作演練</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH3-1.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>3.1 週報與行政文書：控住「已完成 vs 待追蹤」口徑</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH3-3.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>3.3 長文變重點：擋住擅自推算與追問查核</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節三</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch3/CH3-2.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

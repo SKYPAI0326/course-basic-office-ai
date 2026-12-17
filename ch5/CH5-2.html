@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.2 三區分離會議紀錄：把「原則同意」和「已拍板」切開｜AI 辦公基礎實戰</title>
+  <meta name="description" content="把純錄音時間碼的 90 分鐘會議逐字稿丟給 AI 整理，最危險的破綻是它把「原則同意」「要報總經理」塞進核心決議、替沒標發言人的對話硬猜誰講的，甚至自創截止日。這節教你三區分離＋防猜姓名＋同串 Repair 自審。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章五 · 5.2</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節五 · 會議全流程自動化</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 5.2</span>
+    </div>
+    <h1 class="lesson-title">三區分離會議紀錄：把「原則同意」和「已拍板」切開</h1>
+    <p class="lesson-tagline">校對好錄音轉文字後，真實的逐字稿通常長這樣：只有 <code>[00:00]</code>、<code>[01:15]</code> 這類時間碼，系統根本不會幫你標好「誰講了哪一句」。如果你直接叫 AI「整理成會議紀錄」，實測整份 47 分鐘純錄音逐字稿就會發現：AI 不僅把「原則同意」「我會跟總經理報告」全塞進「一、核心決議事項」，還自動替沒點名的對話填上發言人與「主持人／提案主管」、甚至推算出下次會議的星期幾與結束時間！這節教你三區分離、未點名標 <code>〔未點名，待確認〕</code>，再用同串 Repair 對回時間碼抓漏。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>揪出「隨便叫 AI 寫會議紀錄」的三大陷阱：把「原則同意／要報老闆」混寫成核心決議、替未點名對話硬猜發言人、替待辦表自編期限</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用五控制桿建立「已拍板決議／待辦清單／原則同意待確認」三區分離架構，唯有明確點名才填負責人，未點名一律標 <code>〔未點名，待確認〕</code></span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>在同一串對話跑 Repair 自審，對回時間碼抓出跨段推論負責人（如從 <code>[07:30]</code> 推給 <code>[10:20]</code>）與把「下次會議」偷換成 <code>5/13</code></span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">「核心決議摘要」寫得越像模範生，<em>背黑鍋的風險越大</em></h2>
+      <p class="body-text">先下載下面這份實測素材——與第一章 1.3 同一場《Q2 業績檢討會議》<strong>純錄音轉錄逐字稿</strong>（表定 <code>14:00–15:30</code>，實錄時間碼 <code>[00:00]–[47:10]</code>，完全沒有預先標註出席者與「誰：」前綴）。仔細回看主持裁示者的每一句用詞，其實只有<strong>一項業務決策真正現場拍板</strong>（<code>[32:00]</code> 採用 Webinar ＋ 內容行銷，預算 25 萬，加上 <code>[46:00]</code> 訂下次 5/13 同時間）；另外三件全都有但書——Q2 目標調成 5,400 萬要跟總經理報告、調 2 名業務只是原則同意待列名單、參加台北電子展 35 萬也是原則同意待交提案報總經理。更關鍵的是，對話裡只明確點名了「陳經理、林經理、張組長、李專員」，<strong>至於主持裁示的人、提台北電子展的人、自願提供 webinar 議題的人與醫療線報告者，逐字稿從頭到尾都沒喊出姓名</strong>。</p>
+      <p class="body-text">把這份純時間碼逐字稿直接丟給 AI「整理成會議紀錄」，它不僅會在「一、核心決議事項」把四件事並列、替沒講的目標寫成「核定為 3,200 萬」，還會在各議程和待辦表裡自己幫你把人名與角色補齊（例如把 <code>[01:15]</code> 歸給陳經理、<code>[04:30]</code> 歸給林經理、甚至自己寫出「主持人」「提案主管」），並替下次會議腦補出 <code>5/13（三）14:00–15:30</code>！這種紀錄一寄出去，沒核准的案子被當成定案、責任歸屬也張冠李戴。</p>
+
+      <a class="dataset-link" href="../assets/datasets/meeting-transcript-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，[00:00]–[47:10]）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">把「說了」和「定了」徹底切開的 <em>3 條三區分離鐵則</em></h2>
+      <p class="body-text">要讓各部門主管拿到紀錄一眼看懂「哪件真定案、哪件還在等核准、哪件歸誰跟進」，下指令時把結構切死成這三區：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">第一區【已拍板決議】：嚴禁放進「原則同意」與「報總經理」</div>
+          <div class="step-desc">只有會中白紙黑字定案、不須再呈報上級核准或補交提案的決定才進第一區，每條後面附上逐字稿時間碼（如 <code>[32:00]</code>）。只要發言裡出現「原則同意」「我會跟總經理報告」「再提案」「單獨討論」「下次帶數據來」，一律趕去第三區。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">第二區【待辦清單】：唯有「明確點名」才填負責人，未點名一律標 <code>〔未點名，待確認〕</code></div>
+          <div class="step-desc">固定表格「事項｜負責人｜截止日｜來源時間碼」。純錄音稿沒有誰講話的標籤，規定<strong>只有對話內直接喊出姓名或職稱</strong>（如陳經理、林經理、張組長、李專員）才可填負責人；其餘未點名發言者嚴禁靠語氣或前文亂猜，一律填 <code>〔未點名，待確認〕</code>，未明講截止日填 <code>〔未指定〕</code>。財務差旅上限、IT 升級另列「會中重要布達」，不混作決議。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">第三區【原則同意／待後續確認】＋同串 Repair 對回時間碼抓漏</div>
+          <div class="step-desc">把所有未定案事項收進第三區並標明「待誰確認／缺什麼條件」與時間碼。拿到三區版後，留在同串對話多跑一輪 Repair 自審，點名幾個容易出錯的時間碼（例如 <code>[06:25]</code>、<code>[10:20]</code>、<code>[16:30]</code>、<code>[28:15]</code>、<code>[36:10]</code>、<code>[41:20]</code>）叫它對回原話抓漏。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">90 分鐘逐字稿實測三輪：<em>隨便問 → 三區分離 → 同串 Repair 自審</em></h2>
+      <p class="body-text">操作方式跟第一章 1.3 一樣：先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 加入剛才下載的 <code>meeting-transcript-sample.txt</code>，<strong>確認輸入框已經掛上 <code>.txt</code> 檔名標籤再按下送出</strong>（實務上真實 90 分鐘長會議常達一兩萬字，直接貼進部分免費版對話框容易被截斷，優先用上傳檔案更穩）。若改用純文字平台，再將逐字稿全文貼在指令下方，依序實測下面三輪：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · Q2 業績檢討會議純錄音逐字稿三輪對照</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI 直接幫這份純錄音逐字稿整理會議紀錄</div>
+          <div class="dialog-box" id="u52-d1">幫我把這份會議逐字稿整理成會議紀錄：
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u52-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>會議基本資訊（節錄）：</strong>下次會議：<strong>5/13（三）14:00–15:30</strong><br>
+              <strong>一、核心決議事項</strong><br>
+              • <strong>Q2 業績目標下修調整：</strong>整體目標由 5,500 萬調整為 5,400 萬（業務一部 3,200 萬、業務二部 2,200 萬……）由主持人向總經理報告。<br>
+              • <strong>跨部門人力支援：</strong>原則同意由業務二部調派 2 名業務人員支援業務一部開發新客。<br>
+              • <strong>Q2 新客戶開發策略：</strong>改採「線上 Webinar ＋ 內容行銷」，總預算<strong>核定為 25 萬元</strong>。<br>
+              • <strong>台北電子展（臨時動議）：</strong>原則同意評估參加 6 月台北電子展（攤位費 35 萬）……</p>
+              <p><strong>討論摘要與行動追蹤表（節錄）：</strong><br>
+              業務二部<strong>（林經理）</strong>｜醫療線進度…<br>
+              提交「6 月台北電子展」完整提案｜<strong>提案主管</strong>｜4/22（下週四報總經理會議）<br>
+              另提「線下發表會成本控管方案」｜<strong>張組長</strong>｜<strong>下次報告</strong><br>
+              檢視 3 月 8 件 SLA 相關客訴原因｜陳經理、林經理｜<strong>5/13</strong></p>
+            </div>
+            <div class="expected-note">抓出三個致命破綻：① 四件事全被塞進「核心決議事項」，甚至寫出沒人說過的 <code>5/13（三）14:00–15:30</code> 與 <code>核定為 3,200 萬</code>；② 純錄音檔根本沒有發言人姓名，AI 卻自己幫「業務二部」「台北電子展提案」「成本控管方案」安上 <strong>林經理、提案主管、張組長、主持人</strong>（萬一現場是業務二部某組長或陳經理發言就全部記錯人）；③ 待辦表自己填上「下次報告」「待排定」「即日起」等模糊期限。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿三區分離＋防猜發言人）：開新對話，把「拍板」與「未點名」切開</div>
+          <div class="dialog-box" id="u52-d2">【背景】我是負責「Q2 業績檢討會議」紀錄的業務助理，需產出供跨部門核對的會議紀錄。
+【任務】僅根據以下純錄音時間碼逐字稿，嚴格分成三區整理會議紀錄。
+【格式】
+1.【已拍板決議】：只列會議中白紙黑字拍板定案、不須再報請核准或補提案的決定，每條結尾附逐字稿時間碼（如 [32:00]）。
+2.【待辦清單】：表格「事項｜負責人｜截止日｜來源時間碼」（純布達通知如財務差旅上限、IT 系統升級另列在「會中重要布達」，不混作決議）。
+3.【原則同意／待後續確認】：凡「原則同意」「我會跟總經理報告」「再提案」「單獨討論」「下次帶數據來」全歸此區，標明待誰確認或欠缺條件及時間碼。
+【限制】
+1. 嚴禁把「原則同意」或「需呈報總經理」的事項放進第一區，不可自行補充截止日。
+2. 逐字稿沒有標註發言人姓名，唯有對話內「明確點名」（例如直接喊出陳經理、林經理、張組長、李專員）才可填入該負責人姓名；凡對話內未點名的發言者（包含主持人、提案人或自願提供議題者），嚴禁猜測姓名或部門，一律填寫〔未點名，待確認〕。
+【退路】逐字稿未指派負責人填〔未點名，待確認〕、未明講截止日填〔未指定〕，狀態不明處標〔待補〕。
+
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u52-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>1.【已拍板決議】</strong><br>
+              • Q2 行銷策略與預算：Q2 新客戶開發採用「線上 webinar（3 場）＋內容行銷（每週 2 篇深度文章）」方案，預算 25 萬元；內容行銷由行銷部撰寫，業務端僅需每兩週配合 30 分鐘訪談提供素材。</p>
+              <p><strong>2.【待辦清單】（節錄）</strong><br>
+              • 針對 Q1 線下發表會成本超支 18 萬元提出成本控管方案｜<strong>張組長</strong>｜〔未指定〕<br>
+              • 整理可調動支援業務一部的人員名單與時間，並與陳經理對接｜林經理｜4/22<br>
+              • 提供 webinar 主題（客戶最關心的 5 個技術議題）｜<code>〔未點名，待確認〕</code>｜〔未指定〕<br>
+              • 提出 Q2 詳細執行計畫（3 場 webinar 日期、12 篇文章主題清單、KPI）｜張組長｜4/30<br>
+              • 檢視 3 月份 8 件與 SLA 未達成相關的客戶投訴，並帶數據回報｜陳經理、林經理｜<strong>5/13（下次會議）</strong><br>
+              • 撰寫 6 月台北電子展完整提案｜<code>〔未點名，待確認〕</code>｜4/22<br>
+              • 整理本次會議紀錄並寄給與會人員｜李專員｜4/17<br>
+              （另有「會中重要布達」財務與 IT 兩條；實測時若 Gemini 畫面自動略去表格尾端的方括號時間碼，可於下一輪自審一併補回核對）</p>
+              <p><strong>3.【原則同意／待後續確認】（節錄）</strong><br>
+              • 業務二部醫療器材線 TFDA 補件進度：狀態為〔待補〕，將由<code>〔未點名，待確認〕</code>於會後單獨與負責業務二部報告者討論。<br>
+              • Q2 整體與各部業績目標調整（整體 5,400 萬）：待<code>〔未點名，待確認〕</code>呈報總經理核准。<br>
+              • 跨部門業務人力支援（調 2 人）：已原則同意，待林經理 4/22 前列名單與陳經理對接確認。<br>
+              • 臨時動議——參加 6 月台北電子展（攤位費 35 萬元）：已原則同意，待<code>〔未點名，待確認〕</code>於 4/22 前補交完整提案，由<code>〔未點名，待確認〕</code>下週四提報總經理會議核准。</p>
+            </div>
+            <div class="expected-note">這一輪立刻把第一區收斂到只剩真正拍板的內容，並把主持裁示者、電子展提案人、自願提供 webinar 議題者全擋成 <code>〔未點名，待確認〕</code>！但細抓仍有兩處微瑕疵：「成本控管方案」還是靠前文脈絡猜給了「張組長」（<code>[10:20]</code> 該句本身並未點名）、而 <code>[36:10]</code> 原話只說「下次會議帶數據來」卻被直接代換成「5/13（下次會議）」。交給第 3 輪 Repair 抓出來！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 輪（同串 Repair 自審）：留在同一串對話，指定時間碼對回原話抓漏</div>
+          <div class="dialog-box" id="u52-d3">請留在同一串對話，用主管稽核視角逐條對回剛才的逐字稿原文與時間碼（特別檢查 [06:25]、[10:20]、[16:30]、[20:00]、[28:15]、[32:00]、[36:10]、[41:20]、[44:10]），檢查四件事：
+1. 有沒有把「原則同意」或「需跟總經理報告」誤放進【已拍板決議】？
+2. 有沒有替逐字稿中未點名的發言者（例如主持裁示者、提台北電子展 35 萬的人、自願提供 webinar 5 個技術議題的人、或業務二部醫療線報告者）擅自猜測姓名或部門，而沒有標成〔未點名，待確認〕？
+3. 有沒有漏掉 [10:20] 成本控管方案或 [36:10] 客服 SLA 檢視等追蹤事項？
+4. 【待辦清單】有沒有自補沒說過的截止日或把「下次」寫成「下次會議」？
+請先條列稽核抓到的問題與原話對照，再輸出最終修訂版。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u52-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄稽核抓包與修正結果）</div>
+            <div class="expected-body">
+              <p><strong>主管稽核結果與原話對照（節錄發現）：</strong><br>
+              • <strong>1. 已拍板決議邊界通過</strong>：<code>[16:30]</code>、<code>[20:00]</code>、<code>[44:10]</code> 皆已歸入第三區，僅 <code>[32:00]</code> 歸入第一區。<br>
+              • <strong>2. 抓到 1 處過度推論（<code>[10:20]</code> 負責人）</strong>：<code>[10:20]</code> 原話僅說「這個我下次會單獨提一份成本控管方案」，並未再次點名張組長；嚴謹修正為 <code>〔未點名，待確認〕（前文 [07:30] 由張組長報告行銷支援）</code>。另將 <code>[06:25]</code>「負責業務二部報告者」統一改為 <code>〔未點名，待確認〕</code>。<br>
+              • <strong>3. 追蹤事項完整未漏</strong>：<code>[10:20]</code> 成本控管方案與 <code>[36:10]</code> 客服 SLA 檢視皆有保留，並把 <code>[10:20]</code> 補入第三區。<br>
+              • <strong>4. 抓到 2 處截止日過度推論</strong>：<code>[36:10]</code> 原話只說「下次會議帶數據來」（<code>5/13</code> 是在 <code>[46:00]</code> 才宣布），不應直接代換為 <code>5/13</code>，改回「下次會議（註：<code>[46:00]</code> 宣布下次開會為 5/13）」；<code>[10:20]</code> 原話說「下次」，不應混同「下次會議」，如實標為「下次（具體日期<code>〔未指定〕</code>）」。</p>
+            </div>
+            <div class="expected-note">連 <code>[10:20]</code> 靠前文脈絡猜張組長、以及「下次」不等於「下次會議（5/13）」這種超隱蔽推論都抓得一清二楚。拿到修訂版後人眼只要確認各個 <code>〔未點名，待確認〕</code> 的真實姓名，就能放心發出。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換成「專案與客戶會議」自己練一次，寄出前最後 <em>3 條確認</em></h2>
+      <p class="body-text">不只業績會。只要會議紀錄會寄給其他部門或客戶，都用同一把尺切開「討論 vs 拍板」與「點名 vs 未點名」。下面這段錄音節錄只有音檔時間碼（沒有預標誰講的話，僅在 <code>[00:42]</code> 點名「小琳」），請開一個新對話貼進 Gemini 實測。送出後自己檢查三個硬標準：① <strong>【已拍板決議】必須寫「（無）」</strong>——一個「先確認」「研究看看」「可能會想加」都不能升格；② 只有被明確點名的「小琳」可以填負責人，<code>[00:00]</code> 與 <code>[01:35]</code> 未點名發言者必須標成 <code>〔未點名，待確認〕</code>（絕不可自己腦補成 PM 或客戶）；③ 「批次匯出」想法乖乖留在【討論中／未定案】，且沒有自編出「決定延後上線」或假截止日。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 純錄音短節錄三區分離＋防猜姓名（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u52-solo">【背景】我是專案助理，需整理這段沒有預標發言人的跨組對焦錄音節錄，避免團隊誤會已經拍板開發或錯認負責人。
+【任務】僅根據以下逐字稿節錄，分成三區整理會議紀錄。
+【格式】
+1.【已拍板決議】：只有明確說「決定／拍板／就這麼辦」才列入，若無請直寫「（無）」。
+2.【待辦清單】：表格「事項｜負責人｜截止日｜來源時間碼」（未明說截止日一律填〔未指定〕）。
+3.【討論中／未定案】：標出誰提出的想法、還缺什麼條件或未定規格才能定案（缺漏處標〔待補〕）。
+【限制】
+1. 嚴禁把「先確認一下」「研究看看」「可能會想加」寫成已拍板決議或已確認需求。
+2. 唯有對話內明確點名（例如喊出「小琳」）才可填入該負責人姓名；未點名的發言者嚴禁猜測姓名或職稱（不可自行補成 PM 或客戶），一律標示〔未點名，待確認〕。
+【退路】未點名負責人填〔未點名，待確認〕，未明說截止日填〔未指定〕，第 3 區未定時程或規格標〔待補〕。
+
+會議錄音轉錄節錄：
+[00:00] 官網改版時程可能會延，我先跟工程確認一下再說。
+[00:42] 如果延期，小琳你先研究看看視覺優化怎麼排。
+[01:35] 如果之後量大的話，可能會想加一個批次匯出功能，先聽聽看你們的想法。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u52-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>會議紀錄的價值在忠實，不在「看起來每一件事都定案了」。</strong>把三區分清楚後，會議還沒算結束——還得發一封「下次開會通知」跟「會前追蹤提醒」。下一節 5.3 就來擋住 AI 最愛在通知信裡偷偷補滿的結束時間、視訊連結、回覆期限與進度狀態升級。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節五 · 會議全流程自動化</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="CH5-1.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一節</span><br>5.1 會議轉文字實務：Google 文件語音輸入與前置整理</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH5-3.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>5.3 行政收尾優化：開會通知防編時間與截止日</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節五</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch5/CH5-2.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

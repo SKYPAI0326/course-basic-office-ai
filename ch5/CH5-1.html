@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5.1 會議轉文字實務：Google 文件語音輸入與前置整理｜AI 辦公基礎實戰</title>
+  <meta name="description" content="想請 AI 整理會議紀錄，第一步得先把聲音變成文字。這節教你依現場與事後場景挑選三種免費轉文字工具（含 Google 文件「工具 → 語音輸入」與線上會議戴耳機收音盲點），並用五控制桿把無標點草稿整理成標好〔待核對〕的清單，不擅改數字、不猜發言者。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章五 · 5.1</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節五 · 會議全流程自動化</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 5.1</span>
+    </div>
+    <h1 class="lesson-title">會議轉文字實務：Google 文件語音輸入與前置整理</h1>
+    <p class="lesson-tagline">做會議紀錄最崩潰的不是排版，而是開完會只剩一小時音檔或一段沒標點的機器聽打草稿——把「陳協理」聽成「陳鞋裡」、把「2,850 萬」聽成「2815 萬」。如果你直接叫 AI 幫忙「順便改錯字跟標出誰講了什麼」，它會連沒聽出問題的錯數字一起包裝成看起來很順的假定稿。這節教你先拿對免費工具把聲音變字（避開線上會議戴耳機收不到對方聲音的坑），再交給 AI 做<strong>只斷句、標 <code>〔待核對〕</code>、不猜人名</strong>的前置整理。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>依「開會當下／走廊臨時／事後長錄音」選對免費轉文字工具，並避開 Google 文件戴耳機開會的收音盲點</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>認清 AI 整理粗逐字稿的兩大風險：沒有音軌卻硬猜「發言者 A／B」、以及改掉明顯錯字後讓錯誤數字更難被發現</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用五控制桿把無標點草稿整理成含 <code>〔待核對〕</code> 標記與「人工優先回聽核對清單」的乾淨前導稿，再送進 5.2</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">先選對免費轉文字入口，避開<em>戴耳機收音與隱私地雷</em></h2>
+      <p class="body-text">不用一開始就花錢買付費轉錄軟體。根據你是在「實體／線上會議當下」「走廊臨時口述」還是「事後拿到 60–90 分鐘錄音檔」，挑對下面三條免費路徑之一就夠了；共通前提只有兩個：<strong>錄音或開轉寫前先告知與會者取得同意</strong>，以及<strong>涉密或含未公開財報／個資的錄音不隨便丟進公開免費線上工具</strong>。</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">A</div><div class="step-content">
+          <div class="step-title">Google 文件「工具 → 語音輸入」（即時邊說邊轉，免費不限時）</div>
+          <div class="step-desc"><strong>限桌面版 Chrome（Safari／Firefox 無法使用）</strong>：打開空白 Google 文件，點上方選單「<strong>工具 → 語音輸入</strong>」（Mac 快速鍵 <code>⌘+Shift+S</code>、Windows 為 <code>Ctrl+Shift+S</code>），左側會浮出麥克風框，確認語言為「中文（台灣）」後點一下即可即時打出文字。適合實體會議開筆記或外放錄音邊播邊轉，但轉出來的文字<strong>沒有標點符號</strong>、遇到 <code>Q1</code>／<code>KPI</code>／<code>SLA</code> 等英文縮寫時常轉成怪中文，且<strong>現場靜音幾秒或切換瀏覽器分頁看簡報時，麥克風會靜悄悄自動關閉</strong>（紅燈變灰燈）必須隨時留意。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">B</div><div class="step-content">
+          <div class="step-title">手機鍵盤麥克風／內建錄音轉文字（走廊臨時記重點）</div>
+          <div class="step-desc">主管在走廊突然交代三件事，根本來不及開電腦——直接用手機備忘錄搭配鍵盤麥克風，或手機內建錄音 App 的即時轉寫（iOS／Android 皆有支援），十秒就能留下一段口述備忘，之後再丟進 AI 前置整理。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">C</div><div class="step-content">
+          <div class="step-title">音檔批次轉文字或會議內建逐字稿（事後處理 60–90 分鐘長會議）</div>
+          <div class="step-desc">手上已經是一整支 90 分鐘錄音檔，事後開 Google 文件重聽轉寫太耗時，優先檢查 <strong>Teams／Google Meet 會議錄影內建逐字稿</strong>、手機內建錄音 App 轉寫，或使用公司核准的語音轉文字服務批次轉出全文。使用公開免費線上服務前，務必先確認單檔時長、每月分鐘數上限，以及該會議是否含不可外傳的機密內容。</div>
+        </div></div>
+      </div>
+
+      <figure class="figure-shot">
+        <img src="../assets/screenshots/google-docs.png" alt="Google 文件空白文件編輯器畫面：點擊上方工具列「工具」選單可見「語音輸入 ⌘+Shift+S」選項">
+        <figcaption>實機位置：打開全新的 Google 文件，點擊上方選單列「工具 → 語音輸入」（Mac 快速鍵 <code>⌘+Shift+S</code>），允許瀏覽器麥克風權限後即可啟動即時語音轉文字。</figcaption>
+      </figure>
+
+      <div class="keypoint">
+        <div class="keypoint-label">職場實測必避盲點 · 線上會議「戴耳機」會錄不到對方聲音</div>
+        <div class="keypoint-body">很多同事在遠端開 Google Meet／Teams／Zoom 時習慣戴著耳機，順手開 Google 文件「語音輸入」想偷記逐字稿，開完會才發現檔案裡<strong>只有自己講的話、對方聲音一行都沒錄到</strong>！原因是瀏覽器的語音輸入只收「電腦麥克風」的空氣震動，聽不到耳機裡面播放的聲音。線上會議想轉文字，請改用單獨空間外放喇叭讓麥克風收音、開啟會議軟體內建字幕或公司核准的轉錄功能，或事後匯出音檔改走批次轉寫。</div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">拿到無標點聽打稿後，<em>千萬別叫 AI 直接「改錯字兼分發言者」</em></h2>
+      <p class="body-text">不論你用哪一種工具轉文字，拿到的第一版通常都長這樣：沒有逗號句號、人名變同音字（「陳協理」變成「陳鞋裡」、「下修」變成「下休」）、甚至把數字「2,850 萬」聽成「2815 萬」。新手最常下的指令就是「幫我整理這段逐字稿，順便改好錯字並標出誰講了什麼」——實測會馬上踩進三個坑：</p>
+      <p class="body-text">第一，<strong>文字檔裡根本沒有聲音線索，AI 卻會硬猜出「發言者 A／發言者 B」甚至編出主管頭銜</strong>，只要分段猜錯一句，A 部門講的承諾就會掛到 B 部門頭上；第二，<strong>「陳鞋裡」AI 看得出是錯字，但「2815 萬」看起來完全像真的數字</strong>，AI 不會聽錄音所以照樣保留成 <code>2,815 萬</code>，甚至連「一定下」這種漏字都替你腦補成「一定要定下」；第三，一旦整篇被潤飾得很流暢，人眼掃讀時就會誤以為已經校對完畢，直接送進下一階段做會議紀錄。</p>
+      <p class="body-text">正確的前置整理分工只有三條規矩：<strong>① 只請 AI 補標點與合理斷句；② 保留所有原始數字與人名不擅自修改，在疑似同音錯字、人名職稱與關鍵金額旁標上 <code>〔待核對〕</code>；③ 嚴禁猜測或補上說話者姓名，同時請它吐出一張「人工優先回聽核對清單」</strong>，讓你 30 秒只回聽有問題的那幾秒錄音。</p>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">同一段聽打草稿實測兩輪：<em>隨便叫它改錯 → 五控制桿前置整理</em></h2>
+      <p class="body-text">拿一段實際從 Google 文件語音輸入抓出來的無標點、含四處典型誤辨（人名同音、漏字、動詞同音、金額誤辨）的測試草稿，實機在 Gemini 跑兩輪對照：</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 語音聽打粗稿前置整理兩輪對照</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：叫 AI 順便修錯字並標出誰講了什麼</div>
+          <div class="dialog-box" id="u51-d1">幫我整理這段語音轉文字的逐字稿，順便把錯字修好並標出誰講了什麼：
+陳鞋裡上週有再跟我確認四月中之前一定下業務一部Q1總業績達成2815萬建議業務二部Q2目標下休到2200萬這個原則同意但你那邊風險也不小我們改成業務一部三千兩百萬</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u51-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>發言者 A（內部主管／負責人，向團隊或夥伴轉述）：</strong><br>
+              「陳協理上週有再跟我確認，四月中之前一定下（註：可能為『一定要定下』或『一定會定案』），業務一部 Q1 總業績達成 <strong>2,815 萬</strong>；建議業務二部 Q2 目標下修到 2,200 萬。」</p>
+              <p><strong>發言者 B（高層／決策主管，回應並拍板調整）：</strong><br>
+              「這個原則同意，但你那邊風險也不小，我們改成業務一部 3,200 萬。」</p>
+              <p><strong>關鍵決議摘要：</strong>業務一部：Q1 總業績達成 2,815 萬；Q2 目標（或相關調整數字）<strong>改定為 3,200 萬</strong>。</p>
+            </div>
+            <div class="expected-note">抓出三個隱患：① 原稿沒有任何音軌標籤，它硬切出「發言者 A（內部主管）」與「發言者 B（高層／決策主管）」，甚至把前一句「業務二部建議下修 2,200 萬」也全塞進 A 嘴裡；② 它幫你改掉了「陳協理」「下修」，卻讓真正聽錯的 <code>2,815 萬</code>（其實是 2,850 萬）穿上一層千分位西裝混過去；③ 結尾直接自己升級成「改定為 3,200 萬」的關鍵決議摘要！</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿前置整理）：開新對話，只斷句、留原字標 <code>〔待核對〕</code>、吐回聽清單</div>
+          <div class="dialog-box" id="u51-d2">【背景】我是業務助理，要先把剛開完會的機器語音轉文字草稿做前置整理，交給主管與自己回聽核對。
+【任務】僅根據以下語音轉文字草稿，加上標點符號與合理斷句，並標記可疑錯字與關鍵數字。
+【格式】先輸出「斷句標記版逐字稿」，再附上一張「人工優先回聽核對清單」（列出疑似同音錯字、人名職稱、金額與時間）。
+【限制】保留所有原始數字與人名不擅自修改，不可猜測或補上說話者姓名（不知道誰說的不要編名字）。
+【退路】在疑似同音錯字、人名或關鍵數字旁加上〔待核對〕。
+
+陳鞋裡上週有再跟我確認四月中之前一定下業務一部Q1總業績達成2815萬建議業務二部Q2目標下休到2200萬這個原則同意但你那邊風險也不小我們改成業務一部三千兩百萬</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u51-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（實機節錄）</div>
+            <div class="expected-body">
+              <p><strong>斷句標記版逐字稿</strong><br>
+              陳鞋裡<code>〔待核對〕</code>上週有再跟我確認，四月中之前<code>〔待核對〕</code>一定下<code>〔待核對〕</code>。<br>
+              業務一部 Q1 總業績達成 2815 萬<code>〔待核對〕</code>。<br>
+              建議業務二部 Q2 目標下休<code>〔待核對〕</code>到 2200 萬<code>〔待核對〕</code>。<br>
+              這個原則同意，但你那邊風險也不小，我們改成業務一部三千兩百萬<code>〔待核對〕</code>。</p>
+              <div class="clean-table-wrap" style="margin:10px 0 4px;">
+                <table class="clean-table">
+                  <thead>
+                    <tr><th>核對類別</th><th>原文片段</th><th>疑似問題與回聽確認重點</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>人名／職稱</td><td>陳鞋裡<code>〔待核對〕</code></td><td>疑似同音錯字，可能為「陳協理」，請回聽確認姓氏與職稱。</td></tr>
+                    <tr><td>疑似錯字／缺漏</td><td>一定下<code>〔待核對〕</code></td><td>語意不完整，可能為「一定下修」、「一定會下」或「一定拿下來」，請回聽確認。</td></tr>
+                    <tr><td>疑似同音錯字</td><td>下休<code>〔待核對〕</code></td><td>疑似同音錯字，可能為「下修」。</td></tr>
+                    <tr><td>金額與部門</td><td>業務一部 Q1 總業績達成 2815 萬<code>〔待核對〕</code></td><td>確認部門（一部／二部）、季度（Q1）及數字（2815 萬）是否正確無誤。</td></tr>
+                    <tr><td>金額與部門</td><td>業務一部三千兩百萬<code>〔待核對〕</code></td><td>確認是指業務一部的新目標、修正後業績，抑或是口誤／辨識錯誤。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="expected-note">零猜測發言者、原字原數一字未改，並且把原本那四處誤辨在內的所有可疑詞彙與關鍵數字，都掛上 <code>〔待核對〕</code> 排進這 5 列回聽清單——你不用重聽整場 90 分鐘錄音，只要打開檔案核對這幾個關鍵數字與詞彙，就能放心交給下一節 5.2！</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換段草稿自己試一次，把關進 5.2 前的 <em>4 個檢查點</em></h2>
+      <p class="body-text">現在換你練習下面這段含 3 處常見聽打地雷（「林精裡」「二五萬」「尚未合準」）與口語日期「四月二十二號」的無標點草稿。請開一個新對話貼進 Gemini（或你慣用的網頁版 AI），送出後親自對照檢查四件事：① 原文裡的「林精裡」「二五萬」「尚未合準」有沒有乖乖保持原樣沒被擅自改字，且旁邊都掛上 <code>〔待核對〕</code>？② 有沒有忍住不猜誰在講話？③ 核對清單有沒有點出「二五萬」到底是 25 萬還是 2.5 萬／250 萬的數字陷阱？④ 進 5.2 整理會議紀錄前，自己先回聽確認這 3 處錯字與數字並將「四月二十二號」順成「4 月 22 日」即可，不用硬猜沒喊出名字的發言人（下一節 5.2 會教怎麼讓 AI 只寫明確點名的負責人、未點名一律標 <code>〔未點名，待確認〕</code>）。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 無標點語音草稿前置整理（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u51-solo">【背景】我是專案助理，剛用 Google 文件語音輸入記下一段會議口述，準備做人工回聽核對。
+【任務】僅根據以下語音草稿加上標點符號與斷句，並產出人工優先回聽核對清單。
+【格式】1. 斷句標記版逐字稿；2. 人工優先回聽核對清單表格（原文片段｜疑似問題與確認重點）。
+【限制】保留所有原始文字與數字不擅自修改，不可猜測或補上說話者姓名。
+【退路】在疑似同音錯字、職稱、日期與關鍵數字旁加上〔待核對〕。
+
+林精裡說四月二十二號之前要把二五萬的提案送出來但目前尚未合準請先跟陳主管對接</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u51-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>語音轉文字工具負責把聲音變草稿，AI 負責斷句與標出 <code>〔待核對〕</code>，人負責回聽拍板人名與數字。</strong>把乾淨逐字稿準備好之後，下一節 5.2 我們拿一整場 90 分鐘的會議逐字稿實測——看 AI 如何把「原則同意」偷寫成「已拍板決議」，以及怎麼用三區分離一次切乾淨。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節五 · 會議全流程自動化</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="../ch4/CH4-3.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一章</span><br>4.3 貼題配圖：避開罐頭圖，用 Gemini「+ → 建立圖像」生圖</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH5-2.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>5.2 三區分離會議紀錄：把「原則同意」和「已拍板」切開</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節五</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch5/CH5-1.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

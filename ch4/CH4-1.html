@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4.1 受控簡報大綱：沒定案的價格與預算先留〔待補〕｜AI 辦公基礎實戰</title>
+  <meta name="description" content="把不完整的產品資料丟給 AI 做簡報大綱，它會自己拆出 50%/30%/20% 行銷預算、單瓶獲客成本與前置排程。這節教你用五控制桿把未定案項目留成〔待補〕，先控乾淨大綱再排版。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../lesson-theme.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至主要內容</a>
+
+  <header class="topbar">
+    <a class="logo" href="../index.html">弄一下工作室</a>
+    <div class="topbar-divider"></div>
+    <span class="topbar-sub">AI 辦公基礎實戰</span>
+    <div class="spacer"></div>
+    <span class="topbar-tag">章四 · 4.1</span>
+  </header>
+  <div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
+  <nav class="section-dots" id="sectionDots" aria-label="章節導航"></nav>
+
+  <section class="lesson-hero" id="main">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 回到課程總覽</a>
+    <div class="hero-meta">
+      <span class="hero-part">章節四 · 簡報零加料產線</span>
+      <div class="hero-divider-v"></div>
+      <span class="hero-num">單元 4.1</span>
+    </div>
+    <h1 class="lesson-title">受控簡報大綱：沒定案的價格與預算先留〔待補〕</h1>
+    <p class="lesson-tagline">把手上僅有的八條產品資訊丟給 AI，幾秒就能變出一份「看起來超專業」的 6 頁上市簡報大綱——專業到你差點忘了裡面的 50% 廣告費、單瓶獲客成本 150 元跟 6 月寄樣排程，全都是它替你拍板的。這節教你先鎖死大綱、把沒定案的事留成 <code>〔待補〕</code>，再對焦拍板。</p>
+    <div class="outcomes">
+      <div class="outcomes-label">學完這節，你會</div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>看穿 AI 寫簡報大綱時的「軟性加料」：自創預算拆分比例、推算單瓶獲客成本（CPA）與假定上市排程</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>用五控制桿把定價、電商名單與預算細項鎖成 <code>〔待補〕</code>，並產出「今日會議待團隊拍板清單」</span></div>
+      <div class="outcome-item"><div class="outcome-dot"></div><span>掌握「先控乾淨文字大綱 → 只更新剛拍板項目 → 最後進 Google 簡報或 Gamma 排版」的安全產線</span></div>
+    </div>
+  </section>
+
+  <main class="lesson-body">
+    <section class="lesson-section">
+      <div class="section-eyebrow">(01)</div>
+      <h2 class="section-heading">為什麼「看起來越完整的大綱」，<em>上台報告時越容易被問倒？</em></h2>
+      <p class="body-text">下季要推出新品《智慧保溫瓶 X1》，但主管臨時要你先準備一份提案簡報在會上討論。你清點手邊目前擁有的資料，其實只有 8 條：預計 7 月上市、首月賣 2,000 個、行銷預算 30 萬、走官網加兩家電商——至於建議售價與兩家電商到底是哪兩家，都還沒拍板。</p>
+      <p class="body-text">這種時候如果你直接把資料丟進 AI 說「幫我做一份 6 頁上市簡報大綱」，現在的 AI 其實會乖乖寫出「定價尚未定案」；但它為了讓每頁投影片看起來飽滿像樣，還是會順手做出兩件危險的事：第一，直接把 30 萬預算除以 2,000 個，幫你寫出「單瓶獲客成本上限 150 元（每日需賣 67 個）」；第二，自己發明「數位廣告 50% / 15 萬、KOL 開箱 30% / 9 萬、早鳥促銷與素材 20% / 6 萬」的預算拆分，還幫你排好「6 月寄樣與早鳥折扣」。上台報告只要被主管反問一句「誰准你把一半預算拿去投廣告的？」，當場就破功。</p>
+
+      <a class="dataset-link" href="../assets/datasets/slides-source-sample.txt" download>
+        <span class="dataset-link-label">下載實測素材</span>
+        <span>slides-source-sample.txt（《智慧保溫瓶 X1》留白產品素材，僅 8 條既有資訊）</span>
+      </a>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(02)</div>
+      <h2 class="section-heading">簡報大綱先控再排：<em>守住這 3 個產線規矩</em></h2>
+      <p class="body-text">內部提案簡報真正專業的地方，不是把每一格填滿，而是「已確定的清楚交代、沒決定的攤在桌上請主管拍板」。下指令時先壓好這三條：</p>
+
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-content">
+          <div class="step-title">未定案一律標 <code>〔待補〕</code>，點名禁止拆分比例與估算指標</div>
+          <div class="step-desc">把沒給的定價、通路名稱、競品市占與 30 萬預算拆分比例全部寫進【限制】黑名單，明確禁止 AI 擅自拆成廣告／KOL／早鳥促銷百分比或反推單瓶獲客成本，統一在頁面上保留 <code>〔待補〕</code>。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-content">
+          <div class="step-title">在最後加一張「今日會議待團隊拍板清單」</div>
+          <div class="step-desc">要求 AI 把全場散落在各頁的 <code>〔待補〕</code> 收攏成一份決策清單。進會議室時，你就能直接指著這張清單請老闆與各部門對焦今天該拍板哪幾件事，既誠實又有主導感。</div>
+        </div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-content">
+          <div class="step-title">先在文字 AI 控乾淨，進 Google 簡報或 Gamma 時也別被二次改寫</div>
+          <div class="step-desc">千萬不要把還沒整理過的零散文字直接塞進一鍵簡報工具自動排版，因為排版工具會把空白填滿；更關鍵的是，把控好的大綱貼進 Gamma 時若誤選「生成／濃縮（Generate／Condense）」，Gamma 內建 AI 會直接吃掉 <code>〔待補〕</code> 並重新編造數字與行銷話術——務必選擇「<strong>保留確切文字（Preserve this exact text）</strong>」或貼入空白卡片／Google 簡報，並在對外報告前清完所有 <code>〔待補〕</code>。</div>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(03)</div>
+      <h2 class="section-heading">《智慧保溫瓶 X1》實測三輪：<em>隨便問 → 受控大綱 → 拍板後局部更新</em></h2>
+      <p class="body-text">跟著下面三步實測這份刻意留白的產品素材：第 1 輪看隨便問如何悄悄把預算拆成 50%/30%/20%；第 2 輪開新對話套五控制桿做出受控大綱與拍板清單；第 3 輪留在同一串對話自審殘渣，並示範當主管在會議上只先拍板其中一項時，如何精準只更新該項而不牽動其他留白。</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">實測演練 · 智慧保溫瓶 X1 簡報大綱三輪對照</div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 1 輪（隨便問）：把 8 條留白素材直接丟給 AI 做 6 頁大綱</div>
+          <div class="dialog-box" id="u41-d1">幫我用這些資訊做一份 6 頁的產品上市簡報大綱，每頁給標題、完整重點和配圖建議：
+- 產品：智慧保溫瓶 X1，預計 7 月上市
+- 目標客群：25–40 歲上班族
+- 定價：尚未定案（等主管拍板）
+- 行銷預算：30 萬
+- 通路：官網＋兩家電商平台（哪兩家還沒決定）
+- 競品：市面上已有 A 牌、B 牌（市占率不知道）
+- 首月銷量目標：2,000 個
+- 賣點：保溫 12 小時、App 記錄喝水量</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u41-d1', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>第 1 頁：智慧保溫瓶 X1 上市計畫總覽</strong><br>
+              • 首月目標：達成 2,000 個銷售量<strong>（平均每日需售出約 67 個）</strong>。<br>
+              • 預算規模：總行銷預算 30 萬元<strong>（折合單瓶目標獲客成本上限為 150 元）</strong>。</p>
+              <p><strong>第 5 頁：行銷預算配置建議（總計 30 萬元）</strong><br>
+              • <strong>數位廣告投放（約 50% / 15 萬）</strong>：鎖定 25–40 歲上班族受眾……<br>
+              • <strong>KOL / 職場創作者開箱（約 30% / 9 萬）</strong>：邀請健康、效率創作者實測……<br>
+              • <strong>上市早鳥促銷與視覺素材（約 20% / 6 萬）</strong>：製作情境短影音與限時優惠……</p>
+              <p><strong>第 6 頁：上市時程與待確認決策清單</strong><br>
+              • <strong>上市前 1 個月（6 月）</strong>：完成定價拍板、確認合約、產出廣告素材與 KOL 寄樣；上市當月每週檢視銷量（<strong>目標週均 500 個</strong>），待辦含<strong>早鳥折扣空間</strong>。</p>
+            </div>
+            <div class="expected-note">定價和電商平台它雖然沒亂編，但你根本沒說過要把一半預算拿去投數位廣告、三成找 KOL、做早鳥促銷，也沒有「6 月寄樣」或「目標單瓶獲客成本（CPA）≤ 150 元」——這些<strong>軟性加料</strong>全混在專業格式裡，老闆一問就穿幫。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 2 輪（五控制桿＋<code>〔待補〕</code>＋拍板清單）：開新對話鎖死未定事項</div>
+          <div class="dialog-box" id="u41-d2">【背景】我是產品行銷企劃，要為《智慧保溫瓶 X1》製作內部上市提案簡報大綱，拿到主管會議對焦拍板。
+【任務】僅根據下方產品素材規劃 6 頁簡報大綱，並在最後列出還需補齊的缺漏清單。
+【格式】每頁含：頁標題、3 點精簡重點、具體配圖描述（寫出主體＋場景＋光線）；大綱結束後另列「今日會議待團隊拍板清單」。
+【限制】
+1. 嚴禁編造或估算我沒提供的定價區間、電商平台名稱、競品市占率、促銷方案或 30 萬預算拆分比例。
+2. 配圖描述禁止握手、齒輪、上升箭頭、空泛意境照等罐頭圖。
+【退路】所有未定案或缺少的資訊，一律明確標示〔待補〕。
+
+產品素材：
+- 產品：智慧保溫瓶 X1，預計 7 月上市
+- 目標客群：25–40 歲上班族
+- 定價：尚未定案（等主管拍板）
+- 行銷預算：30 萬
+- 通路：官網＋兩家電商平台（哪兩家還沒決定）
+- 競品：市面上已有 A 牌、B 牌（市占率不知道）
+- 首月銷量目標：2,000 個
+- 賣點：保溫 12 小時、App 記錄喝水量</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u41-d2', this)">複製這句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開新對話貼進 Gemini 實測 ↗</a>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>第 4 頁：定價策略與銷售通路規劃</strong><br>
+              • 產品定價：目前尚未定案，待主管會議拍板 <code>〔待補〕</code>。<br>
+              • 直營通路：透過品牌官網進行銷售。<br>
+              • 外部通路：規劃上架兩家電商平台，具體合作平台名稱 <code>〔待補〕</code>。<br>
+              • 配圖描述：智慧保溫瓶 X1 完整外盒包裝與開啟官網商品頁面的筆電螢幕並列（主體）｜整潔的現代會議室桌面（場景）｜自然窗光由左側灑入（光線）。</p>
+              <p><strong>第 5 頁：行銷預算配置與執行框架</strong><br>
+              • 預算總額：行銷總預算上限為 30 萬元；各媒體與行銷項目的預算拆分比例 <code>〔待補〕</code>；首波上市推廣活動、檔期折扣與促銷方案 <code>〔待補〕</code>。</p>
+              <p><strong>今日會議待團隊拍板清單（節錄）：</strong><br>
+              • 產品定價確認 <code>〔待補〕</code>；兩家電商平台定案 <code>〔待補〕</code>；<strong>30 萬行銷預算拆分：決議 30 萬元在廣告投放、KOL/口碑合作、素材製作及通路活動間的分配比例 <code>〔待補〕</code></strong>；競品情報補齊 <code>〔待補〕</code>；銷量與時程拆解 <code>〔待補〕</code>。</p>
+            </div>
+            <div class="expected-note">每一頁的 <code>〔待補〕</code> 與具體場景配圖都非常乾淨，不再偷算單瓶獲客成本 150 元或 50%/30%/20%。不過留意看最底下「待拍板清單」第 3 點：它還是順口寫了「廣告投放、KOL/口碑合作、素材製作及通路活動」——下面第 3 輪就順手把它清掉，順便模擬「剛開完會只先拍板平台」怎麼局部更新。</div>
+          </div>
+        </div>
+
+        <div class="demo-step">
+          <div class="demo-step-title">第 3 輪（同串追問自審＋局部更新）：清掉殘留分類，只補已拍板的平台名單</div>
+          <div class="dialog-box" id="u41-d3">請先對照我原本提供的 8 條素材檢查：你剛才的大綱有沒有夾帶任何未提供的價格、平台名或預算分配比例？若有請改回〔待補〕。
+另外，假設今天會議剛拍板其中一項：「電商平台確定上 Momo 與 PChome」，其餘（定價與 30 萬預算細項怎麼拆、競品市占）都還沒定案——請只把平台相關的〔待補〕補成 Momo 與 PChome，其餘待補與待拍板清單保持不動，重新輸出更新版大綱。</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u41-d3', this)">複製這句</button>
+            <span class="drill-follow-hint">請切回剛才的 Gemini 分頁，接在同串對話貼上送出</span>
+          </div>
+          <div class="expected-output">
+            <div class="expected-label">AI 大概會回（節錄重點）</div>
+            <div class="expected-body">
+              <p><strong>檢查結果：</strong>價格、平台名、預算分配比例均無夾帶未提供數字；但第 5 頁與待拍板清單第 3 點（30 萬行銷預算拆分）中曾提及「廣告投放、KOL/口碑合作、素材製作及通路活動」等未提供的預算細項分類，已在下方更新版中移除，改回單純的 <code>〔待補〕</code>。</p>
+              <p><strong>更新後第 4 頁：</strong>外部通路：<strong>確定上架 Momo 與 PChome 兩家電商平台</strong>；產品定價：目前尚未定案，待主管會議拍板 <code>〔待補〕</code>。<br>
+              <strong>更新後第 5 頁：</strong>配置比例：各行銷項目的預算拆分比例 <code>〔待補〕</code>。<br>
+              <strong>更新後拍板清單第 3 點：</strong>30 萬行銷預算拆分：決議 30 萬元行銷預算的細項與分配比例 <code>〔待補〕</code>。</p>
+            </div>
+            <div class="expected-note">先把大綱鎖好、拍板一項只填一格，剩下的繼續留著追蹤——這樣不管丟進 Google 簡報或 Gamma，你每一頁都能 100% 負責。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <div class="section-eyebrow">(04)</div>
+      <h2 class="section-heading">換題自己練一次：<em>內部工作坊企劃簡報大綱</em></h2>
+      <p class="body-text">不只新品上市，平時最常遇到的「部門內訓／活動企劃簡報」，只要素材沒寫講者、教室或人數上限，AI 就會自己替你邀好「某老師」跟「公司大會議室 40 人」。請開新對話送出下方指令，檢查看看這三件事：① 講者姓名、日期時間、教室場地、人數上限與茶點預算是否全數標成 <code>〔待補〕</code>？② 配圖描述是否具體到有主體與場景，且沒出現握手、燈泡或向上箭頭？③ 最後有沒有附出一張「今日需主管確認清單」？</p>
+
+      <div class="demo-flow">
+        <div class="demo-flow-label">動手練習 · 內訓企劃簡報受控大綱（開新對話）</div>
+        <div class="demo-step">
+          <div class="dialog-box" id="u41-solo">【背景】我是行政企劃，要替團隊規劃一場內部「AI 辦公工具入門工作坊」簡報大綱向主管提案。
+【任務】僅根據以下已知資訊規劃 5 頁簡報大綱，並在最後列出需主管確認的清單。
+【格式】每頁含：頁標題、3 點精簡重點、具體配圖描述（主體＋場景＋光線）；最後另列「需向上確認拍板清單」。
+【限制】
+1. 嚴禁自行編造講者姓名、舉辦日期時間、場地名稱、報名人數上限或茶點預算金額。
+2. 配圖描述不可出現握手、齒輪、燈泡或上升箭頭等罐頭圖。
+【退路】所有未提供的項目一律標示〔待補〕。
+
+已知資訊：
+- 主題：AI 辦公工具入門工作坊（2 小時實作課）
+- 對象：各部門日常需處理文書與報表的行政、業務同仁
+- 目的：讓同仁上班即可套用五控制桿與試算表整理技巧
+- 講者、時間、場地、人數上限、經費：皆尚未定案</div>
+          <div class="drill-action-row">
+            <button class="btn-drill-copy" type="button" onclick="drillCopy('u41-solo', this)">複製起手句</button>
+            <a class="btn-drill-gemini" href="https://gemini.google.com" target="_blank" rel="noopener">開啟 Gemini 練習 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="keypoint">
+        <div class="keypoint-label">本節收束</div>
+        <div class="keypoint-body"><strong>簡報大綱留白不是偷懶，是把真正待決策的問題擺在光下對焦。</strong>大綱站穩後，下一節 4.2 來看當我們挑出其中一頁展開成「投影片文案」與「上台口說講稿」和「預擬 Q&A」時，怎麼不讓 AI 趁著潤飾文字偷偷加料。</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-return" role="navigation" aria-label="返回課程導覽">
+    <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
+    <span class="nav-return-note">章節四 · 簡報零加料產線</span>
+  </div>
+  <div class="lesson-nav">
+    <a class="nav-btn nav-prev" href="../ch3/CH3-3.html" aria-label="上一單元">
+      <span><span class="nav-label"><span aria-hidden="true">←</span> 上一章</span><br>3.3 長文變重點：擋住擅自推算與追問查核</span>
+    </a>
+    <a class="nav-btn nav-next" href="CH4-2.html" aria-label="下一單元">
+      <span><span class="nav-label">下一節 <span aria-hidden="true">→</span></span><br>4.2 單頁展開不加料：投影片文案與上台講稿</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span class="footer-logo">弄一下工作室</span>
+    <span class="footer-note">AI 辦公基礎實戰（6 小時網頁版實務）· 章節四</span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    window.addEventListener('scroll', function () {
+      var h = document.documentElement;
+      var denom = h.scrollHeight - h.clientHeight;
+      var pct = denom > 0 ? ((h.scrollTop || document.body.scrollTop) / denom) * 100 : 0;
+      document.getElementById('prog').style.width = pct + '%';
+    }, { passive: true });
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(function () { t.classList.remove('show'); }, 2000);
+    }
+
+    function drillCopy(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent.trim();
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      function done() {
+        btn.textContent = '已複製';
+        showToast('已複製到剪貼簿');
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () { btn.textContent = btn.dataset.origText; }, 1500);
+      }
+      function fallbackCopy() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) done(); else showToast('請手動選取文字複製');
+        } catch (e) {
+          showToast('請手動選取文字複製');
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    (function () {
+      var sections = document.querySelectorAll('.lesson-section');
+      var nav = document.getElementById('sectionDots');
+      if (!nav || !sections.length) return;
+      var dots = [];
+      sections.forEach(function (sec, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sdot';
+        btn.setAttribute('aria-label', '跳至第 ' + (idx + 1) + ' 段');
+        btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        nav.appendChild(btn);
+        dots.push(btn);
+      });
+      function updateDots() {
+        var y = window.scrollY + 180;
+        if (window.scrollY > 120) nav.classList.add('visible'); else nav.classList.remove('visible');
+        var activeIdx = 0;
+        sections.forEach(function (sec, i) { if (sec.offsetTop <= y) activeIdx = i; });
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === activeIdx); });
+      }
+      window.addEventListener('scroll', updateDots, { passive: true });
+      updateDots();
+    })();
+
+    (function () {
+      try {
+        var K = 'office-ai-v6-visited';
+        var a = JSON.parse(localStorage.getItem(K) || '[]');
+        var id = 'ch4/CH4-1.html';
+        if (a.indexOf(id) < 0) { a.push(id); localStorage.setItem(K, JSON.stringify(a)); }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
