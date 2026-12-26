@@ -1,0 +1,78 @@
+/* 首頁：C 族（basic-office-ai 的 index）。只掛在首頁，不和講義頁的檔一起掛。
+ * 初版由 tools/build_shell_css.py 從兩門試做課移除的規則整理（顏色改用外殼變數，拿掉陰影與漸層，圓角上限 8px）。
+ * 之後以本檔為正本手改，不再重跑那支程式。規範見 theme.css 開頭；各頁掛哪些檔見 shell/README.md。
+ */
+/* 頂部列與頁尾：用 theme.css 的統一外觀，這裡只補兩族多出來的子元素 */
+.topbar .topbar-divider,.topbar .spacer,.footer .footer-div{display:none}
+.topbar .topbar-sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+.footer .footer-meta{margin-left:auto;color:var(--faint)}
+
+.lesson-title{font-size: .94rem;font-weight: 500;flex: 1;min-width: 0;line-height: 1.5;color: var(--c-heading)}
+.lesson-body{padding: 15px 20px;flex: 1;min-width: 0;display: flex;align-items: center;gap: 16px}
+@media (max-width: 768px){.lesson-body{display: grid;grid-template-columns: auto minmax(0, 1fr);gap: 6px 12px;padding: 14px 16px}}
+.hero{padding: 72px 48px 52px;max-width: 1120px;margin: 0 auto;display: flex;flex-direction: column;gap: 16px}
+.hero-eyebrow{font-size: .75rem;color: var(--c-main-dark);letter-spacing: 2px;text-transform: uppercase;font-weight: 700}
+.hero-title{font-family: 'Shippori Mincho', serif;font-size: clamp(2.1rem, 4.1vw, 3.1rem);font-weight: 700;line-height: 1.25;color: var(--c-heading);letter-spacing: -.02em;max-width: 18em}
+.hero-desc{font-size: 1rem;color: var(--c-muted);line-height: 1.9;max-width: 52em}
+.hero-divider{width: 56px;height: 2px;background: var(--c-main);margin-top: 4px}
+.hero-stats{display: grid;grid-template-columns: repeat(4, minmax(92px, 1fr));max-width: 640px;margin-top: 10px;border-top: 1px solid var(--c-border);border-bottom: 1px solid var(--c-border)}
+.stat{display: flex;flex-direction: column;gap: 3px;padding: 16px 24px 16px 0}
+.stat + .stat{border-left: 1px solid var(--c-border);padding-left: 24px}
+.stat-num{font-family: 'Shippori Mincho', serif;font-size: 1.55rem;font-weight: 700;color: var(--c-heading)}
+.stat-lbl{font-size: .74rem;color: var(--c-muted)}
+.open-section{max-width: 1120px;margin: 0 auto;padding: 0 48px 44px}
+.open-card{background: var(--c-card);border: 1px solid var(--c-border);border-radius: var(--radius);padding: 30px 34px}
+.open-heading{font-family: 'Shippori Mincho', serif;font-size: 1.28rem;font-weight: 700;color: var(--c-heading);margin-bottom: 16px}
+.open-subheading{font-size: 1rem;font-weight: 700;color: var(--c-heading);margin: 22px 0 12px}
+.tools-banner{max-width: 1120px;margin: 0 auto;padding: 0 48px 32px}
+.tools-row{background: var(--c-surface);border: 1px solid var(--c-border);border-radius: var(--radius);padding: 16px 20px;display: flex;align-items: center;gap: 12px;flex-wrap: wrap}
+.tools-label{font-size: .76rem;font-weight: 700;color: var(--c-heading)}
+.tools-divider{width: 1px;height: 16px;background: var(--c-border)}
+.tool-chip{font-size: .78rem;color: var(--c-text);background: var(--c-card);border: 1px solid var(--c-border);padding: 4px 12px;border-radius: 99px}
+.tools-note{font-size: .76rem;color: var(--c-muted);margin-left: auto}
+.section{max-width: 1120px;margin: 0 auto;padding: 0 48px 64px}
+.progress-bar-wrap{display: flex;align-items: center;gap: 14px;margin-bottom: 30px;background: var(--c-card);border: 1px solid var(--c-border);border-radius: var(--radius);padding: 14px 20px}
+.prog-label{font-size: .78rem;font-weight: 700;color: var(--c-heading);white-space: nowrap}
+.prog-track{flex: 1;height: 8px;background: var(--c-surface);border-radius: 99px;overflow: hidden}
+.prog-fill{height: 100%;width: 0%;background: var(--c-main);border-radius: 99px;transition: width .3s ease}
+.prog-pct{font-size: .78rem;color: var(--c-muted);white-space: nowrap;font-variant-numeric: tabular-nums}
+.part-head{display: flex;align-items: center;gap: 12px;margin: 34px 0 14px}
+.part-label{font-size: .72rem;font-weight: 700;color: var(--c-main-dark);background: var(--c-main-soft);border: 1px solid var(--tint-line);padding: 3px 10px;border-radius: 99px;white-space: nowrap}
+.part-title{font-family: 'Shippori Mincho', serif;font-size: 1.15rem;font-weight: 700;color: var(--c-heading)}
+.part-line{flex: 1;height: 1px;background: var(--c-border)}
+.part-count{font-size: .75rem;color: var(--c-muted);white-space: nowrap}
+.lesson-list{display: flex;flex-direction: column;gap: 10px}
+.lesson-card{background: var(--c-card);border: 1px solid var(--c-border);border-radius: var(--radius);display: flex;align-items: center;text-decoration: none;color: inherit;transition: transform .18s ease, border-color .18s ease, background .18s ease;overflow: hidden}
+a.lesson-card:hover{transform: translateX(3px);border-color: var(--accent);background: var(--card)}
+.lesson-card.is-upcoming{background: var(--card);opacity: .82}
+.lesson-band{width: 4px;align-self: stretch;flex-shrink: 0}
+.band-1{background: var(--c-a2)}
+.band-2{background: var(--c-a1)}
+.band-3{background: var(--c-a3)}
+.band-4{background: var(--c-a2);opacity: .8}
+.band-5{background: var(--c-a5)}
+.band-6{background: var(--c-main);opacity: .65}
+.lesson-num{font-size: .75rem;color: var(--c-muted);white-space: nowrap;min-width: 34px;font-variant-numeric: tabular-nums}
+.lesson-status{font-size: .72rem;padding: 3px 10px;border-radius: 99px;font-weight: 500;white-space: nowrap}
+.status-available{background: var(--c-main-soft);border: 1px solid var(--tint-line);color: var(--c-main-dark)}
+.status-done{background: var(--tint);border: 1px solid var(--tint-line);color: var(--accent-dark)}
+.status-upcoming{background: var(--c-surface);border: 1px solid var(--c-border);color: var(--c-muted)}
+.lesson-arrow{font-size: .85rem;color: var(--c-main);padding: 0 18px;opacity: .7}
+a.lesson-card:hover .lesson-arrow{opacity: 1}
+@media (max-width: 1024px){.hero{padding: 56px 32px 42px}}
+@media (max-width: 1024px){.open-section, .tools-banner, .section, .output-section{padding-left: 32px;padding-right: 32px}}
+@media (max-width: 768px){.hero{padding: 42px 20px 34px}}
+@media (max-width: 768px){.open-section, .tools-banner, .section, .output-section{padding-left: 20px;padding-right: 20px}}
+@media (max-width: 768px){.open-card{padding: 22px 20px}}
+@media (max-width: 768px){.hero-stats{grid-template-columns: repeat(2, minmax(0, 1fr));max-width: 440px}}
+@media (max-width: 768px){.stat{padding: 14px 16px 14px 0}}
+@media (max-width: 768px){.stat + .stat{padding-left: 16px}}
+@media (max-width: 768px){.stat:nth-child(3){border-left: 0;border-top: 1px solid var(--c-border)}}
+@media (max-width: 768px){.stat:nth-child(4){border-top: 1px solid var(--c-border)}}
+@media (max-width: 768px){.tools-note{width: 100%;margin-left: 0}}
+@media (max-width: 768px){.lesson-status{grid-column: 2;justify-self: start}}
+
+/* 手機窄螢幕：首頁副標題（課名）太長，會自己佔一行讓頂部列變三行，藏起來（決定 21；只限 basic-office-ai 首頁）。
+ * 實測變三行的寬度：標準字級 395px 以下、放大字級 429px 以下 */
+@media (max-width:399px){.topbar .topbar-sub{display:none}}
+@media (max-width:429px){html[data-font="lg"] .topbar .topbar-sub{display:none}}

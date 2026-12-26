@@ -9,105 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --c-bg: #f7fafc;
-      --c-surface: #eef3f9;
-      --c-card: #fcfdfe;
-      --c-border: #dee7ef;
-      --c-border-soft: #e9eff4;
-      --c-heading: #234e64;
-      --c-text: #344552;
-      --c-muted: #5b7082;
-      --c-faint: #91a1af;
-      --c-a1: #3f6592;
-      --c-a2: #167d8d;
-      --c-a3: #4c7f82;
-      --c-a5: #2d7d74;
-      --c-main: #167d8d;
-      --c-main-dark: #116775;
-      --c-main-soft: #e7f5f4;
-      --radius: 8px;
-      --radius-sm: 6px;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Noto Sans TC', sans-serif;
-      background: var(--c-bg);
-      color: var(--c-text);
-      min-height: 100vh;
-      line-height: 1.8;
-      word-break: break-word;
-      overflow-wrap: break-word;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-    .skip-link {
-      position: absolute; left: -9999px; top: 0; z-index: 100;
-      background: var(--c-heading); color: var(--c-card);
-      padding: 10px 16px; border-radius: 0 0 6px 0; font-size: .85rem; text-decoration: none;
-    }
-    .skip-link:focus { left: 0; }
-    .topbar {
-      position: sticky; top: 0; z-index: 50; height: 64px;
-      background: rgba(247, 250, 252, .96);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--c-border);
-      display: flex; align-items: center; padding: 0 48px; gap: 16px;
-    }
-    .logo {
-      font-family: 'Shippori Mincho', serif; font-weight: 700; font-size: 1.05rem;
-      color: var(--c-heading); letter-spacing: .05em; text-decoration: none;
-    }
-    .topbar-divider { width: 1px; height: 18px; background: var(--c-border); }
-    .topbar-sub { font-size: .8rem; color: var(--c-muted); }
-    .spacer { flex: 1; }
-    .topbar-tag {
-      font-size: .75rem; color: var(--c-main-dark);
-      border: 1px solid rgba(22, 125, 141, .28);
-      background: var(--c-main-soft); padding: 4px 12px; border-radius: 99px; font-weight: 500;
-    }
-
-    .hero {
-      padding: 72px 48px 52px; max-width: 1120px; margin: 0 auto;
-      display: flex; flex-direction: column; gap: 16px;
-    }
-    .hero-eyebrow {
-      font-size: .75rem; color: var(--c-main-dark);
-      letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
-    }
-    .hero-title {
-      font-family: 'Shippori Mincho', serif;
-      font-size: clamp(2.1rem, 4.1vw, 3.1rem);
-      font-weight: 700; line-height: 1.25; color: var(--c-heading);
-      letter-spacing: -.02em; max-width: 18em;
-    }
-    .hero-desc { font-size: 1rem; color: var(--c-muted); line-height: 1.9; max-width: 52em; }
-    .hero-divider { width: 56px; height: 2px; background: var(--c-main); margin-top: 4px; }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(4, minmax(92px, 1fr));
-      max-width: 640px; margin-top: 10px;
-      border-top: 1px solid var(--c-border); border-bottom: 1px solid var(--c-border);
-    }
-    .stat { display: flex; flex-direction: column; gap: 3px; padding: 16px 24px 16px 0; }
-    .stat + .stat { border-left: 1px solid var(--c-border); padding-left: 24px; }
-    .stat-num { font-family: 'Shippori Mincho', serif; font-size: 1.55rem; font-weight: 700; color: var(--c-heading); }
-    .stat-lbl { font-size: .74rem; color: var(--c-muted); }
-
-    .open-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 44px; }
-    .open-card {
-      background: var(--c-card); border: 1px solid var(--c-border);
-      border-radius: var(--radius); padding: 30px 34px;
-    }
-    .open-heading {
-      font-family: 'Shippori Mincho', serif; font-size: 1.28rem; font-weight: 700;
-      color: var(--c-heading); margin-bottom: 16px;
-    }
-    .open-subheading {
-      font-size: 1rem; font-weight: 700; color: var(--c-heading); margin: 22px 0 12px;
-    }
-    .challenge-box {
-      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .25);
+                                                                                                            .challenge-box {
+      background: var(--c-main-soft); border: 1px solid var(--tint-line);
       border-radius: var(--radius); padding: 18px 22px; max-width: 78ch;
     }
     .challenge-label {
@@ -124,80 +27,18 @@
     }
     .commitment-dot {
       width: 22px; height: 22px; border-radius: 50%;
-      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .25);
+      background: var(--c-main-soft); border: 1px solid var(--tint-line);
       flex-shrink: 0; display: flex; align-items: center; justify-content: center;
       font-size: .68rem; font-weight: 700; color: var(--c-main-dark); margin-top: 3px;
     }
 
-    .tools-banner { max-width: 1120px; margin: 0 auto; padding: 0 48px 32px; }
-    .tools-row {
-      background: var(--c-surface); border: 1px solid var(--c-border);
-      border-radius: var(--radius); padding: 16px 20px;
-      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-    }
-    .tools-label { font-size: .76rem; font-weight: 700; color: var(--c-heading); }
-    .tools-divider { width: 1px; height: 16px; background: var(--c-border); }
-    .tool-chip {
-      font-size: .78rem; color: var(--c-text); background: var(--c-card);
-      border: 1px solid var(--c-border); padding: 4px 12px; border-radius: 99px;
-    }
-    .tools-note { font-size: .76rem; color: var(--c-muted); margin-left: auto; }
-
-    .section { max-width: 1120px; margin: 0 auto; padding: 0 48px 64px; }
-    .progress-bar-wrap {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 30px;
-      background: var(--c-card); border: 1px solid var(--c-border);
-      border-radius: var(--radius); padding: 14px 20px;
-    }
-    .prog-label { font-size: .78rem; font-weight: 700; color: var(--c-heading); white-space: nowrap; }
-    .prog-track { flex: 1; height: 8px; background: var(--c-surface); border-radius: 99px; overflow: hidden; }
-    .prog-fill { height: 100%; width: 0%; background: var(--c-main); border-radius: 99px; transition: width .3s ease; }
-    .prog-pct { font-size: .78rem; color: var(--c-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-
-    .part-head { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; }
-    .part-label {
-      font-size: .72rem; font-weight: 700; color: var(--c-main-dark);
-      background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .24);
-      padding: 3px 10px; border-radius: 99px; white-space: nowrap;
-    }
-    .part-title {
-      font-family: 'Shippori Mincho', serif; font-size: 1.15rem; font-weight: 700; color: var(--c-heading);
-    }
-    .part-line { flex: 1; height: 1px; background: var(--c-border); }
-    .part-count { font-size: .75rem; color: var(--c-muted); white-space: nowrap; }
-
-    .lesson-list { display: flex; flex-direction: column; gap: 10px; }
-    .lesson-card {
-      background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius);
-      display: flex; align-items: center; text-decoration: none; color: inherit;
-      transition: transform .18s ease, border-color .18s ease, background .18s ease; overflow: hidden;
-    }
-    a.lesson-card:hover { transform: translateX(3px); border-color: rgba(22, 125, 141, .55); background: #f9fcfd; }
-    .lesson-card.is-upcoming { background: #fbfcfd; opacity: .82; }
-    .lesson-band { width: 4px; align-self: stretch; flex-shrink: 0; }
-    .band-1 { background: var(--c-a2); }
-    .band-2 { background: var(--c-a1); }
-    .band-3 { background: var(--c-a3); }
-    .band-4 { background: var(--c-a2); opacity: .8; }
-    .band-5 { background: var(--c-a5); }
-    .band-6 { background: var(--c-main); opacity: .65; }
-    .lesson-body { padding: 15px 20px; flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; }
-    .lesson-num { font-size: .75rem; color: var(--c-muted); white-space: nowrap; min-width: 34px; font-variant-numeric: tabular-nums; }
-    .lesson-title { font-size: .94rem; font-weight: 500; flex: 1; min-width: 0; line-height: 1.5; color: var(--c-heading); }
-    .lesson-status { font-size: .72rem; padding: 3px 10px; border-radius: 99px; font-weight: 500; white-space: nowrap; }
-    .status-available { background: var(--c-main-soft); border: 1px solid rgba(22, 125, 141, .24); color: var(--c-main-dark); }
-    .status-done { background: #e8f5ee; border: 1px solid rgba(45, 125, 116, .28); color: #246859; }
-    .status-upcoming { background: var(--c-surface); border: 1px solid var(--c-border); color: var(--c-muted); }
-    .lesson-arrow { font-size: .85rem; color: var(--c-main); padding: 0 18px; opacity: .7; }
-    a.lesson-card:hover .lesson-arrow { opacity: 1; }
-
-    .output-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 72px; }
+                                                                                                                                                        .output-section { max-width: 1120px; margin: 0 auto; padding: 0 48px 72px; }
     .output-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .output-card {
       background: var(--c-card); border: 1px solid var(--c-border); border-radius: var(--radius);
       padding: 20px 22px; display: flex; flex-direction: column; gap: 8px;
     }
-    .output-card.featured { background: var(--c-main-soft); border-color: rgba(22, 125, 141, .36); }
+    .output-card.featured { background: var(--c-main-soft); border-color: var(--tint-line); }
     .output-num { font-size: .72rem; color: var(--c-main-dark); font-weight: 700; letter-spacing: .5px; }
     .output-title { font-family: 'Shippori Mincho', serif; font-size: .98rem; font-weight: 700; line-height: 1.45; color: var(--c-heading); }
     .output-desc { font-size: .82rem; color: var(--c-muted); line-height: 1.75; }
@@ -207,39 +48,16 @@
     }
     .output-card a.output-link:hover { text-decoration: underline; }
 
-    .footer {
-      border-top: 1px solid var(--c-border); background: var(--c-surface);
-      padding: 28px 48px; display: flex; align-items: center; gap: 16px;
-    }
-    .footer-logo { font-family: 'Shippori Mincho', serif; font-size: .9rem; font-weight: 700; color: var(--c-muted); }
-    .footer-note { font-size: .76rem; color: var(--c-muted); }
-
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--c-main); outline-offset: 3px; border-radius: var(--radius-sm); }
-
-    @media (max-width: 1024px) {
-      .topbar { padding: 0 32px; }
-      .hero { padding: 56px 32px 42px; }
-      .open-section, .tools-banner, .section, .output-section { padding-left: 32px; padding-right: 32px; }
-      .output-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+                    @media (max-width: 1024px) {
+                        .output-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 768px) {
-      .topbar { height: 58px; padding: 0 18px; gap: 8px; }
-      .topbar-sub, .topbar-divider { display: none; }
-      .hero { padding: 42px 20px 34px; }
-      .open-section, .tools-banner, .section, .output-section { padding-left: 20px; padding-right: 20px; }
-      .open-card { padding: 22px 20px; }
-      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px; }
-      .stat { padding: 14px 16px 14px 0; }
-      .stat + .stat { padding-left: 16px; }
-      .stat:nth-child(3) { border-left: 0; border-top: 1px solid var(--c-border); }
-      .stat:nth-child(4) { border-top: 1px solid var(--c-border); }
-      .tools-note { width: 100%; margin-left: 0; }
-      .lesson-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; padding: 14px 16px; }
-      .lesson-status { grid-column: 2; justify-self: start; }
-      .output-grid { grid-template-columns: 1fr; }
-      .footer { padding: 22px 20px; flex-direction: column; align-items: flex-start; gap: 4px; }
-    }
+                                                                                    .output-grid { grid-template-columns: 1fr; }
+          }
   </style>
+<link rel="stylesheet" href="assets/course-shell/theme.css"><!-- course-shell -->
+<link rel="stylesheet" href="assets/course-shell/families/step-item-home.css"><!-- course-shell -->
+<link rel="stylesheet" href="assets/course-shell/bridge.css"><!-- course-shell -->
 </head>
 <body>
   <a href="#main" class="skip-link">跳至主要內容</a>
@@ -685,5 +503,9 @@
       } catch (e) {}
     })();
   </script>
+<script src="assets/course-shell/families/adapters.js"></script><!-- course-shell -->
+<script src="assets/course-shell/courses/basic-office-ai.pages.js"></script><!-- course-shell -->
+<script src="assets/course-shell/courses/basic-office-ai.js"></script><!-- course-shell -->
+<script src="assets/course-shell/course-shell.js"></script><!-- course-shell -->
 </body>
 </html>
