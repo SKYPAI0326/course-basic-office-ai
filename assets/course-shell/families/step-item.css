@@ -13,19 +13,19 @@
 .step-item{display: flex;gap: 18px;background: var(--c-card);border: 1px solid var(--line);border-radius: var(--radius);padding: 20px 24px}
 .step-num{font-family: 'Shippori Mincho', serif;font-size: 1.35rem;font-weight: 700;color: var(--accent);flex-shrink: 0;width: 34px;line-height: 1.2}
 .step-title{font-weight: 700;font-size: .95rem;color: var(--ink);margin-bottom: 6px}
-.step-desc{font-size: .9rem;color: var(--c-muted);line-height: 1.8}
+.step-desc{font-size: .9rem;color: var(--c-muted);line-height: 2}
 .expected-output{background: var(--c-card);border: 1px solid var(--line);border-left: 4px solid var(--accent-dark);border-radius: var(--radius-sm);margin: 10px 0 4px;padding: 15px 18px}
 .expected-label{font-size: .72rem;color: var(--accent-dark);font-weight: 700;letter-spacing: .5px;margin-bottom: 8px}
-.expected-body{font-size: .88rem;line-height: 1.85;color: var(--c-text)}
+.expected-body{font-size: .88rem;line-height: 2.05;color: var(--c-text)}
 .expected-body p{margin-bottom: 8px}
 .expected-body p:last-child{margin-bottom: 0}
-.expected-note{font-size: .82rem;color: var(--c-muted);margin-top: 10px;line-height: 1.7;border-top: 1px dashed var(--c-border-soft);padding-top: 9px}
+.expected-note{font-size: .82rem;color: var(--c-muted);margin-top: 10px;line-height: 1.9;border-top: 1px dashed var(--c-border-soft);padding-top: 9px}
 .keypoint{background: var(--tint);border: 1px solid var(--line);border-left: 4px solid var(--accent);border-radius: var(--radius-sm);padding: 16px 20px;margin: 22px 0 8px}
 .keypoint-label{font-size: .74rem;color: var(--accent);font-weight: 700;letter-spacing: .6px;margin-bottom: 6px}
-.keypoint-body{font-size: .9rem;line-height: 1.85;color: var(--c-text)}
+.keypoint-body{font-size: .9rem;line-height: 2.05;color: var(--c-text)}
 .figure-shot{margin: 20px 0 24px;background: var(--c-card);border: 1px solid var(--c-border);border-radius: var(--radius);padding: 12px}
 .figure-shot img{max-width: 100%;height: auto;border-radius: 6px;border: 1px solid var(--c-border-soft);display: block}
-.figure-shot figcaption{margin-top: 10px;font-size: .82rem;color: var(--c-muted);line-height: 1.65}
+.figure-shot figcaption{margin-top: 10px;font-size: .82rem;color: var(--c-muted);line-height: 1.85}
 .nav-return{max-width: var(--content-w);margin: 0 auto;padding: 0 48px 16px;display: flex;justify-content: center;align-items: center;gap: 10px;flex-wrap: wrap}
 .lesson-nav{max-width: var(--content-w);margin: 0 auto;padding: 0 48px 72px;display: flex;gap: 16px}
 .nav-next{justify-content: flex-end;text-align: right}

@@ -13,7 +13,7 @@
 .hero{padding: 72px 48px 52px;max-width: 1120px;margin: 0 auto;display: flex;flex-direction: column;gap: 16px}
 .hero-eyebrow{font-size: .75rem;color: var(--c-main-dark);letter-spacing: 2px;text-transform: uppercase;font-weight: 700}
 .hero-title{font-family: 'Shippori Mincho', serif;font-size: clamp(2.1rem, 4.1vw, 3.1rem);font-weight: 700;line-height: 1.25;color: var(--c-heading);letter-spacing: -.02em;max-width: 18em}
-.hero-desc{font-size: 1rem;color: var(--c-muted);line-height: 1.9;max-width: 52em}
+.hero-desc{font-size: 1rem;color: var(--c-muted);line-height: 2.1;max-width: 52em}
 .hero-divider{width: 56px;height: 2px;background: var(--c-main);margin-top: 4px}
 .hero-stats{display: grid;grid-template-columns: repeat(4, minmax(92px, 1fr));max-width: 640px;margin-top: 10px;border-top: 1px solid var(--c-border);border-bottom: 1px solid var(--c-border)}
 .stat{display: flex;flex-direction: column;gap: 3px;padding: 16px 24px 16px 0}

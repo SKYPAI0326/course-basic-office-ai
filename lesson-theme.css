@@ -65,7 +65,7 @@
 .error-text {
   font-size: .9rem;
   color: var(--c-text);
-  line-height: 1.75;
+  line-height: 1.95;
 }
 
 /* Demo flow & prompt boxes */
@@ -114,7 +114,7 @@
   font-family: 'SF Mono', Menlo, Consolas, 'Noto Sans TC', monospace;
   font-size: .84rem;
   color: var(--c-text);
-  line-height: 1.75;
+  line-height: 1.95;
   white-space: pre-wrap;
 }
 
@@ -173,7 +173,7 @@
   padding: 13px 16px;
   margin-top: 14px;
   font-size: .88rem;
-  line-height: 1.8;
+  line-height: 2;
   color: var(--c-text);
   border-radius: var(--radius-sm);
 }
@@ -200,7 +200,7 @@
 .prac-box-text {
   font-size: .9rem;
   color: var(--c-text);
-  line-height: 1.85;
+  line-height: 2.05;
 }
 
 .dataset-link {
@@ -253,7 +253,7 @@
   text-align: left;
   border-bottom: 1px solid var(--c-border-soft);
   vertical-align: top;
-  line-height: 1.7;
+  line-height: 1.9;
 }
 
 .clean-table th {
