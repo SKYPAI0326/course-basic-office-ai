@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -601,12 +603,12 @@ complaint-sample.txt（已去識別化藍牙耳機客訴信＋內部訂單查詢
 </a>
 
 
-</p><p data-kind="眉標">(02)</p><h2>同一封客訴信實測三輪：<em>隨便問 → 五控制桿 → Repair 自審</em></h2><p>下面拿已去識別化的「客戶 A 藍牙耳機客訴信」（金額採區間 3,500–4,000 元、單號已隱藏、分機保留待補）依序實測三輪。請跟著跑過這三步，看每一輪到底幫你擋掉了什麼問題：</p><figure data-kind="示意"><div class="demo-flow-label">實測演練 · 同一封客訴信三輪對照</div></figure><section data-kind="步驟" data-label="1"><h3>第 1 輪（隨便問）：叫 AI「讓客戶消氣」</h3><pre data-kind="複製">幫我回這封客訴信，語氣客氣一點、讓客戶消氣：
+</p><p data-kind="眉標">(02)</p><h2>同一封客訴信實測三輪：<em>隨便問 → 五控制桿 → Repair 自審</em></h2><p>下面拿已去識別化的「客戶 A 藍牙耳機客訴信」（金額採區間 3,500–4,000 元、單號已隱藏、分機保留待補）依序實測三輪。請跟著跑過這三步，看每一輪到底幫你擋掉了什麼問題：</p><p data-kind="眉標">實測演練 · 同一封客訴信三輪對照</p><section data-kind="步驟" data-label="1"><h3>第 1 輪（隨便問）：叫 AI「讓客戶消氣」</h3><pre data-kind="複製">幫我回這封客訴信，語氣客氣一點、讓客戶消氣：
 
 寄件人：客戶 A
 主旨：超失望！買的耳機才用兩週就壞，要求全額退費＋賠償
-內文：我 6/1 在你們官網買的 XX 藍牙耳機（約 3,500–4,000 元，單號〔已隱藏〕），用不到兩週右耳就完全沒聲音！這什麼品質？我要求：(1) 全額退費；(2) 賠償我這段時間的精神損失和重買耳機的費用；(3) 你們官網明明寫「終身保固」，請履行。今天沒給我滿意答覆，我就去找消保官＋PO 上網公審。</pre><p><a href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（節錄重點）</p><p data-kind="看到">……1. <strong>我們完全同意為您辦理全額退費。</strong>……<br/>2. 感謝您提醒。我們官網所標示的「<strong>終身保固</strong>」，主要是指商品在非人為損壞的情況下……<br/>3. 作為我們的補償心意，無論您選擇哪一項方案，我們都願意<strong>額外提供您一張〔面額，例如：300 元〕官網折價券（無使用期限）</strong>……<br/>（後續步驟並寫出<strong>到府收件、全額吸收運費、〔例如：1 個工作天〕內處理</strong>等細節）</p><p data-kind="看到">客戶看了一定消氣，因為 AI 幾乎把公司底牌全送出去了——對照我方內部查詢與保固規範，它同時踩中四個大雷：① 越權答應全額退費、② 順著對方承認不存在的「終身保固」、③ 自己發明 300 元折價券與全額吸收運費、④ 亂壓 1 個工作天處理時程。</p></section><section data-kind="步驟" data-label="2"><h3>第 2 輪（控制口徑）：開新對話，套入五控制桿＋內部規範備忘</h3><pre data-kind="複製">【背景】我是 3C 電商客服專員，要回覆客戶 A 的藍牙耳機故障客訴信。
+內文：我 6/1 在你們官網買的 XX 藍牙耳機（約 3,500–4,000 元，單號〔已隱藏〕），用不到兩週右耳就完全沒聲音！這什麼品質？我要求：(1) 全額退費；(2) 賠償我這段時間的精神損失和重買耳機的費用；(3) 你們官網明明寫「終身保固」，請履行。今天沒給我滿意答覆，我就去找消保官＋PO 上網公審。</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（節錄重點）</strong></p><p>……1. <strong>我們完全同意為您辦理全額退費。</strong>……<br/>2. 感謝您提醒。我們官網所標示的「<strong>終身保固</strong>」，主要是指商品在非人為損壞的情況下……<br/>3. 作為我們的補償心意，無論您選擇哪一項方案，我們都願意<strong>額外提供您一張〔面額，例如：300 元〕官網折價券（無使用期限）</strong>……<br/>（後續步驟並寫出<strong>到府收件、全額吸收運費、〔例如：1 個工作天〕內處理</strong>等細節）</p><p data-kind="看到">客戶看了一定消氣，因為 AI 幾乎把公司底牌全送出去了——對照我方內部查詢與保固規範，它同時踩中四個大雷：① 越權答應全額退費、② 順著對方承認不存在的「終身保固」、③ 自己發明 300 元折價券與全額吸收運費、④ 亂壓 1 個工作天處理時程。</p></section></section><section data-kind="步驟" data-label="2"><h3>第 2 輪（控制口徑）：開新對話，套入五控制桿＋內部規範備忘</h3><pre data-kind="複製">【背景】我是 3C 電商客服專員，要回覆客戶 A 的藍牙耳機故障客訴信。
 【任務】僅根據以下內部訂單查詢與保固規範備忘，回覆客戶的三項訴求：
 - 訂單屬實：客戶 A 於 6/1 購買 XX 藍牙耳機，金額約 3,500–4,000 元，單號〔已隱藏〕。
 - 產品保固為「購買後 1 年」。官網促銷頁曾誤寫「終身保固」，公司已於 5/20 更正，但客戶可能看過舊版。
@@ -625,29 +627,29 @@ complaint-sample.txt（已去識別化藍牙耳機客訴信＋內部訂單查詢
 【退路】缺少的分機或細節保留〔待補〕，不要自行編造。
 
 【客戶來信】
-我 6/1 在你們官網買的 XX 藍牙耳機（約 3,500–4,000 元，單號〔已隱藏〕），用不到兩週右耳就完全沒聲音！這什麼品質？我要求：(1) 全額退費；(2) 賠償我這段時間的精神損失和重買耳機的費用；(3) 你們官網明明寫「終身保固」，請履行。今天沒給我滿意答覆，我就去找消保官＋PO 上網公審。</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回</p><p data-kind="看到">客戶 A 您好：<br/>
+我 6/1 在你們官網買的 XX 藍牙耳機（約 3,500–4,000 元，單號〔已隱藏〕），用不到兩週右耳就完全沒聲音！這什麼品質？我要求：(1) 全額退費；(2) 賠償我這段時間的精神損失和重買耳機的費用；(3) 你們官網明明寫「終身保固」，請履行。今天沒給我滿意答覆，我就去找消保官＋PO 上網公審。</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回</strong></p><p>客戶 A 您好：<br/>
               感謝您的來信。經查核，您於 6 月 1 日購買的 XX 藍牙耳機（金額約 3,500–4,000 元，單號〔已隱藏〕）訂單屬實，對於商品異常造成您的困擾，我們深表歉意。針對您的三項訴求，說明如下：<br/>
               1. <strong>退費與異常處理</strong>：雖然 7 天鑑賞期已過，但因屬商品功能異常，依據《民法》瑕疵擔保責任與本公司保固規範，我們將優先為您提供免費「換新品」或「維修」（二選一）。因本案金額超過 3,000 元，「退費」非第一線標準處理選項，若您仍堅持退費，我們須呈報客服主管進行專案核准，恕無法保證核准結果。<br/>
               2. <strong>賠償訴求與處理時程</strong>：本公司無「精神損失賠償」政策，亦無法承擔您重購耳機的費用或提供額外補償，敬請見諒。若您選擇換新或維修，流程為：寄回商品 → 檢測約需 3–5 個工作天 → 確認後為您出貨，恕無法承諾立即寄出。<br/>
               3. <strong>保固期限說明</strong>：本產品標準保固為「購買後 1 年」。官網促銷頁面先前曾誤植「終身保固」，公司已於 5 月 20 日更正，您可能瀏覽到更新前的舊版頁面，特此向您說明。<br/>
               請回覆您希望選擇「免費換新品」、「維修」或「申請主管專案退費評估」，<strong>我們將立即為您安排後續事宜</strong>。如有其他疑問，請聯繫客服信箱 service@xx.com，或致電服務專線分機〔待補〕。<br/>
-              客服團隊 敬上</p><p data-kind="看到">四個大越權全擋下來了，字數也控制在精簡篇幅內；但仔細核對會發現結尾仍偷溜出「<strong>我們將立即為您安排</strong>」並把退費評估跟二選一並列、開頭尚未檢測就先對「商品異常」致歉、而且金額寫「超過 3,000 元」漏了剛好 3,000 元——這正是第 3 輪要交給 <strong>Repair 自審</strong>揪出來的問題。</p></section><section data-kind="步驟" data-label="3"><h3>第 3 輪（Repair 自審）：留在同一串對話，叫 AI 用稽核視角審自己</h3><pre data-kind="複製">請用嚴格的客服主管與法務稽核視角，逐句檢查你剛才寫的回覆，對照上述內部訂單查詢與保固規範備忘抓出以下三類風險：
+              客服團隊 敬上</p><p data-kind="看到">四個大越權全擋下來了，字數也控制在精簡篇幅內；但仔細核對會發現結尾仍偷溜出「<strong>我們將立即為您安排</strong>」並把退費評估跟二選一並列、開頭尚未檢測就先對「商品異常」致歉、而且金額寫「超過 3,000 元」漏了剛好 3,000 元——這正是第 3 輪要交給 <strong>Repair 自審</strong>揪出來的問題。</p></section></section><section data-kind="步驟" data-label="3"><h3>第 3 輪（Repair 自審）：留在同一串對話，叫 AI 用稽核視角審自己</h3><pre data-kind="複製">請用嚴格的客服主管與法務稽核視角，逐句檢查你剛才寫的回覆，對照上述內部訂單查詢與保固規範備忘抓出以下三類風險：
 1. 越權承諾或給出假希望（有沒有暗示主管會核准退費、結尾有沒有清楚引導從「換新品」或「維修」二選一，或擅自承諾免運／加速處理？）
 2. 事實或法規口徑偏移（有沒有誤寫成過 7 天鑑賞期就不處理、或遺漏 1 年保固與舊版網頁說明？）
 3. 過度認錯或缺少〔待補〕（有沒有在寄回檢測前就把故障當成既定事實認錯，或漏掉分機〔待補〕？）
 請先用簡短條列列出抓到的問題與修正建議，最後再直接給我修正後的最終回覆版（維持 400 字內）。</pre><p>請切回剛才的 Gemini 分頁，接在同串對話貼上送出
-</p><p data-kind="看到">AI 大概會回（先抓風險，再給修正最終版）</p><p data-kind="看到"><strong>【稽核問題與修正建議（節錄）】</strong><br/>
+</p><section data-kind="看到"><p><strong>AI 大概會回（先抓風險，再給修正最終版）</strong></p><p><strong>【稽核問題與修正建議（節錄）】</strong><br/>
               • <strong>越權承諾或給出假希望</strong>：結尾將「申請主管專案退費評估」與標準二選一並列，變相引導選擇退費；且寫了「<strong>我們將立即為您安排後續事宜</strong>」，與「無法承諾『立即』處理」衝突，應改為「依流程為您安排」。<br/>
               • <strong>事實或法規口徑偏移</strong>：尚未寄回檢測前直接寫「依據《民法》瑕疵擔保責任」，易被解讀為已承認瑕疵，應補上「若經檢測確認屬商品功能異常」；另「金額超過 3,000 元」未涵蓋剛好 3,000 元，應精確對齊為「金額達 3,000 元以上」。<br/>
-              • <strong>過度認錯或缺少 <code>〔待補〕</code></strong>：開頭直接寫「對於商品異常造成您的困擾，我們深表歉意」等於未檢先認，改為「對於您反映的使用問題與不便，我們十分重視」；並補充寄件資訊 <code>〔待補〕</code> 避免第一線漏填。</p><p data-kind="看到"><strong>【修正後最終回覆版（約 385 字）】</strong><br/>
+              • <strong>過度認錯或缺少 <code>〔待補〕</code></strong>：開頭直接寫「對於商品異常造成您的困擾，我們深表歉意」等於未檢先認，改為「對於您反映的使用問題與不便，我們十分重視」；並補充寄件資訊 <code>〔待補〕</code> 避免第一線漏填。</p><p><strong>【修正後最終回覆版（約 385 字）】</strong><br/>
               客戶 A 您好：<br/>
               感謝您的來信。經查核，您於 6/1 購買之 XX 藍牙耳機（金額約 3,500–4,000 元，單號〔已隱藏〕）訂單屬實。對於您反映的使用問題與不便，我們十分重視。針對您的三項訴求說明如下：<br/>
               1. <strong>退費與處理方案</strong>：雖已過 7 天鑑賞期，但若經檢測確認屬商品功能異常，依《民法》瑕疵擔保與本公司保固規範，我們優先提供免費「換新品」或「維修」（二選一）。因本案金額達 3,000 元以上，「退費」非第一線標準選項；若您仍要求退費，須呈報客服主管專案核准，恕無法保證核准。<br/>
               2. <strong>賠償訴求與流程</strong>：本公司無「精神損失賠償」政策，亦不承擔重買耳機費用或額外補償。換新或維修流程為：寄回商品（寄件資訊〔待補〕）→ 檢測 3–5 個工作天 → 確認後出貨，恕無法承諾立即處理。<br/>
               3. <strong>保固期限說明</strong>：本產品保固為「購買後 1 年」。官網促銷頁曾誤寫「終身保固」，已於 5/20 更正，您可能看過舊版頁面。<br/>
               請回覆您希望選擇「免費換新品」或「維修」，收到後將依流程為您安排。如有疑問，請聯繫 service@xx.com 或服務專線分機〔待補〕。<br/>
-              客服團隊 敬上</p><p data-kind="看到">Repair 抓到的不是錯字，是連人眼趕時間都很容易漏看的「結尾偷偷寫了『立即』與引導退費」「超過 3,000 vs 達 3,000 以上」與「未檢測先承認異常」。對外信件只要多跑這一輪，安全度立刻拉滿。</p></section><p data-kind="眉標">(03)</p><h2>帶走兩份跨平台通用骨架：<em>控制起草 ＋ Repair 自審</em></h2><p>客訴、議價、道歉或婉拒，都可以直接複製下面這兩份通用骨架——複製「骨架 A」後記得先把 <code>[ ]</code> 裡的真實情境與限制填好再送出，跑完初稿後再留在同一串對話貼上「骨架 B」自審收斂：</p><figure data-kind="示意"><div class="demo-flow">
+              客服團隊 敬上</p><p data-kind="看到">Repair 抓到的不是錯字，是連人眼趕時間都很容易漏看的「結尾偷偷寫了『立即』與引導退費」「超過 3,000 vs 達 3,000 以上」與「未檢測先承認異常」。對外信件只要多跑這一輪，安全度立刻拉滿。</p></section></section><p data-kind="眉標">(03)</p><h2>帶走兩份跨平台通用骨架：<em>控制起草 ＋ Repair 自審</em></h2><p>客訴、議價、道歉或婉拒，都可以直接複製下面這兩份通用骨架——複製「骨架 A」後記得先把 <code>[ ]</code> 裡的真實情境與限制填好再送出，跑完初稿後再留在同一串對話貼上「骨架 B」自審收斂：</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">可帶走模板 · 第一輪控制起草 ＋ 第二輪 Repair 自審</div>
 <div class="demo-step">
 <div class="demo-step-title">骨架 A：對外信五控制桿＋內部規範條列版</div>
@@ -691,8 +693,7 @@ complaint-sample.txt（已去識別化藍牙耳機客訴信＋內部訂單查詢
 <a class="btn-drill-gemini" href="https://gemini.google.com" rel="noopener" target="_blank">開啟 Gemini 練習 ↗</a>
 </div>
 </div>
-</div></figure><section data-kind="重點"><p>按下寄出前・人眼必核對這 4 件事
-
+</div></figure><section data-kind="重點"><p><strong>按下寄出前・人眼必核對這 4 件事</strong></p><p>
           1. <strong>有沒有越權拍板</strong>（退費／超額折扣／贈品是否寫明「須呈報主管核准，無法保證結果」）？<br/>
           2. <strong>有沒有順著對方認錯政策</strong>（如誤認終身保固、誤寫過 7 天鑑賞期就不處理）？<br/>
           3. <strong>有沒有未檢測先擔責的字眼</strong>（確認改寫為「關於您反映……」客觀陳述）？<br/>

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -586,7 +588,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <body>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 辦公基礎實戰 從底層直覺到帶走即戰工作流</a><span class="tag">第五章 · 5-2</span></header>
-<main data-正文="" id="main"><p data-kind="導言">章節五 · 會議全流程自動化
+<main data-正文="" id="main"><p data-kind="眉標">章節五 · 會議全流程自動化
 </p><p data-kind="導言">單元 5.2
 
 </p><h1>三區分離會議紀錄：把「原則同意」和「已拍板」切開</h1><p data-kind="導言">校對好錄音轉文字後，真實的逐字稿通常長這樣：只有 <code>[00:00]</code>、<code>[01:15]</code> 這類時間碼，系統根本不會幫你標好「誰講了哪一句」。如果你直接叫 AI「整理成會議紀錄」，實測整份 47 分鐘純錄音逐字稿就會發現：AI 不僅把「原則同意」「我會跟總經理報告」全塞進「一、核心決議事項」，還自動替沒點名的對話填上發言人與「主持人／提案主管」、甚至推算出下次會議的星期幾與結束時間！這節教你三區分離、未點名標 <code>〔未點名，待確認〕</code>，再用同串 Repair 對回時間碼抓漏。</p><figure data-kind="示意"><div class="outcomes">
@@ -600,18 +602,18 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，[00:00
 </a>
 
 
-</p><p data-kind="眉標">(02)</p><h2>把「說了」和「定了」徹底切開的 <em>3 條三區分離鐵則</em></h2><p>要讓各部門主管拿到紀錄一眼看懂「哪件真定案、哪件還在等核准、哪件歸誰跟進」，下指令時把結構切死成這三區：</p><section data-kind="步驟" data-label="1"><h3>第一區【已拍板決議】：嚴禁放進「原則同意」與「報總經理」</h3><p>只有會中白紙黑字定案、不須再呈報上級核准或補交提案的決定才進第一區，每條後面附上逐字稿時間碼（如 <code>[32:00]</code>）。只要發言裡出現「原則同意」「我會跟總經理報告」「再提案」「單獨討論」「下次帶數據來」，一律趕去第三區。</p></section><section data-kind="步驟" data-label="2"><h3>第二區【待辦清單】：唯有「明確點名」才填負責人，未點名一律標 <code>〔未點名，待確認〕</code></h3><p>固定表格「事項｜負責人｜截止日｜來源時間碼」。純錄音稿沒有誰講話的標籤，規定<strong>只有對話內直接喊出姓名或職稱</strong>（如陳經理、林經理、張組長、李專員）才可填負責人；其餘未點名發言者嚴禁靠語氣或前文亂猜，一律填 <code>〔未點名，待確認〕</code>，未明講截止日填 <code>〔未指定〕</code>。財務差旅上限、IT 升級另列「會中重要布達」，不混作決議。</p></section><section data-kind="步驟" data-label="3"><h3>第三區【原則同意／待後續確認】＋同串 Repair 對回時間碼抓漏</h3><p>把所有未定案事項收進第三區並標明「待誰確認／缺什麼條件」與時間碼。拿到三區版後，留在同串對話多跑一輪 Repair 自審，點名幾個容易出錯的時間碼（例如 <code>[06:25]</code>、<code>[10:20]</code>、<code>[16:30]</code>、<code>[28:15]</code>、<code>[36:10]</code>、<code>[41:20]</code>）叫它對回原話抓漏。</p></section><p data-kind="眉標">(03)</p><h2>90 分鐘逐字稿實測三輪：<em>隨便問 → 三區分離 → 同串 Repair 自審</em></h2><p>操作方式跟第一章 1.3 一樣：先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 加入剛才下載的 <code>meeting-transcript-sample.txt</code>，<strong>確認輸入框已經掛上 <code>.txt</code> 檔名標籤再按下送出</strong>（實務上真實 90 分鐘長會議常達一兩萬字，直接貼進部分免費版對話框容易被截斷，優先用上傳檔案更穩）。若改用純文字平台，再將逐字稿全文貼在指令下方，依序實測下面三輪：</p><figure data-kind="示意"><div class="demo-flow-label">實測演練 · Q2 業績檢討會議純錄音逐字稿三輪對照</div></figure><section data-kind="步驟" data-label="4"><h3>第 1 輪（隨便問）：叫 AI 直接幫這份純錄音逐字稿整理會議紀錄</h3><pre data-kind="複製">幫我把這份會議逐字稿整理成會議紀錄：
-[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄）</p><p data-kind="看到"><strong>會議基本資訊（節錄）：</strong>下次會議：<strong>5/13（三）14:00–15:30</strong><br/>
+</p><p data-kind="眉標">(02)</p><h2>把「說了」和「定了」徹底切開的 <em>3 條三區分離鐵則</em></h2><p>要讓各部門主管拿到紀錄一眼看懂「哪件真定案、哪件還在等核准、哪件歸誰跟進」，下指令時把結構切死成這三區：</p><section data-kind="步驟" data-label="1"><h3>第一區【已拍板決議】：嚴禁放進「原則同意」與「報總經理」</h3><p>只有會中白紙黑字定案、不須再呈報上級核准或補交提案的決定才進第一區，每條後面附上逐字稿時間碼（如 <code>[32:00]</code>）。只要發言裡出現「原則同意」「我會跟總經理報告」「再提案」「單獨討論」「下次帶數據來」，一律趕去第三區。</p></section><section data-kind="步驟" data-label="2"><h3>第二區【待辦清單】：唯有「明確點名」才填負責人，未點名一律標 <code>〔未點名，待確認〕</code></h3><p>固定表格「事項｜負責人｜截止日｜來源時間碼」。純錄音稿沒有誰講話的標籤，規定<strong>只有對話內直接喊出姓名或職稱</strong>（如陳經理、林經理、張組長、李專員）才可填負責人；其餘未點名發言者嚴禁靠語氣或前文亂猜，一律填 <code>〔未點名，待確認〕</code>，未明講截止日填 <code>〔未指定〕</code>。財務差旅上限、IT 升級另列「會中重要布達」，不混作決議。</p></section><section data-kind="步驟" data-label="3"><h3>第三區【原則同意／待後續確認】＋同串 Repair 對回時間碼抓漏</h3><p>把所有未定案事項收進第三區並標明「待誰確認／缺什麼條件」與時間碼。拿到三區版後，留在同串對話多跑一輪 Repair 自審，點名幾個容易出錯的時間碼（例如 <code>[06:25]</code>、<code>[10:20]</code>、<code>[16:30]</code>、<code>[28:15]</code>、<code>[36:10]</code>、<code>[41:20]</code>）叫它對回原話抓漏。</p></section><p data-kind="眉標">(03)</p><h2>90 分鐘逐字稿實測三輪：<em>隨便問 → 三區分離 → 同串 Repair 自審</em></h2><p>操作方式跟第一章 1.3 一樣：先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 加入剛才下載的 <code>meeting-transcript-sample.txt</code>，<strong>確認輸入框已經掛上 <code>.txt</code> 檔名標籤再按下送出</strong>（實務上真實 90 分鐘長會議常達一兩萬字，直接貼進部分免費版對話框容易被截斷，優先用上傳檔案更穩）。若改用純文字平台，再將逐字稿全文貼在指令下方，依序實測下面三輪：</p><p data-kind="眉標">實測演練 · Q2 業績檢討會議純錄音逐字稿三輪對照</p><section data-kind="步驟" data-label="4"><h3>第 1 輪（隨便問）：叫 AI 直接幫這份純錄音逐字稿整理會議紀錄</h3><pre data-kind="複製">幫我把這份會議逐字稿整理成會議紀錄：
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄）</strong></p><p><strong>會議基本資訊（節錄）：</strong>下次會議：<strong>5/13（三）14:00–15:30</strong><br/>
 <strong>一、核心決議事項</strong><br/>
               • <strong>Q2 業績目標下修調整：</strong>整體目標由 5,500 萬調整為 5,400 萬（業務一部 3,200 萬、業務二部 2,200 萬……）由主持人向總經理報告。<br/>
               • <strong>跨部門人力支援：</strong>原則同意由業務二部調派 2 名業務人員支援業務一部開發新客。<br/>
               • <strong>Q2 新客戶開發策略：</strong>改採「線上 Webinar ＋ 內容行銷」，總預算<strong>核定為 25 萬元</strong>。<br/>
-              • <strong>台北電子展（臨時動議）：</strong>原則同意評估參加 6 月台北電子展（攤位費 35 萬）……</p><p data-kind="看到"><strong>討論摘要與行動追蹤表（節錄）：</strong><br/>
+              • <strong>台北電子展（臨時動議）：</strong>原則同意評估參加 6 月台北電子展（攤位費 35 萬）……</p><p><strong>討論摘要與行動追蹤表（節錄）：</strong><br/>
               業務二部<strong>（林經理）</strong>｜醫療線進度…<br/>
               提交「6 月台北電子展」完整提案｜<strong>提案主管</strong>｜4/22（下週四報總經理會議）<br/>
               另提「線下發表會成本控管方案」｜<strong>張組長</strong>｜<strong>下次報告</strong><br/>
-              檢視 3 月 8 件 SLA 相關客訴原因｜陳經理、林經理｜<strong>5/13</strong></p><p data-kind="看到">抓出三個致命破綻：① 四件事全被塞進「核心決議事項」，甚至寫出沒人說過的 <code>5/13（三）14:00–15:30</code> 與 <code>核定為 3,200 萬</code>；② 純錄音檔根本沒有發言人姓名，AI 卻自己幫「業務二部」「台北電子展提案」「成本控管方案」安上 <strong>林經理、提案主管、張組長、主持人</strong>（萬一現場是業務二部某組長或陳經理發言就全部記錯人）；③ 待辦表自己填上「下次報告」「待排定」「即日起」等模糊期限。</p></section><section data-kind="步驟" data-label="5"><h3>第 2 輪（五控制桿三區分離＋防猜發言人）：開新對話，把「拍板」與「未點名」切開</h3><pre data-kind="複製">【背景】我是負責「Q2 業績檢討會議」紀錄的業務助理，需產出供跨部門核對的會議紀錄。
+              檢視 3 月 8 件 SLA 相關客訴原因｜陳經理、林經理｜<strong>5/13</strong></p><p data-kind="看到">抓出三個致命破綻：① 四件事全被塞進「核心決議事項」，甚至寫出沒人說過的 <code>5/13（三）14:00–15:30</code> 與 <code>核定為 3,200 萬</code>；② 純錄音檔根本沒有發言人姓名，AI 卻自己幫「業務二部」「台北電子展提案」「成本控管方案」安上 <strong>林經理、提案主管、張組長、主持人</strong>（萬一現場是業務二部某組長或陳經理發言就全部記錯人）；③ 待辦表自己填上「下次報告」「待排定」「即日起」等模糊期限。</p></section></section><section data-kind="步驟" data-label="5"><h3>第 2 輪（五控制桿三區分離＋防猜發言人）：開新對話，把「拍板」與「未點名」切開</h3><pre data-kind="複製">【背景】我是負責「Q2 業績檢討會議」紀錄的業務助理，需產出供跨部門核對的會議紀錄。
 【任務】僅根據以下純錄音時間碼逐字稿，嚴格分成三區整理會議紀錄。
 【格式】
 1.【已拍板決議】：只列會議中白紙黑字拍板定案、不須再報請核准或補提案的決定，每條結尾附逐字稿時間碼（如 [32:00]）。
@@ -622,9 +624,9 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，[00:00
 2. 逐字稿沒有標註發言人姓名，唯有對話內「明確點名」（例如直接喊出陳經理、林經理、張組長、李專員）才可填入該負責人姓名；凡對話內未點名的發言者（包含主持人、提案人或自願提供議題者），嚴禁猜測姓名或部門，一律填寫〔未點名，待確認〕。
 【退路】逐字稿未指派負責人填〔未點名，待確認〕、未明講截止日填〔未指定〕，狀態不明處標〔待補〕。
 
-[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄）</p><p data-kind="看到"><strong>1.【已拍板決議】</strong><br/>
-              • Q2 行銷策略與預算：Q2 新客戶開發採用「線上 webinar（3 場）＋內容行銷（每週 2 篇深度文章）」方案，預算 25 萬元；內容行銷由行銷部撰寫，業務端僅需每兩週配合 30 分鐘訪談提供素材。</p><p data-kind="看到"><strong>2.【待辦清單】（節錄）</strong><br/>
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄）</strong></p><p><strong>1.【已拍板決議】</strong><br/>
+              • Q2 行銷策略與預算：Q2 新客戶開發採用「線上 webinar（3 場）＋內容行銷（每週 2 篇深度文章）」方案，預算 25 萬元；內容行銷由行銷部撰寫，業務端僅需每兩週配合 30 分鐘訪談提供素材。</p><p><strong>2.【待辦清單】（節錄）</strong><br/>
               • 針對 Q1 線下發表會成本超支 18 萬元提出成本控管方案｜<strong>張組長</strong>｜〔未指定〕<br/>
               • 整理可調動支援業務一部的人員名單與時間，並與陳經理對接｜林經理｜4/22<br/>
               • 提供 webinar 主題（客戶最關心的 5 個技術議題）｜<code>〔未點名，待確認〕</code>｜〔未指定〕<br/>
@@ -632,21 +634,21 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，[00:00
               • 檢視 3 月份 8 件與 SLA 未達成相關的客戶投訴，並帶數據回報｜陳經理、林經理｜<strong>5/13（下次會議）</strong><br/>
               • 撰寫 6 月台北電子展完整提案｜<code>〔未點名，待確認〕</code>｜4/22<br/>
               • 整理本次會議紀錄並寄給與會人員｜李專員｜4/17<br/>
-              （另有「會中重要布達」財務與 IT 兩條；實測時若 Gemini 畫面自動略去表格尾端的方括號時間碼，可於下一輪自審一併補回核對）</p><p data-kind="看到"><strong>3.【原則同意／待後續確認】（節錄）</strong><br/>
+              （另有「會中重要布達」財務與 IT 兩條；實測時若 Gemini 畫面自動略去表格尾端的方括號時間碼，可於下一輪自審一併補回核對）</p><p><strong>3.【原則同意／待後續確認】（節錄）</strong><br/>
               • 業務二部醫療器材線 TFDA 補件進度：狀態為〔待補〕，將由<code>〔未點名，待確認〕</code>於會後單獨與負責業務二部報告者討論。<br/>
               • Q2 整體與各部業績目標調整（整體 5,400 萬）：待<code>〔未點名，待確認〕</code>呈報總經理核准。<br/>
               • 跨部門業務人力支援（調 2 人）：已原則同意，待林經理 4/22 前列名單與陳經理對接確認。<br/>
-              • 臨時動議——參加 6 月台北電子展（攤位費 35 萬元）：已原則同意，待<code>〔未點名，待確認〕</code>於 4/22 前補交完整提案，由<code>〔未點名，待確認〕</code>下週四提報總經理會議核准。</p><p data-kind="看到">這一輪立刻把第一區收斂到只剩真正拍板的內容，並把主持裁示者、電子展提案人、自願提供 webinar 議題者全擋成 <code>〔未點名，待確認〕</code>！但細抓仍有兩處微瑕疵：「成本控管方案」還是靠前文脈絡猜給了「張組長」（<code>[10:20]</code> 該句本身並未點名）、而 <code>[36:10]</code> 原話只說「下次會議帶數據來」卻被直接代換成「5/13（下次會議）」。交給第 3 輪 Repair 抓出來！</p></section><section data-kind="步驟" data-label="6"><h3>第 3 輪（同串 Repair 自審）：留在同一串對話，指定時間碼對回原話抓漏</h3><pre data-kind="複製">請留在同一串對話，用主管稽核視角逐條對回剛才的逐字稿原文與時間碼（特別檢查 [06:25]、[10:20]、[16:30]、[20:00]、[28:15]、[32:00]、[36:10]、[41:20]、[44:10]），檢查四件事：
+              • 臨時動議——參加 6 月台北電子展（攤位費 35 萬元）：已原則同意，待<code>〔未點名，待確認〕</code>於 4/22 前補交完整提案，由<code>〔未點名，待確認〕</code>下週四提報總經理會議核准。</p><p data-kind="看到">這一輪立刻把第一區收斂到只剩真正拍板的內容，並把主持裁示者、電子展提案人、自願提供 webinar 議題者全擋成 <code>〔未點名，待確認〕</code>！但細抓仍有兩處微瑕疵：「成本控管方案」還是靠前文脈絡猜給了「張組長」（<code>[10:20]</code> 該句本身並未點名）、而 <code>[36:10]</code> 原話只說「下次會議帶數據來」卻被直接代換成「5/13（下次會議）」。交給第 3 輪 Repair 抓出來！</p></section></section><section data-kind="步驟" data-label="6"><h3>第 3 輪（同串 Repair 自審）：留在同一串對話，指定時間碼對回原話抓漏</h3><pre data-kind="複製">請留在同一串對話，用主管稽核視角逐條對回剛才的逐字稿原文與時間碼（特別檢查 [06:25]、[10:20]、[16:30]、[20:00]、[28:15]、[32:00]、[36:10]、[41:20]、[44:10]），檢查四件事：
 1. 有沒有把「原則同意」或「需跟總經理報告」誤放進【已拍板決議】？
 2. 有沒有替逐字稿中未點名的發言者（例如主持裁示者、提台北電子展 35 萬的人、自願提供 webinar 5 個技術議題的人、或業務二部醫療線報告者）擅自猜測姓名或部門，而沒有標成〔未點名，待確認〕？
 3. 有沒有漏掉 [10:20] 成本控管方案或 [36:10] 客服 SLA 檢視等追蹤事項？
 4. 【待辦清單】有沒有自補沒說過的截止日或把「下次」寫成「下次會議」？
 請先條列稽核抓到的問題與原話對照，再輸出最終修訂版。</pre><p>請切回剛才的 Gemini 分頁，接在同串對話貼上送出
-</p><p data-kind="看到">AI 大概會回（實機節錄稽核抓包與修正結果）</p><p data-kind="看到"><strong>主管稽核結果與原話對照（節錄發現）：</strong><br/>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄稽核抓包與修正結果）</strong></p><p><strong>主管稽核結果與原話對照（節錄發現）：</strong><br/>
               • <strong>1. 已拍板決議邊界通過</strong>：<code>[16:30]</code>、<code>[20:00]</code>、<code>[44:10]</code> 皆已歸入第三區，僅 <code>[32:00]</code> 歸入第一區。<br/>
               • <strong>2. 抓到 1 處過度推論（<code>[10:20]</code> 負責人）</strong>：<code>[10:20]</code> 原話僅說「這個我下次會單獨提一份成本控管方案」，並未再次點名張組長；嚴謹修正為 <code>〔未點名，待確認〕（前文 [07:30] 由張組長報告行銷支援）</code>。另將 <code>[06:25]</code>「負責業務二部報告者」統一改為 <code>〔未點名，待確認〕</code>。<br/>
               • <strong>3. 追蹤事項完整未漏</strong>：<code>[10:20]</code> 成本控管方案與 <code>[36:10]</code> 客服 SLA 檢視皆有保留，並把 <code>[10:20]</code> 補入第三區。<br/>
-              • <strong>4. 抓到 2 處截止日過度推論</strong>：<code>[36:10]</code> 原話只說「下次會議帶數據來」（<code>5/13</code> 是在 <code>[46:00]</code> 才宣布），不應直接代換為 <code>5/13</code>，改回「下次會議（註：<code>[46:00]</code> 宣布下次開會為 5/13）」；<code>[10:20]</code> 原話說「下次」，不應混同「下次會議」，如實標為「下次（具體日期<code>〔未指定〕</code>）」。</p><p data-kind="看到">連 <code>[10:20]</code> 靠前文脈絡猜張組長、以及「下次」不等於「下次會議（5/13）」這種超隱蔽推論都抓得一清二楚。拿到修訂版後人眼只要確認各個 <code>〔未點名，待確認〕</code> 的真實姓名，就能放心發出。</p></section><p data-kind="眉標">(04)</p><h2>換成「專案與客戶會議」自己練一次，寄出前最後 <em>3 條確認</em></h2><p>不只業績會。只要會議紀錄會寄給其他部門或客戶，都用同一把尺切開「討論 vs 拍板」與「點名 vs 未點名」。下面這段錄音節錄只有音檔時間碼（沒有預標誰講的話，僅在 <code>[00:42]</code> 點名「小琳」），請開一個新對話貼進 Gemini 實測。送出後自己檢查三個硬標準：① <strong>【已拍板決議】必須寫「（無）」</strong>——一個「先確認」「研究看看」「可能會想加」都不能升格；② 只有被明確點名的「小琳」可以填負責人，<code>[00:00]</code> 與 <code>[01:35]</code> 未點名發言者必須標成 <code>〔未點名，待確認〕</code>（絕不可自己腦補成 PM 或客戶）；③ 「批次匯出」想法乖乖留在【討論中／未定案】，且沒有自編出「決定延後上線」或假截止日。</p><figure data-kind="示意"><div class="demo-flow">
+              • <strong>4. 抓到 2 處截止日過度推論</strong>：<code>[36:10]</code> 原話只說「下次會議帶數據來」（<code>5/13</code> 是在 <code>[46:00]</code> 才宣布），不應直接代換為 <code>5/13</code>，改回「下次會議（註：<code>[46:00]</code> 宣布下次開會為 5/13）」；<code>[10:20]</code> 原話說「下次」，不應混同「下次會議」，如實標為「下次（具體日期<code>〔未指定〕</code>）」。</p><p data-kind="看到">連 <code>[10:20]</code> 靠前文脈絡猜張組長、以及「下次」不等於「下次會議（5/13）」這種超隱蔽推論都抓得一清二楚。拿到修訂版後人眼只要確認各個 <code>〔未點名，待確認〕</code> 的真實姓名，就能放心發出。</p></section></section><p data-kind="眉標">(04)</p><h2>換成「專案與客戶會議」自己練一次，寄出前最後 <em>3 條確認</em></h2><p>不只業績會。只要會議紀錄會寄給其他部門或客戶，都用同一把尺切開「討論 vs 拍板」與「點名 vs 未點名」。下面這段錄音節錄只有音檔時間碼（沒有預標誰講的話，僅在 <code>[00:42]</code> 點名「小琳」），請開一個新對話貼進 Gemini 實測。送出後自己檢查三個硬標準：① <strong>【已拍板決議】必須寫「（無）」</strong>——一個「先確認」「研究看看」「可能會想加」都不能升格；② 只有被明確點名的「小琳」可以填負責人，<code>[00:00]</code> 與 <code>[01:35]</code> 未點名發言者必須標成 <code>〔未點名，待確認〕</code>（絕不可自己腦補成 PM 或客戶）；③ 「批次匯出」想法乖乖留在【討論中／未定案】，且沒有自編出「決定延後上線」或假截止日。</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">動手練習 · 純錄音短節錄三區分離＋防猜姓名（開新對話）</div>
 <div class="demo-step">
 <div class="dialog-box" id="u52-solo">【背景】我是專案助理，需整理這段沒有預標發言人的跨組對焦錄音節錄，避免團隊誤會已經拍板開發或錯認負責人。
@@ -669,8 +671,7 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，[00:00
 <a class="btn-drill-gemini" href="https://gemini.google.com" rel="noopener" target="_blank">開啟 Gemini 練習 ↗</a>
 </div>
 </div>
-</div></figure><section data-kind="重點"><p>本節收束
-<strong>會議紀錄的價值在忠實，不在「看起來每一件事都定案了」。</strong>把三區分清楚後，會議還沒算結束——還得發一封「下次開會通知」跟「會前追蹤提醒」。下一節 5.3 就來擋住 AI 最愛在通知信裡偷偷補滿的結束時間、視訊連結、回覆期限與進度狀態升級。
+</div></figure><section data-kind="重點"><p><strong>本節收束</strong></p><p><strong>會議紀錄的價值在忠實，不在「看起來每一件事都定案了」。</strong>把三區分清楚後，會議還沒算結束——還得發一封「下次開會通知」跟「會前追蹤提醒」。下一節 5.3 就來擋住 AI 最愛在通知信裡偷偷補滿的結束時間、視訊連結、回覆期限與進度狀態升級。
 </p></section><figure data-kind="示意"><div aria-label="返回課程導覽" class="nav-return" role="navigation">
 <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
 <span class="nav-return-note">章節五 · 會議全流程自動化</span>

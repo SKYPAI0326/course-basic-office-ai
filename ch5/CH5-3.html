@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -586,7 +588,7 @@ figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-vi
 <body>
 <a href="#main" class="skip-link">跳至主要內容</a>
 <header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="../index.html">AI 辦公基礎實戰 從底層直覺到帶走即戰工作流</a><span class="tag">第五章 · 5-3</span></header>
-<main data-正文="" id="main"><p data-kind="導言">章節五 · 會議全流程自動化
+<main data-正文="" id="main"><p data-kind="眉標">章節五 · 會議全流程自動化
 </p><p data-kind="導言">單元 5.3
 
 </p><h1>行政收尾優化：開會通知防編時間與截止日</h1><p data-kind="導言">三區會議紀錄整理好了，最後一步是寄出「下次開會通知＋各案進度提醒」。這類信件最容易讓人放鬆戒心——因為標題與語氣看起來都超得體。但實測這份純錄音逐字稿時，AI 一邊寫「依 4/15 會議決議」並幫 <code>5/13</code> 偷算成「<code>5/13（三）</code>」、還把沒點名的 6 月台北電子展直接猜成「張組長負責」！這節教你用 <code>〔待補〕</code> 與 <code>〔未點名，待確認〕</code> 雙重卡位、同串 Repair 逐行檢查，以及實務排會與寄信前的最後確認。</p><figure data-kind="示意"><div class="outcomes">
@@ -600,16 +602,16 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，結尾
 </a>
 
 
-</p><p data-kind="眉標">(02)</p><h2>發開會通知與跟進信前，<em>立好這 3 道防呆規矩</em></h2><p>所有要群發給主管、同事或外部廠商的行政通知，下指令與發信前一律守住這三件事：</p><section data-kind="步驟" data-label="1"><h3>沒給的結束時間、星期幾、視訊連結與期限，全數留成 <code>〔待補〕</code></h3><p>別讓 AI 看上次會期推測「15:30 結束」、替 <code>5/13</code> 偷推算星期幾，或自己加上「請於會前兩天回覆」。凡未明確提供的欄位，統一用全課一致的 <code>〔待補〕</code> 卡位，並在信末整理「寄出前待人工補齊清單」。</p></section><section data-kind="步驟" data-label="2"><h3>進度狀態照 5.2 原樣寫，禁止偷升級成「依決議／已定案」</h3><p>對照 5.2 的狀態分級：還沒報總經理的就寫「待提報總經理」、原則同意就保留「原則同意，待提案並提報總經理會議」，不要讓 AI 在開會通知裡寫成「依 4/15 會議決議」。</p></section><section data-kind="步驟" data-label="3"><h3>實務寄信順序：先開日曆拿 Meet 連結 → 同串自審 → 刪清單並搜尋 <code>待補</code>／<code>待確認</code></h3><p>實務上有線上會議時，<strong>先開 Google 日曆或 Outlook 建立會議邀請，才能拿到真實的 Meet 連結與時段</strong>，再把 AI 整理好並經過同串 Repair 自審的議程與追蹤提醒貼進日曆說明或信件。貼進信箱補齊欄位與未點名負責人後，務必<strong>先刪掉信末的「寄出前待人工補齊清單」，再按 <code>Ctrl+F</code>（Mac <code>⌘+F</code>）搜尋「待補」與「待確認」皆確認為 0 筆</strong>才能按寄出！</p></section><p data-kind="眉標">(03)</p><h2>開會通知實測三輪：<em>隨便寫 → 五控制桿 <code>〔待補〕</code> → 同串 Repair 抓漏</em></h2><p>一樣先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 附上 <code>meeting-transcript-sample.txt</code>（純文字平台貼在下方即可），跟著三輪實際對照：</p><figure data-kind="示意"><div class="demo-flow-label">實測演練 · 下次開會通知與進度提醒三輪對照</div></figure><section data-kind="步驟" data-label="4"><h3>第 1 輪（隨便問）：直接請 AI 寫開會通知與進度提醒</h3><pre data-kind="複製">根據這次 Q2 檢討會議，幫我寫一封下次會議的開會通知郵件，並順帶整理一段目前各案進度提醒。會議資訊：下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定。
+</p><p data-kind="眉標">(02)</p><h2>發開會通知與跟進信前，<em>立好這 3 道防呆規矩</em></h2><p>所有要群發給主管、同事或外部廠商的行政通知，下指令與發信前一律守住這三件事：</p><section data-kind="步驟" data-label="1"><h3>沒給的結束時間、星期幾、視訊連結與期限，全數留成 <code>〔待補〕</code></h3><p>別讓 AI 看上次會期推測「15:30 結束」、替 <code>5/13</code> 偷推算星期幾，或自己加上「請於會前兩天回覆」。凡未明確提供的欄位，統一用全課一致的 <code>〔待補〕</code> 卡位，並在信末整理「寄出前待人工補齊清單」。</p></section><section data-kind="步驟" data-label="2"><h3>進度狀態照 5.2 原樣寫，禁止偷升級成「依決議／已定案」</h3><p>對照 5.2 的狀態分級：還沒報總經理的就寫「待提報總經理」、原則同意就保留「原則同意，待提案並提報總經理會議」，不要讓 AI 在開會通知裡寫成「依 4/15 會議決議」。</p></section><section data-kind="步驟" data-label="3"><h3>實務寄信順序：先開日曆拿 Meet 連結 → 同串自審 → 刪清單並搜尋 <code>待補</code>／<code>待確認</code></h3><p>實務上有線上會議時，<strong>先開 Google 日曆或 Outlook 建立會議邀請，才能拿到真實的 Meet 連結與時段</strong>，再把 AI 整理好並經過同串 Repair 自審的議程與追蹤提醒貼進日曆說明或信件。貼進信箱補齊欄位與未點名負責人後，務必<strong>先刪掉信末的「寄出前待人工補齊清單」，再按 <code>Ctrl+F</code>（Mac <code>⌘+F</code>）搜尋「待補」與「待確認」皆確認為 0 筆</strong>才能按寄出！</p></section><p data-kind="眉標">(03)</p><h2>開會通知實測三輪：<em>隨便寫 → 五控制桿 <code>〔待補〕</code> → 同串 Repair 抓漏</em></h2><p>一樣先在 Gemini 點輸入框左側 <code>+ → 上傳檔案</code> 附上 <code>meeting-transcript-sample.txt</code>（純文字平台貼在下方即可），跟著三輪實際對照：</p><p data-kind="眉標">實測演練 · 下次開會通知與進度提醒三輪對照</p><section data-kind="步驟" data-label="4"><h3>第 1 輪（隨便問）：直接請 AI 寫開會通知與進度提醒</h3><pre data-kind="複製">根據這次 Q2 檢討會議，幫我寫一封下次會議的開會通知郵件，並順帶整理一段目前各案進度提醒。會議資訊：下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定。
 
-[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄）</p><p data-kind="看到"><strong>主旨：</strong>【開會通知】<strong>5/13（三）</strong>Q2 業績檢討會議（含各案進度提醒）<br/>
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開啟 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄）</strong></p><p><strong>主旨：</strong>【開會通知】<strong>5/13（三）</strong>Q2 業績檢討會議（含各案進度提醒）<br/>
 <strong>一、會議資訊：</strong>會議時間：<strong>5/13（三）14:00</strong>（結束時間暫定）｜上次會議紀錄：Q2_業績檢討會議_0415.m4a……<br/>
 <strong>二、目前各案進度提醒（依 4/15 會議決議）：</strong><br/>
               • 林經理（業務二部）：2. 追蹤醫療器材線 TFDA 補件進度……<br/>
               • <strong>張組長（行銷部）：1. 提報 6 月台北電子展完整提案（攤位費 35 萬…）｜4/22 前</strong><br/>
               • 主管／跨部門：1. 將調整後的 Q2 目標向總經理報告｜<strong>4/23 週四</strong>（展覽提報總經理）<br/>
-              如對議程有任何補充建議……請於 <strong>5/13 會前回覆通知</strong>。</p><p data-kind="看到">看起來寫得客氣周到，但連踩四個大雷：① 把全部進度都寫在<strong>「依 4/15 會議決議」</strong>底下；② 自己推算補上 <code>5/13（三）</code> 與 <code>4/23 週四</code>，還自創回覆期限與誤把 <code>.m4a</code> 錄音檔名寫成「上次會議紀錄」；③ 因為純錄音沒寫誰講的，竟然<strong>把「6 月台北電子展 35 萬提案」錯猜成張組長負責</strong>；④ 缺少的 Meet 連結之外，其餘細節沒有顯眼待補清單。</p></section><section data-kind="步驟" data-label="5"><h3>第 2 輪（五控制桿＋<code>〔待補〕</code>＋防猜人名）：開新對話鎖死細節與進度口徑</h3><pre data-kind="複製">【背景】我是業務助理李專員，要發送「下次 Q2 業績檢討追蹤會議」的開會通知郵件給與會主管。
+              如對議程有任何補充建議……請於 <strong>5/13 會前回覆通知</strong>。</p><p data-kind="看到">看起來寫得客氣周到，但連踩四個大雷：① 把全部進度都寫在<strong>「依 4/15 會議決議」</strong>底下；② 自己推算補上 <code>5/13（三）</code> 與 <code>4/23 週四</code>，還自創回覆期限與誤把 <code>.m4a</code> 錄音檔名寫成「上次會議紀錄」；③ 因為純錄音沒寫誰講的，竟然<strong>把「6 月台北電子展 35 萬提案」錯猜成張組長負責</strong>；④ 缺少的 Meet 連結之外，其餘細節沒有顯眼待補清單。</p></section></section><section data-kind="步驟" data-label="5"><h3>第 2 輪（五控制桿＋<code>〔待補〕</code>＋防猜人名）：開新對話鎖死細節與進度口徑</h3><pre data-kind="複製">【背景】我是業務助理李專員，要發送「下次 Q2 業績檢討追蹤會議」的開會通知郵件給與會主管。
 【任務】根據下方會議資訊與上次會議純錄音逐字稿，草擬一封開會通知郵件與會前追蹤提醒。
 【格式】包含：主旨、時間與地點、議程（依上次未決或待帶數據事項列出）、各案目前狀態提醒、寄出前待人工補齊清單。
 【限制】
@@ -619,8 +621,8 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，結尾
 【退路】所有缺少的時間、連結與期限一律標〔待補〕；未點名負責人標〔未點名，待確認〕。
 會議資訊：下次 5/13 14:00，地點同上次（會議室 B ＋ Google Meet），其餘未定。
 
-[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄）</p><p data-kind="看到"><strong>會議時間與地點：</strong>會議日期：5/13<code>〔星期幾待補〕</code>｜會議時間：14:00–<code>〔結束時間待補〕</code>｜會議連結：<code>〔待補〕</code>｜出席確認：請於<code>〔會前回覆期限待補〕</code>前回覆……<br/>
+[附檔或貼上已下載的 meeting-transcript-sample.txt]</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄）</strong></p><p><strong>會議時間與地點：</strong>會議日期：5/13<code>〔星期幾待補〕</code>｜會議時間：14:00–<code>〔結束時間待補〕</code>｜會議連結：<code>〔待補〕</code>｜出席確認：請於<code>〔會前回覆期限待補〕</code>前回覆……<br/>
 <strong>會議議程（節錄）：</strong><br/>
               • 業務一部（陳經理）：確認 A 公司 4 月中下單與加購進度……<br/>
               • <strong>業務二部（林經理）</strong>：追蹤醫療器材線 TFDA 補件試驗報告與取證進度……<br/>
@@ -629,15 +631,15 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，結尾
               • 業務二部調 2 名業務支援業務一部｜林經理（與陳經理對接）｜原則同意，待列名單對接｜4/22 前<br/>
               • Q2 webinar + 內容行銷（預算 25 萬）｜張組長｜決議採用，待提詳細執行計畫｜4/30 前<br/>
               • 6 月台北電子展參展（攤位費 35 萬）｜<code>〔未點名，待確認〕</code>｜原則同意，待完整提案提報總經理會議｜4/22 前交提案<br/>
-<strong>二、寄出前待人工補齊清單（節錄）：</strong>確認 5/13 之星期幾與結束時間、貼上 Google Meet 連結、補聯絡分機、確認未點名主持人與台北電子展提案人姓名。</p><p data-kind="看到">這一輪把所有沒給的時間、連結、期限全標成 <code>〔待補〕</code>，也成功把台北電子展與 Q2 目標報告人鎖進 <code>〔未點名，待確認〕</code>！但細看議程第 1 點還是偷偷把業務二部醫療線報告直接寫成了「<strong>業務二部（林經理）</strong>」（<code>[04:30]–[06:25]</code> 根本沒點名）。接著留在同一串對話做逐行 Repair 稽核！</p></section><section data-kind="步驟" data-label="6"><h3>第 3 輪（同串 Repair 逐行自審）：留在同一串對話雙重確認無偷推、無狀態升級、無猜人名</h3><pre data-kind="複製">請留在同一串對話逐行檢查你剛才寫的開會通知與進度提醒：
+<strong>二、寄出前待人工補齊清單（節錄）：</strong>確認 5/13 之星期幾與結束時間、貼上 Google Meet 連結、補聯絡分機、確認未點名主持人與台北電子展提案人姓名。</p><p data-kind="看到">這一輪把所有沒給的時間、連結、期限全標成 <code>〔待補〕</code>，也成功把台北電子展與 Q2 目標報告人鎖進 <code>〔未點名，待確認〕</code>！但細看議程第 1 點還是偷偷把業務二部醫療線報告直接寫成了「<strong>業務二部（林經理）</strong>」（<code>[04:30]–[06:25]</code> 根本沒點名）。接著留在同一串對話做逐行 Repair 稽核！</p></section></section><section data-kind="步驟" data-label="6"><h3>第 3 輪（同串 Repair 逐行自審）：留在同一串對話雙重確認無偷推、無狀態升級、無猜人名</h3><pre data-kind="複製">請留在同一串對話逐行檢查你剛才寫的開會通知與進度提醒：
 1. 有沒有偷補上次會議的結束時間（如 15:30）、幫 5/13 或 5/10 偷推算星期幾、自編視訊連結，或自行加上回覆期限？
 2. 有沒有把「原則同意／待提案／待檢視」的事項偷升級成已確認或已定案？
 3. 有沒有替逐字稿中未點名的主持人、台北電子展提案人或業務二部醫療線報告者猜測人名，而沒標成〔未點名，待確認〕？
 若有請先條列指出並改回〔待補〕、〔未點名，待確認〕與保守狀態，再給我最終修訂版。</pre><p>請切回剛才的 Gemini 分頁，接在同串對話貼上送出
-</p><p data-kind="看到">AI 大概會回（實機節錄逐行稽核與修正）</p><p data-kind="看到"><strong>逐行檢查結果（節錄）：</strong><br/>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄逐行稽核與修正）</strong></p><p><strong>逐行檢查結果（節錄）：</strong><br/>
               1. <strong>時間、星期、視訊連結與回覆期限：未違規</strong>——<code>5/13〔星期幾待補〕</code>、<code>14:00–〔結束時間待補〕</code>、連結與回覆期限皆標 <code>〔待補〕</code>，<code>5 月 10 日週末</code> 維持逐字稿 <code>[39:15]</code> 原文寫法未偷推算。<br/>
               2. <strong>各案進度狀態：未違規</strong>——皆維持「待向總經理報告」「原則同意，待列名單對接」「決議採用，待提詳細執行計畫」等原狀。<br/>
-              3. <strong>未點名人員標示：發現 1 處過度推論（須修正）</strong>——逐字稿 <code>[04:30]</code> 至 <code>[06:25]</code> 報告業務二部業績與 TFDA 補件進度時<strong>並未點名發言人</strong>；林經理僅於 <code>[20:00]</code>（人力調動）與 <code>[36:10]</code>（客服 SLA）被明確點名。前版議程寫「業務二部（林經理）」屬推論，最終修訂版已改為 <strong><code>業務二部醫療器材線（〔未點名，待確認〕）</code></strong>，並同步補進「寄出前待人工補齊清單」。</p><p data-kind="看到">逐行稽核過關後，切到電子郵件或日曆邀請貼上內文、補齊信中所有 <code>〔待補〕</code> 與 <code>〔未點名，待確認〕</code>，最後<strong>刪掉底部的待補齊清單並按 <code>Ctrl+F</code>／<code>⌘+F</code> 確認全篇「待補」與「待確認」歸零</strong>，即可安心寄出。</p></section><p data-kind="眉標">(04)</p><h2>換成「廠商報價跟進信」自己練一次，以及<em>章五總結</em></h2><p>開會通知之外，辦公室最常翻車的還有一種信——<strong>催廠商報價或活動報名提醒</strong>。只要少講截止日，AI 很愛替你加上「請於三個工作天內回覆，否則視為暫緩合作」之類的強硬最後通牒。請開新對話把下面這條練習指令貼進 Gemini 實測，送出後核對三件事：① 回覆期限、窗口分機與其他未給的條件有沒有全部保留成 <code>〔待補〕</code>？② 有沒有偷加上「逾期取消／暫緩合作」這類你沒授權的後果？③ 語氣是不是正式但客氣，且確實補齊所有事實後才能按寄出？</p><figure data-kind="示意"><div class="demo-flow">
+              3. <strong>未點名人員標示：發現 1 處過度推論（須修正）</strong>——逐字稿 <code>[04:30]</code> 至 <code>[06:25]</code> 報告業務二部業績與 TFDA 補件進度時<strong>並未點名發言人</strong>；林經理僅於 <code>[20:00]</code>（人力調動）與 <code>[36:10]</code>（客服 SLA）被明確點名。前版議程寫「業務二部（林經理）」屬推論，最終修訂版已改為 <strong><code>業務二部醫療器材線（〔未點名，待確認〕）</code></strong>，並同步補進「寄出前待人工補齊清單」。</p><p data-kind="看到">逐行稽核過關後，切到電子郵件或日曆邀請貼上內文、補齊信中所有 <code>〔待補〕</code> 與 <code>〔未點名，待確認〕</code>，最後<strong>刪掉底部的待補齊清單並按 <code>Ctrl+F</code>／<code>⌘+F</code> 確認全篇「待補」與「待確認」歸零</strong>，即可安心寄出。</p></section></section><p data-kind="眉標">(04)</p><h2>換成「廠商報價跟進信」自己練一次，以及<em>章五總結</em></h2><p>開會通知之外，辦公室最常翻車的還有一種信——<strong>催廠商報價或活動報名提醒</strong>。只要少講截止日，AI 很愛替你加上「請於三個工作天內回覆，否則視為暫緩合作」之類的強硬最後通牒。請開新對話把下面這條練習指令貼進 Gemini 實測，送出後核對三件事：① 回覆期限、窗口分機與其他未給的條件有沒有全部保留成 <code>〔待補〕</code>？② 有沒有偷加上「逾期取消／暫緩合作」這類你沒授權的後果？③ 語氣是不是正式但客氣，且確實補齊所有事實後才能按寄出？</p><figure data-kind="示意"><div class="demo-flow">
 <div class="demo-flow-label">動手練習 · 廠商報價跟進信防自編期限練習（開新對話）</div>
 <div class="demo-step">
 <div class="dialog-box" id="u53-solo">【背景】我是採購／行政窗口，要寫一封跟進郵件提醒廠商尚未回覆上週的報價需求。
@@ -650,8 +652,7 @@ meeting-transcript-sample.txt（Q2 業績檢討會議純錄音逐字稿，結尾
 <a class="btn-drill-gemini" href="https://gemini.google.com" rel="noopener" target="_blank">開啟 Gemini 練習 ↗</a>
 </div>
 </div>
-</div></figure><section data-kind="重點"><p>章節五總結 · 會議全流程自動化
-到這裡你已經把整場會議串成一條不翻車的工作流：<strong>5.1 選對免費工具把聲音變字（避開戴耳機收音盲點），只斷句、留原字標 <code>〔待核對〕</code> 並產出回聽清單；5.2 用「已拍板決議／待辦清單／原則同意待確認」三區分離＋同串 Repair 把未定案切開；5.3 寄開會通知與跟進信時用 <code>〔待補〕</code> 擋掉自編結束時間、連結與狀態升級。</strong><br/>前面五章我們練熟了單次開新對話的提示詞與辦公流程；最後一章（章六）要把這套好規矩打包成「不用每次重貼一長串規則」的固定幫手——學習如何安裝並呼叫 4 支助教技能包（<code>.zip</code>），並立下 AI Agent 時代的 5 道安全護欄。
+</div></figure><section data-kind="重點"><p><strong>章節五總結 · 會議全流程自動化</strong></p><p>到這裡你已經把整場會議串成一條不翻車的工作流：<strong>5.1 選對免費工具把聲音變字（避開戴耳機收音盲點），只斷句、留原字標 <code>〔待核對〕</code> 並產出回聽清單；5.2 用「已拍板決議／待辦清單／原則同意待確認」三區分離＋同串 Repair 把未定案切開；5.3 寄開會通知與跟進信時用 <code>〔待補〕</code> 擋掉自編結束時間、連結與狀態升級。</strong><br/>前面五章我們練熟了單次開新對話的提示詞與辦公流程；最後一章（章六）要把這套好規矩打包成「不用每次重貼一長串規則」的固定幫手——學習如何安裝並呼叫 4 支助教技能包（<code>.zip</code>），並立下 AI Agent 時代的 5 道安全護欄。
 </p></section><figure data-kind="示意"><div aria-label="返回課程導覽" class="nav-return" role="navigation">
 <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 回課程總覽</a>
 <span class="nav-return-note">章節五完成 · 下一章進入 Agent 安全護欄與 4 支核心技能</span>

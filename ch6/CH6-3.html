@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -623,36 +625,36 @@ prompts-12-pack.txt（全課 12 條模板包）
 </tr>
 </tbody>
 </table><p data-kind="眉標">(02)</p><h2>實測演練：<em>6 段式講義解說 → <code>/quiz</code> 單題診斷 → 重複任務顧問評估</em></h2><p>實際在 Gemini「左側顯示更多 → 自訂 → 技能」裝好 <code>ta-learning</code> 與 <code>ta-work-skillarchitect</code> 後，記得<strong>先把 6.1 練習用的 <code>ta-work</code> 暫時切換停用，只保持開啟 <code>ta-core</code>、<code>ta-learning</code>、<code>ta-work-skillarchitect</code></strong>（守住同時只開 1–3 支技能的上限，避免 <code>ta-work</code> 在背景搶答或混入五段式格式），並點左側「<strong>新對話</strong>」附上或掛載剛才下載的 <code>after-class-guide.md</code>，跟著實機跑過這三組最常用的課後場景：</p><figure data-kind="示意"><div class="demo-flow-label">實測演練 · ta-learning 與 ta-work-skillarchitect 實機驗證</div></figure><section data-kind="步驟" data-label="1"><h3>場景 1（<code>ta-learning</code> 預設 6 段式解說）：問一個 3.2 試算表實作疑問</h3><p>開新對話，輸入 <code>@ta-core @ta-learning</code> 並附上《課後核心速查指南》（或以 <code>+ → 更多上傳選項 → 筆記本</code> 掛載你的課後助教 Notebook）後提問：</p><pre data-kind="複製">@ta-core @ta-learning
-為什麼 3.2 節要叫 AI 寫 =20*45 而不讓它直接幫我算報帳總額？講義沒寫到的試算表操作小細節請標 [助教補充]。</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄標準 6 段式結構）</p><p data-kind="看到"><strong>1. 結論：</strong>核心原則是「結構交給 AI，數學交給試算表」……<br/>
+為什麼 3.2 節要叫 AI 寫 =20*45 而不讓它直接幫我算報帳總額？講義沒寫到的試算表操作小細節請標 [助教補充]。</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄標準 6 段式結構）</strong></p><p><strong>1. 結論：</strong>核心原則是「結構交給 AI，數學交給試算表」……<br/>
 <strong>2. 課程講義／Notebook 依據：</strong><code>來源依據: 【課程核心速查指南】3.2 雜亂表格整理</code>（拆開不同幣別 TWD／USD、純公式 <code>=20*45</code> 不加引號或反引號、用 <code>=SUMIF()</code> 加總）。<br/>
 <strong>3. 詳細解釋與例子：</strong>說明 LLM 機率本質與保留公式之稽核軌跡（點儲存格即見 <code>=20*45</code> 計算過程）。<br/>
 <strong>4. 常見誤解與邊界條件：</strong><code>[助教補充]</code> 提醒貼進試算表須確認儲存格開頭沒多出單引號、靠左對齊代表被當成文字，以及先人工檢查 <code>疑似重複</code> 再移重複列。<br/>
 <strong>5. <code>[助教補充]</code> 試算表操作小細節（講義未詳述）：</strong>補充「格式 → 數字 → 數字」檢查對齊、<code>=SUMIF(C:C, "TWD", D:D)</code> 語法對照，以及 <code>〔待補〕</code> 文字儲存格不會讓 SUMIF 報錯但報帳前須篩選清零。<br/>
-<strong>6. 不確定或缺資料處：</strong>誠實宣告講義未載明實際表格欄號，上述 C:C 與 D:D 僅為示意欄位。</p><p data-kind="看到">完整呈現標準 6 段結構，講義原意與 <code>[助教補充]</code> 切得一清二楚，還主動在最後一段坦承欄位號僅為示意，不把補充實操說成講義原文。</p></section><section data-kind="步驟" data-label="2"><h3>場景 2A（<code>/quiz</code> 單題隨堂測驗）：開新對話重新掛載講義，叫小老師只出 1 題並停等作答</h3><p>開新對話後，先記得用 <code>+ → 更多上傳選項 → 筆記本</code> 重新掛載你的《AI 基礎班課後助教》Notebook（或重新附上 <code>after-class-guide.md</code>），再送出以下指令——空白新對話如果沒掛上任何來源，<code>ta-core</code> 會直接宣告找不到講義依據而拒答：</p><pre data-kind="複製">@ta-core @ta-learning
-/quiz 請依《AI 基礎班課後助教》講義，針對「5.2 三區分離會議紀錄」出 1 題情境判斷題測試我。</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機出題，嚴格停等作答）</p><p data-kind="看到"><strong>來源依據：</strong>課程講義「5.2 三區分離會議紀錄」<br/>
+<strong>6. 不確定或缺資料處：</strong>誠實宣告講義未載明實際表格欄號，上述 C:C 與 D:D 僅為示意欄位。</p><p data-kind="看到">完整呈現標準 6 段結構，講義原意與 <code>[助教補充]</code> 切得一清二楚，還主動在最後一段坦承欄位號僅為示意，不把補充實操說成講義原文。</p></section></section><section data-kind="步驟" data-label="2"><h3>場景 2A（<code>/quiz</code> 單題隨堂測驗）：開新對話重新掛載講義，叫小老師只出 1 題並停等作答</h3><p>開新對話後，先記得用 <code>+ → 更多上傳選項 → 筆記本</code> 重新掛載你的《AI 基礎班課後助教》Notebook（或重新附上 <code>after-class-guide.md</code>），再送出以下指令——空白新對話如果沒掛上任何來源，<code>ta-core</code> 會直接宣告找不到講義依據而拒答：</p><pre data-kind="複製">@ta-core @ta-learning
+/quiz 請依《AI 基礎班課後助教》講義，針對「5.2 三區分離會議紀錄」出 1 題情境判斷題測試我。</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機出題，嚴格停等作答）</strong></p><p><strong>來源依據：</strong>課程講義「5.2 三區分離會議紀錄」<br/>
 <strong>隨堂測驗（第 1 題／情境判斷題）</strong><br/>
               行銷總監：「新版官網的 A/B 測試方案，我原則同意先導入，但預算上限要等財務長看過損益評估表才算數。」<br/>
               技術主管：「沒問題，那『評估伺服器的備援方案』這件事我派人去做，下週三前交出報告。」<br/>
               副總經理：「好，今天的第三季發布時程就照原訂 10 月 15 日不變，大家都確認了，就這樣定案。」<br/>
 <strong>題目：</strong>請問「對話 1（行銷總監的發言）」應歸入哪一區並補上什麼資訊？（提供 A / B / C / D 四選一）<br/>
-<strong>請回覆你的選項（A / B / C / D），我收到後再為你解析。</strong></p><p data-kind="看到">不會一次倒出十題考卷也不會直接破梗給解答，真的乖乖只出 1 題停下來等你回覆！</p></section><section data-kind="步驟" data-label="3"><h3>場景 2B（同串回覆測驗作答）：故意選錯一個選項，看助教如何抓盲點與附座標</h3><pre data-kind="複製">我選 (A)。我覺得因為主管已經點頭「原則同意」了，所以可以放進【已拍板決議】，只要備註待確認就好。</pre><p>請留在剛才 <code>/quiz</code> 的 Gemini 分頁，接在題目下方回覆送出
-</p><p data-kind="看到">AI 大概會回（實機批改節錄）</p><p data-kind="看到"><strong>結論：答錯了，正確答案是 (B)。</strong><br/>
+<strong>請回覆你的選項（A / B / C / D），我收到後再為你解析。</strong></p><p data-kind="看到">不會一次倒出十題考卷也不會直接破梗給解答，真的乖乖只出 1 題停下來等你回覆！</p></section></section><section data-kind="步驟" data-label="3"><h3>場景 2B（同串回覆測驗作答）：故意選錯一個選項，看助教如何抓盲點與附座標</h3><pre data-kind="複製">我選 (A)。我覺得因為主管已經點頭「原則同意」了，所以可以放進【已拍板決議】，只要備註待確認就好。</pre><p>請留在剛才 <code>/quiz</code> 的 Gemini 分頁，接在題目下方回覆送出
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機批改節錄）</strong></p><p><strong>結論：答錯了，正確答案是 (B)。</strong><br/>
 <strong>來源依據：</strong>課程講義「5.2 三區分離會議紀錄」<br/>
 <strong>錯因分析：</strong>你的判斷盲點在於把「口頭表態支持（原則同意）」誤認為「具備執行條件的定案（已拍板決議）」……就算在備註欄寫待配合執行，放錯區塊依然會讓看紀錄的人誤以為可以直接動工或花錢。<br/>
-              （接著附上三段對話完整歸類對照表，最後詢問「要不要再出一題進階陷阱題？」）</p><p data-kind="看到">批改直接點出你的思考盲點並附回課程講義座標，最適合剛上完課或教新同事時拿來自主測驗。</p></section><section data-kind="步驟" data-label="4"><h3>場景 3（<code>ta-work-skillarchitect</code> 重複任務顧問）：開新對話評估每週重複工作</h3><p>這輪<strong>不需連結課程筆記本</strong>，開一個新對話，輸入 <code>@ta-core @ta-work-skillarchitect</code> 把自己每週最常做的瑣事丟給顧問評估（記得保留「暫時不用輸出檔案」）：</p><pre data-kind="複製">@ta-core @ta-work-skillarchitect
+              （接著附上三段對話完整歸類對照表，最後詢問「要不要再出一題進階陷阱題？」）</p><p data-kind="看到">批改直接點出你的思考盲點並附回課程講義座標，最適合剛上完課或教新同事時拿來自主測驗。</p></section></section><section data-kind="步驟" data-label="4"><h3>場景 3（<code>ta-work-skillarchitect</code> 重複任務顧問）：開新對話評估每週重複工作</h3><p>這輪<strong>不需連結課程筆記本</strong>，開一個新對話，輸入 <code>@ta-core @ta-work-skillarchitect</code> 把自己每週最常做的瑣事丟給顧問評估（記得保留「暫時不用輸出檔案」）：</p><pre data-kind="複製">@ta-core @ta-work-skillarchitect
 我想請你幫我評估這項日常工作：
 我每週五都會做一次「彙整各門市活動成效與待補件」，最常出錯的地方是「數字算錯或沒標出缺資料」。
-請用白話評估這件事適不適合做成固定技能、該搭哪些資料放進 Gemini Notebook，以及必須守住哪三條防錯紅線（暫時不用輸出檔案）。</pre><p><a href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
-</p><p data-kind="看到">AI 大概會回（實機節錄）</p><p data-kind="看到"><strong>結論：非常適合做成固定技能（Skill）。</strong>（週期固定、規則穩定、痛點明確）。</p><p data-kind="看到"><strong>一、Gemini Notebook 建議放進哪些資料？（依 <code>ta-core</code> 命名慣例）：</strong><br/>
+請用白話評估這件事適不適合做成固定技能、該搭哪些資料放進 Gemini Notebook，以及必須守住哪三條防錯紅線（暫時不用輸出檔案）。</pre><p><a data-kind="按鈕" href="https://gemini.google.com">開新對話貼進 Gemini 實測 ↗</a>
+</p><section data-kind="看到"><p><strong>AI 大概會回（實機節錄）</strong></p><p><strong>結論：非常適合做成固定技能（Skill）。</strong>（週期固定、規則穩定、痛點明確）。</p><p><strong>一、Gemini Notebook 建議放進哪些資料？（依 <code>ta-core</code> 命名慣例）：</strong><br/>
               • <code>[基準] 門市應交清單</code>（沒母清單就無法抓少交哪幾家）<br/>
               • <code>[規範] 指標計算口徑與 SOP</code>（白話寫死轉換率分母與含稅／未稅）<br/>
               • <code>[範本] 標準彙整輸出格式</code>（過去主管滿意的週報樣板）<br/>
-              • <code>[紀錄] 前期歷史快照（可選）</code>（輔助抓多打一個 0 的異常暴增暴跌）</p><p data-kind="看到"><strong>二、必須守住的三條防錯紅線：</strong><br/>
+              • <code>[紀錄] 前期歷史快照（可選）</code>（輔助抓多打一個 0 的異常暴增暴跌）</p><p><strong>二、必須守住的三條防錯紅線：</strong><br/>
               1. <strong>缺件顯性化，嚴禁腦補或當作 0</strong>（強制標 <code>[缺資料／待補件]</code>，避免拉低均值）。<br/>
               2. <strong>拒絕純文字心算</strong>（保留原始明細並交由程式／試算表驗算，不直接跳結果）。<br/>
-              3. <strong>未通過「母清單核對」不得結案</strong>（應交家數 ≠ 已交＋標註缺件家數時強制停步提示）。</p><p data-kind="看到">就算初階班不學手寫 <code>SKILL.md</code>，光請 <code>ta-work-skillarchitect</code> 幫你盤點「Notebook 要放哪幾份基準檔」＋「三條防錯紅線」，就已經能把每週五的工作流整理得滴水不漏——而且它遵守不擅自輸出檔案的邊界，只等你確認才進入下一步！</p></section><p data-kind="眉標">(03)</p><h2>下課後怎麼真的用起來？帶走這套 <em>4 週落地節奏</em>與 12 條模板</h2><p>上完 6 小時課程，最怕隔天一忙又打回原形只打一句許願文。給自己四週、每週只要花十分鐘練一個小動作，這套工作流就會變成你的日常習慣：</p><table>
+              3. <strong>未通過「母清單核對」不得結案</strong>（應交家數 ≠ 已交＋標註缺件家數時強制停步提示）。</p><p data-kind="看到">就算初階班不學手寫 <code>SKILL.md</code>，光請 <code>ta-work-skillarchitect</code> 幫你盤點「Notebook 要放哪幾份基準檔」＋「三條防錯紅線」，就已經能把每週五的工作流整理得滴水不漏——而且它遵守不擅自輸出檔案的邊界，只等你確認才進入下一步！</p></section></section><p data-kind="眉標">(03)</p><h2>下課後怎麼真的用起來？帶走這套 <em>4 週落地節奏</em>與 12 條模板</h2><p>上完 6 小時課程，最怕隔天一忙又打回原形只打一句許願文。給自己四週、每週只要花十分鐘練一個小動作，這套工作流就會變成你的日常習慣：</p><table>
 <thead>
 <tr><th>週次</th><th>只要做這一件事</th><th>檢驗標準</th></tr>
 </thead>
@@ -662,8 +664,7 @@ prompts-12-pack.txt（全課 12 條模板包）
 <tr><td><strong>第 3 週</strong></td><td>開一個工作 Notebook（放 2 份去識別化核心文件）搭配 <code>@ta-core @ta-work</code></td><td>測一題檔案沒寫的問題，確認它真的會回答資料不足。</td></tr>
 <tr><td><strong>第 4 週</strong></td><td>呼叫 <code>@ta-core @ta-work-skillarchitect</code> 盤點你最煩的一件每週重複工作</td><td>列出要補進 Notebook 的基準文件與 3 條防錯紅線。</td></tr>
 </tbody>
-</table><section data-kind="重點"><p>全課總結 · 把自己當成 AI 的 PM
-從第一章雅雯差點替公司越權點頭的詢價信出發，這六章我們只反覆練好同一件事：<strong>AI 負責快速把句子接順、把結構排好；人負責給事實、設退路（<code>〔待補〕</code>）、切開「原則同意」與「已拍板」、留住「最小權限＋人工確認點」，並為最後送出的每一份文件簽核負責。</strong><br/>課後有任何忘記的操作細節，隨時打開你的《AI 基礎班課後助教》Notebook 呼叫 <code>@ta-core @ta-learning</code> 問一題或用 <code>/quiz</code> 測一題。恭喜你完成全部 19 個單元！
+</table><section data-kind="重點"><p><strong>全課總結 · 把自己當成 AI 的 PM</strong></p><p>從第一章雅雯差點替公司越權點頭的詢價信出發，這六章我們只反覆練好同一件事：<strong>AI 負責快速把句子接順、把結構排好；人負責給事實、設退路（<code>〔待補〕</code>）、切開「原則同意」與「已拍板」、留住「最小權限＋人工確認點」，並為最後送出的每一份文件簽核負責。</strong><br/>課後有任何忘記的操作細節，隨時打開你的《AI 基礎班課後助教》Notebook 呼叫 <code>@ta-core @ta-learning</code> 問一題或用 <code>/quiz</code> 測一題。恭喜你完成全部 19 個單元！
 </p></section><figure data-kind="示意"><div aria-label="返回課程導覽" class="nav-return" role="navigation">
 <a class="nav-btn nav-return-link" href="../index.html"><span aria-hidden="true">←</span> 完課！回課程總覽</a>
 <span class="nav-return-note">全課 19 單元完成 · 記得下載素材庫與 4 支技能包帶走使用</span>
